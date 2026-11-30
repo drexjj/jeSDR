@@ -80,7 +80,7 @@ details.side-menu > summary span { display: block; width: 17px; height: 2px; bac
   .top { gap: 10px; padding: 10px 12px; }
 }
 @media print {
-  .top, .side, .toc, footer .src { display: none; }
+  .top, .side, .toc { display: none; }
   .layout { display: block; }
   main { padding: 0; }
   body { background: #fff; color: #000; }

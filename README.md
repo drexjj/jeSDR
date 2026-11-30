@@ -19,7 +19,8 @@ This repository holds the **releases**: SD card images and installable
 packages. jeSDR is closed source.
 
 How to use it, with every screen and setting: the
-**[jeSDR wiki](https://github.com/drexjj/jeSDR/wiki)**.
+**[jeSDR operating manual](https://www.jeSDR.com/manual/)** (also built into
+the radio at `https://<radio>:8443/manual`).
 
 jeSDR is an independent project. It is built to run on sBitx hardware but is
 not affiliated with or endorsed by the makers of the sBitx.
