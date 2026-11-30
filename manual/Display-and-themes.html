@@ -59,7 +59,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.5.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.0</p></aside>
   <main>
     
     <article><h1 id="display-and-themes">Display and themes<a class="hl" href="#display-and-themes" aria-label="Link to this section">#</a></h1>
@@ -70,6 +70,7 @@ each browser, so the radio's touchscreen and a phone can differ.</p>
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><strong>Themes…</strong></td><td>chooses the colors (below)</td></tr>
+<tr><td><strong>Language</strong></td><td>English, Español, Deutsch or Français for this screen; <strong>Auto</strong> (the default) follows the browser's language. See <a href="#language">Language</a></td></tr>
 <tr><td><strong>Waterfall contrast</strong></td><td><strong>AUTO</strong> (default) follows the band's signal-to-noise, so plain noise stays dark; − / + set a fixed contrast (higher shows weak signals more strongly)</td></tr>
 <tr><td><strong>Scope colors</strong></td><td><strong>HEAT</strong> colors the area under the trace by strength, like the waterfall; <strong>PLAIN</strong> doesn't</td></tr>
 <tr><td><strong>Waterfall speed</strong></td><td><strong>20</strong>, <strong>10</strong> or <strong>5</strong> updates a second on this screen. Fewer means less work for the computer drawing it and less data over Wi-Fi. The radio's own screen starts at 10 (it keeps the Pi noticeably cooler), other devices at 20; each screen keeps its own choice. The battery saver still drops every screen to 5</td></tr>
@@ -77,11 +78,39 @@ each browser, so the radio's touchscreen and a phone can differ.</p>
 <tr><td><strong>DX cluster spots on the scope</strong></td><td>show or hide the spot labels in this browser</td></tr>
 <tr><td><strong>On-screen keyboard</strong></td><td>AUTO shows it on touchscreens without a keyboard</td></tr>
 </tbody></table></div>
+<h2 id="language">Language<a class="hl" href="#language" aria-label="Link to this section">#</a></h2>
+<p>The screens, buttons and settings can be shown in <strong>English</strong>, <strong>Spanish</strong>,
+<strong>German</strong> or <strong>French</strong>. Choose under <strong>More → Display → Language</strong>. Like the
+theme, the choice is kept in each browser: the radio's touchscreen can be in
+German while a phone stays in English. <strong>Auto</strong> follows the language the
+browser is set to (English for any other language).</p>
+<p>Some things stay in English on purpose:</p>
+<ul>
+<li>the setting values and abbreviations the console and CAT programs use (ON,
+OFF, AUTO, SLOW, AGC, SWR, CW, POTA and so on), so the descriptions and
+this manual still match them;</li>
+<li>decoded text, callsigns, macros, the logbook and country names;</li>
+<li>the radio's own messages (console replies and test results), the credits
+and licenses, and this manual.</li>
+</ul>
+<p>On the narrow bottom tiles, a long word is shown in a slightly smaller font
+so it fits. The translations are new: if a word reads wrongly in your
+language, please <a href="https://www.jeSDR.com/report.html" target="_blank" rel="noopener">report it</a> so it can be
+corrected.</p>
 <h2 id="themes">Themes<a class="hl" href="#themes" aria-label="Link to this section">#</a></h2>
-<p><strong>Themes…</strong> offers Midnight (the default), Outdoor (POTA), Night (red), High
-contrast, Ocean, Amber, Green phosphor, and Icom, Yaesu, Kenwood, Elecraft and
-Heathkit style. Each has its own waterfall colors. For night use pick
-<strong>Night (red)</strong>.</p>
+<p><strong>Themes…</strong> offers Midnight (the default), Outdoor (POTA), Night (red),
+Color-blind safe, High contrast, Ocean, Amber, Green phosphor, and Icom,
+Yaesu, Kenwood, Elecraft and Heathkit style. Each has its own waterfall
+colors. For night use pick <strong>Night (red)</strong>.</p>
+<p><strong>Color-blind safe</strong> is for operators with red-green color blindness (the
+most common kind), and works for most others too. Most themes show receive
+in green and transmit in red, which look alike to them. This theme shows
+receive in <strong>blue</strong>, transmit and alarms in <strong>orange</strong>, and warnings in
+<strong>yellow</strong>, which differ in brightness as well as color. The band ribbons use
+the Okabe-Ito colors chosen for color-blind readers, and the waterfall runs
+from dark blue through gray to yellow (the <em>Cividis</em> palette, also available
+in the theme editor for any theme). The FT8 grid map, the zero-beat
+indicator and the FT8 "new one" highlight follow the theme's colors too.</p>
 <p><strong>Outdoor (POTA)</strong> is for operating in sunlight, on a park or summit
 activation: a white screen with black text, heavier lettering, thicker
 borders and a waterfall that runs from white through green to dark red, so

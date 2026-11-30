@@ -59,15 +59,16 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.5.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.0</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-health">PA health</a><a href="#receiver-health">Receiver health</a><a href="#swr-bridge-check">SWR bridge check</a><a href="#lpf-sweep-low-pass-filters">LPF sweep (low-pass filters)</a><a href="#audio-and-i²c">Audio and I²C</a><a href="#console">Console</a></nav>
     <article><h1 id="diagnostics">Diagnostics<a class="hl" href="#diagnostics" aria-label="Link to this section">#</a></h1>
 <p><strong>More → Diagnostics</strong> has five self-tests for the radio's hardware (PA
 health, receiver health, SWR bridge check, the LPF sweep, audio and I²C). The
-<a href="PA-power-and-calibration.html#pa-bias-adjustment">PA bias adjustment</a> and the
-<a href="PA-power-and-calibration.html#frequency-calibration">frequency calibration</a>, which
-use the same machinery, are on the Calibration page. One runs
+<a href="PA-power-and-calibration.html#pa-bias-adjustment">PA bias adjustment</a>, the
+<a href="PA-power-and-calibration.html#frequency-calibration">frequency calibration</a> and the
+<a href="PA-power-and-calibration.html#birdie-reduction">birdie reduction</a>, which use the
+same machinery, are on the Calibration page. One runs
 at a time. Each result is kept on the radio (<code>~/jeSDR/data/diag_&lt;test&gt;.json</code>)
 and shown on the page the next time you open it. Rows are marked <strong>OK</strong>,
 <strong>Check</strong> or <strong>Fault</strong>, and the findings under each table say what to look
@@ -227,7 +228,8 @@ noisy supply, or RF getting into the bus.</li>
 </ul>
 <h2 id="console">Console<a class="hl" href="#console" aria-label="Link to this section">#</a></h2>
 <pre><code>diag pa [bands]              diag rx [bands]
-diag freq [MHz] | apply      diag bridge load|open [W]
+diag birdie [bands] | clear  diag freq [MHz] | apply
+diag bridge load|open [W]
 diag audio
 diag show &lt;test&gt;             diag stop | status | help</code></pre>
 <p>Bands: e.g. <code>80m,40m,20m</code> or <code>all</code>.</p></article>

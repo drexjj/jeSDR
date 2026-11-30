@@ -59,7 +59,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.5.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.0</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#ft8-ft4-and-ft2">FT8, FT4 and FT2</a><a href="#rtty">RTTY</a><a href="#psk">PSK</a><a href="#jtty">JTTY</a><a href="#js8">JS8</a><a href="#freedv-rade-v1">FreeDV RADE V1</a><a href="#mode-frequencies">Mode frequencies</a></nav>
     <article><h1 id="digital-modes">Digital modes<a class="hl" href="#digital-modes" aria-label="Link to this section">#</a></h1>
@@ -99,6 +99,11 @@ they fit without scrolling: the message buttons show only how each message
 ends (<strong>1 EN54</strong>, <strong>2 −10</strong>, … <strong>6 CQ</strong>; the whole message is in the status
 line above them), the buttons read <strong>DX…</strong>, <strong>Text…</strong> and <strong>Log</strong>, and the
 list leaves out the time-offset column.</p>
+<p><strong>Hearing your own tones:</strong> in FT8, FT4 and FT2 the <strong>Sidetone</strong> tile on the
+bottom bar (in place of Volume, which stays on the speaker button at the
+top) sets how loud your outgoing tones play on the speaker while you
+transmit, as CW sidetone does: 0 = quiet. It is the same <code>SIDETONE</code> setting
+as in CW. The receiver's volume doesn't change it.</p>
 <p><strong>Map</strong> shows a world map of the grids heard (yellow), grids in your log
 (green, red when logged today) and your own grid. It works without internet.</p>
 <p><strong>Tuning:</strong> choosing FT8, FT4, FT2, JTTY, PSK or RADE tunes to that mode's

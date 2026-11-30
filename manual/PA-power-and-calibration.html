@@ -59,9 +59,9 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.5.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.0</p></aside>
   <main>
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-power-calibration">PA power calibration</a><a href="#pa-bias-adjustment">PA bias adjustment</a><a href="#power-meter-swr-bridge-calibration">Power meter (SWR bridge) calibration</a><a href="#frequency-calibration">Frequency calibration</a><a href="#s-meter-calibration">S-meter calibration</a><a href="#birdie-shift">Birdie shift</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-power-calibration">PA power calibration</a><a href="#pa-bias-adjustment">PA bias adjustment</a><a href="#power-meter-swr-bridge-calibration">Power meter (SWR bridge) calibration</a><a href="#frequency-calibration">Frequency calibration</a><a href="#s-meter-calibration">S-meter calibration</a><a href="#birdie-reduction">Birdie reduction</a><a href="#birdie-shift">Birdie shift</a></nav>
     <article><h1 id="pa-power-and-calibration">PA power and calibration<a class="hl" href="#pa-power-and-calibration" aria-label="Link to this section">#</a></h1>
 <p><strong>More → Calibration</strong> has six sections: <strong>PA power</strong>, the <strong>PA bias</strong>
 (PA_BIAS1), the <strong>Power meter</strong> (SWR bridge), the <strong>Frequency</strong> (reference
@@ -69,9 +69,16 @@ crystal), the <strong>S-meter</strong> and the <strong>Receiver</strong> (birdie
 <a href="Diagnostics.html#lpf-sweep-low-pass-filters">Diagnostics</a> page.</p>
 <p><img src="images/settings-cal.jpg" alt="Calibration page" loading="lazy"></p>
 <h2 id="pa-power-calibration">PA power calibration<a class="hl" href="#pa-power-calibration" aria-label="Link to this section">#</a></h2>
-<p>The PA's gain changes from band to band, so each band has its own power
-scale. The <strong>PA power</strong> section of <strong>More → Calibration</strong> sets them all so
-that <strong>Drive 100 %</strong> gives the same power on every band. Run it once on a new
+<p>The sBitx PA does not give the same power on every band: it gives the most
+on the low bands and less and less toward 10 m. A V3 might give 30 W on 80 m
+but only 12 W on 10 m; a DE or V2 might give 42 W on 80 m and 18 W on 10 m.</p>
+<p>Each band has its own power scale. The <strong>PA power</strong> section of
+<strong>More → Calibration</strong> sets each band's scale so that <strong>Drive 100 %</strong> gives the
+target power (the board's rating, or less if you choose) on every band that
+can reach it. The low bands are turned down to the target; the higher bands
+that can't reach it are set to the most the PA gives there and marked
+<em>PA maximum</em>. So even after calibrating, expect less power on the higher bands
+than on the lower ones. Run it once on a new
 radio, after changing the PA or the low-pass filters, and whenever the power
 on some band looks wrong. Searching the settings for "pa power" finds it too.</p>
 <p>You need a <strong>dummy load</strong> rated for the full power, and a supply that can
@@ -95,8 +102,9 @@ few seconds of receive between bands; a whole run takes one to two minutes.
 The page shows the power, SWR, supply voltage and step live, and each band's
 old and new scale when it finishes.</p>
 <ul>
-<li>A band whose PA cannot reach the target (often 10–15 m at 40 W) is set to
-the lowest scale that gives its maximum, and shows <em>PA maximum</em>.</li>
+<li>A band whose PA cannot reach the target (the higher bands, and more of
+them at 40 W than at 25 W) is set to the lowest scale that gives its
+maximum, and shows <em>PA maximum</em> with the power it reached.</li>
 <li>The run <strong>stops</strong> on an SWR above 3:1, no measurable power, no readings from
 the SWR bridge, or battery protection lowering the drive. <strong>Stop</strong> un-keys
 at once. The band in progress keeps its old scale; bands already done keep
@@ -216,10 +224,48 @@ jack and tune it into the filter passband.</li>
 jeSDR starts, so the meter reads the same as before.</p>
 <p>Console: <code>smcal s9</code>, <code>smcal clear</code>, <code>smcal &lt;dB&gt;</code> (this band), bare <code>smcal</code>
 shows this band's value.</p>
+<h2 id="birdie-reduction">Birdie reduction<a class="hl" href="#birdie-reduction" aria-label="Link to this section">#</a></h2>
+<p><strong>More → Calibration → Birdie reduction.</strong> The steady tones the
+<a href="Diagnostics.html#receiver-health">receiver check</a> finds ("birdies") are made by the radio
+itself: its oscillators and their mixing products, its clocks, the Pi and the
+supply. Birdie reduction learns them once and then removes them while you
+receive, from the speaker, the waterfall and the IQ sent to programs
+(SDROxide, TCI, HPSDR).</p>
+<p>Put a dummy load or a 50 Ω terminator on the antenna jack and tap <strong>Start</strong>.
+It does not transmit; about four minutes for all bands. On each band it steps
+the dial across the band every 30 kHz and, at each spot, notes every steady
+carrier 10 dB or more above the noise from 50 Hz to 20 kHz either side, then
+looks again with the dial 1 kHz higher to see how each one moves when the
+radio retunes: some stay on their own frequency (a clock), some stay put in
+the receiver (they follow the dial), and the oscillators' mixing products
+move faster than the dial. So the radio knows where each birdie will be
+wherever you tune, in any mode.</p>
+<p>While receiving, each birdie expected in view is cancelled by a canceller
+about 3 Hz wide that locks onto it and follows its exact frequency, so a
+signal a few Hz away is untouched. At the end of the run the strongest spot of
+each band is measured again with the cancelling on.</p>
+<p>The table shows, for each band, the spots it listened at, the birdies it
+learned, the strongest, and what is left of it with the cancelling on
+(<strong>gone</strong> when it is down in the noise). A birdie still 15 dB or more up is
+listed under the table (it may drift more than the canceller follows: run it
+again with the radio warm). Strong carriers that didn't move in step with the
+dial are not learned and are counted there too.</p>
+<p><strong>Birdie reduction ON/OFF</strong> (<code>BIRDIE</code>) switches
+the cancelling; <strong>Forget</strong> drops what was learned. The learned birdies are
+kept on the radio (<code>~/jeSDR/data/birdies.dat</code>). Run it again after changing
+the radio's hardware or its supply, or the
+<a href="#birdie-shift">Birdie shift</a> (the birdies move with
+it, so the learned ones are used only at the shift they were learned at).
+With Birdie reduction on, the receiver check measures what the receiver
+hears; turn it off to see the radio's spurs as they are.</p>
 <h2 id="birdie-shift">Birdie shift<a class="hl" href="#birdie-shift" aria-label="Link to this section">#</a></h2>
 <p>Moves the radio's internal oscillator by a few Hz so its own spurious tones
 fall outside the audio you hear. Change it only if a steady tone sits on your
 signals.</p>
+<p>To remove the radio's own birdies instead, use the
+<a href="#birdie-reduction">birdie reduction</a> above: it learns them and cancels them
+while receiving. The birdies move with this shift, so after changing it run
+the birdie reduction again.</p>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
@@ -232,7 +278,8 @@ signals.</p>
 <tr><td>15 m</td><td><code>SMCAL15M</code></td><td>0</td><td>-200–200</td><td>S-meter calibration on 15 m, dB</td></tr>
 <tr><td>12 m</td><td><code>SMCAL12M</code></td><td>0</td><td>-200–200</td><td>S-meter calibration on 12 m, dB</td></tr>
 <tr><td>10 m</td><td><code>SMCAL10M</code></td><td>0</td><td>-200–200</td><td>S-meter calibration on 10 m, dB</td></tr>
-<tr><td>Birdie shift</td><td><code>BFO</code></td><td>0</td><td>-3000–3000</td><td>Moves the radio’s internal oscillator so its own spurious tones (birdies) fall outside the audio you hear. Change it only if a steady tone sits on your signals; Hz</td></tr>
+<tr><td>Birdie reduction</td><td><code>BIRDIE</code></td><td>ON</td><td>ON, OFF</td><td>Cancels the radio’s own birdies, learned by the birdie reduction (More → Calibration), in the speaker, the waterfall and the IQ sent to programs</td></tr>
+<tr><td>Birdie shift</td><td><code>BFO</code></td><td>0</td><td>-3000–3000</td><td>Moves the radio’s internal oscillator so its own spurious tones (birdies) fall outside the audio you hear. Change it only if a steady tone sits on your signals; Hz. Changing it needs a new birdie reduction run</td></tr>
 </tbody></table></div></article>
     <footer><p>jeSDR is Copyright © 2026 J. Kujawa, W9JES. · <a href="https://github.com/drexjj/jeSDR/releases" target="_blank" rel="noopener">Releases</a></p></footer>
   </main>

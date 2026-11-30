@@ -59,9 +59,9 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.5.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.0</p></aside>
   <main>
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#power-and-audio">Power and audio</a><a href="#alc-meter">ALC meter</a><a href="#ptt">PTT</a><a href="#tune">Tune</a><a href="#swr-protection">SWR protection</a><a href="#swr-scan">SWR scan</a><a href="#two-tone-test">Two-tone test</a><a href="#talking-from-another-device">Talking from another device</a><a href="#fm">FM</a><a href="#all-transmit-settings">All transmit settings</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#power-and-audio">Power and audio</a><a href="#alc-meter">ALC meter</a><a href="#ptt">PTT</a><a href="#external-amplifier">External amplifier</a><a href="#tune">Tune</a><a href="#swr-protection">SWR protection</a><a href="#swr-scan">SWR scan</a><a href="#two-tone-test">Two-tone test</a><a href="#talking-from-another-device">Talking from another device</a><a href="#fm">FM</a><a href="#all-transmit-settings">All transmit settings</a></nav>
     <article><h1 id="transmit">Transmit<a class="hl" href="#transmit" aria-label="Link to this section">#</a></h1>
 <p><strong>More → Transmit</strong>: power and microphone, PTT, the tune carrier, SWR
 protection and the SWR scan, a microphone in another device's browser, and
@@ -70,8 +70,11 @@ the FM repeater tone.</p>
 <h2 id="power-and-audio">Power and audio<a class="hl" href="#power-and-audio" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>Drive</strong> (1–100 %) is the transmit power. After the
-<a href="PA-power-and-calibration.html">PA power calibration</a>, 100 % gives the same
-power on every band.</li>
+<a href="PA-power-and-calibration.html">PA power calibration</a>, 100 % gives the target
+power on each band the PA can reach it on, and the PA's maximum on the
+higher bands where it can't: the sBitx PA gives less power toward 10 m.
+With <a href="#external-amplifier">External amp drive</a> on, 100 % gives the
+amplifier's drive power on every band instead.</li>
 <li><strong>Mic gain</strong> (0–50) is the codec's mic input level in percent, as on the
 earlier sBitx software. (A USB headset's microphone has its own gain: see
 <a href="Headset-and-USB-audio.html">Headset and USB audio</a>.) Talk at your normal level and watch the <strong>TX scope</strong> on the
@@ -115,6 +118,42 @@ wiring, and other microphones that fit it, are on
 <p>The <strong>RX/TX</strong> button in the header is press-and-hold PTT. The transmit
 timeout (<code>TOT</code>, 10 minutes) un-keys a stuck PTT; see
 <a href="Power-backup-shutdown-and-about.html#power--battery">Power and battery</a>.</p>
+<h2 id="external-amplifier">External amplifier<a class="hl" href="#external-amplifier" aria-label="Link to this section">#</a></h2>
+<p>To drive an external amplifier (a linear, or a transverter's input), turn on
+<strong>External amp drive</strong> (<code>EXTPA</code>) under <strong>More → Transmit → External
+amplifier</strong> and set <strong>Amplifier drive power</strong> (<code>EXTPA_W</code>, 1–40 W, default 5 W)
+to what your amplifier takes; check its maximum input power. <strong>Drive 100 %</strong>
+then gives that power on every band from 80 to 10 m, and lower Drive gives
+less, so the amplifier is never over-driven. The Drive tile reads e.g.
+<strong>100% amp</strong> while it is on. Use <strong>External PTT</strong> (above) to key the
+amplifier.</p>
+<p>How it holds the power:</p>
+<ul>
+<li>The radio measures its own output with its SWR bridge (into the
+amplifier's input). A single reading more than 10 % over the set power cuts
+the drive at once, within a few milliseconds, and the band remembers the
+lower level.</li>
+<li>Each band learns its level on a <strong>steady carrier</strong>: <strong>Tune</strong> (at any Tune
+power), CW key-down or FT8/FT4/FT2. It is moved toward the set power a step
+at a time until it is within a few percent. Voice only ever lowers it.</li>
+<li>A band that has never been used starts at about 40 % of the set power, so
+its first transmission is under it. Key <strong>Tune</strong> once on each band you use
+(a few seconds is enough) before operating on it.</li>
+<li>The bands' states show under the settings: <em>on target</em>, <em>learning</em>, <em>not
+used yet</em>, or <em>PA maximum</em> when the sBitx's PA can't give the set power on
+that band (then it gives the most it can). <strong>Learn again</strong> makes every band
+start low and learn again.</li>
+<li>Raising the set power scales the learned levels up; lowering it makes every
+band start low again. The levels are kept on the radio
+(<code>~/jeSDR/data/extpa.dat</code>).</li>
+<li>It is separate from the <a href="PA-power-and-calibration.html">PA power calibration</a>,
+which it never changes, and never drives above the calibration's 100 %
+level. Turn it off and the radio is back to its own power on each band.
+The PA calibration, the PA health check and the LPF sweep set it aside
+while they run, since they measure the radio's own PA: run them into a
+dummy load, not the amplifier.</li>
+</ul>
+<p>Console: <code>ampdrive</code> lists each band's state; <code>ampdrive reset</code> is Learn again.</p>
 <h2 id="tune">Tune<a class="hl" href="#tune" aria-label="Link to this section">#</a></h2>
 <p><strong>Tune</strong> (on the <a href="Quick-page.html">Quick page</a>, or console <code>tune on</code>) sends a
 steady carrier at <em>Tune power</em> for <em>Tune time</em> seconds, for an antenna tuner.</p>
@@ -197,6 +236,8 @@ that need one. Pick it from the list; <em>CTCSS receive</em> is on the
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>External PTT</td><td><code>ePTT</code></td><td>OFF</td><td>ON, OFF</td><td>Key an external amplifier</td></tr>
+<tr><td>External amp drive</td><td><code>EXTPA</code></td><td>OFF</td><td>ON, OFF</td><td>For driving an external amplifier: Drive 100 % gives the power below on every band (80–10 m), measured by the radio’s SWR bridge, and a reading over it cuts the drive at once. Each band learns its level on a steady carrier (Tune, CW, FT8); the PA calibration is not changed</td></tr>
+<tr><td>Amplifier drive power</td><td><code>EXTPA_W</code></td><td>5</td><td>1–40</td><td>Watts into the amplifier at Drive 100 %, 1–40 W. Check your amplifier’s maximum input power</td></tr>
 <tr><td>Mic PTT</td><td><code>LOCALPTT</code></td><td>ON</td><td>ON, OFF</td><td>The mic PTT keys the radio</td></tr>
 </tbody></table></div>
 <p><strong>Tune</strong></p>

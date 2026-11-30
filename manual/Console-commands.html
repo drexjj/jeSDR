@@ -59,7 +59,7 @@
 <li><a href="Console-commands.html" aria-current="page">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.5.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.0</p></aside>
   <main>
     
     <article><h1 id="console-commands">Console commands<a class="hl" href="#console-commands" aria-label="Link to this section">#</a></h1>
@@ -88,10 +88,12 @@ ifauto learn            auto IF gain: learn the band noise now
 smcal s9 | clear | &lt;dB&gt; S-meter on this band: calibrate to S9 / clear / set dB
 txcal start [W] [bands] PA power calibration into a DUMMY LOAD
 txcal stop|status
+ampdrive [reset]        the external amp drive (EXTPA): each band's state; reset = learn again
 bridgecal &lt;W&gt;           while TUNE is keyed: match the power reading to a wattmeter (sets BRIDGE)
 lpfsweep start [W] [A,B,C,D] sweep the output low-pass filters into a DUMMY LOAD
 lpfsweep show [all] | stop | status  the stored result (all: every frequency)
-diag pa|rx|bridge|audio|bias [...]  diagnostics (diag help; see Diagnostics)
+diag pa|rx|birdie|bridge|audio|bias [...]  diagnostics (diag help; see Diagnostics)
+diag birdie clear  forget the learned birdies (the birdie reduction)
 diag freq [MHz] | freq apply  frequency calibration from WWV/WWVH (see PA power and calibration)
 diag show &lt;test&gt; | stop | status
 diag bias [adjust|manual] | bias done [base_mA now_mA]  PA bias adjustment

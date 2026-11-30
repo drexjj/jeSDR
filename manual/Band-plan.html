@@ -59,7 +59,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.5.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.0</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#transmit-band-plan">Transmit band plan</a><a href="#us-license-class-and-privilege-ribbons">US license class and privilege ribbons</a><a href="#settings">Settings</a></nav>
     <article><h1 id="band-plan">Band plan<a class="hl" href="#band-plan" aria-label="Link to this section">#</a></h1>
@@ -86,6 +86,31 @@ Custom, so you can start from your country's plan and change it.</p>
 <p>The presets follow each country's rules as of November 2026. 60 m is often
 by permit or a separate license. <strong>Your license is what counts</strong>: if it
 differs from the preset, copy the plan to Custom and change it.</p>
+<h3 id="60-m-in-the-uk">60 m in the UK<a class="hl" href="#60-m-in-the-uk" aria-label="Link to this section">#</a></h3>
+<p>The 60 m band button covers 5250–5450 kHz, so every country's 60 m
+frequencies count as 60 m (band stack, S-meter calibration, logbook). With
+the <strong>UK</strong> plan the radio transmits only inside these eleven segments, and
+the whole signal must fit in one of them:</p>
+<div class="tw"><table>
+<thead><tr><th>Segment, kHz</th><th>Modes</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>5258.5–5264</td><td>CW and narrow digital</td><td>5262: CW QRP centre of activity</td></tr>
+<tr><td>5276–5284</td><td>all</td><td>5278.5 may be used for UK emergency communications</td></tr>
+<tr><td>5288.5–5292</td><td>all</td><td>5290: experimental beacons and WSPR</td></tr>
+<tr><td>5298–5307</td><td>all</td><td>5301 and 5304: common USB frequencies</td></tr>
+<tr><td>5313–5323</td><td>all</td><td>5317: the main AM frequency (6 kHz wide at most)</td></tr>
+<tr><td>5333–5338</td><td>all</td><td>5335: a common USB frequency</td></tr>
+<tr><td>5354–5358</td><td>all</td><td>5354: international (WRC-15) contacts</td></tr>
+<tr><td>5362–5374.5</td><td>all</td><td>5362–5370: the main UK digital-mode area; 5363: international contacts</td></tr>
+<tr><td>5378–5382</td><td>all</td><td>5379: a common USB frequency</td></tr>
+<tr><td>5395–5401.5</td><td>all</td><td>5398.5: the busiest UK USB frequency</td></tr>
+<tr><td>5403.5–5406.5</td><td>all</td><td>5403.5: the usual USB frequency for contacts with the USA and Canada</td></tr>
+</tbody></table></div>
+<p>The 60 m band-stack registers start on US frequencies, and two of them,
+5352 kHz CW and 5330.5 kHz USB, are outside the UK segments. Tune to a UK
+frequency once and the register keeps it. FT8 on the usual 5357 kHz dial
+fits the 5354–5358 segment only with a transmit tone below about 950 Hz;
+with a higher tone, use a dial in the 5362–5370 kHz digital area.</p>
 <h3 id="custom-ranges">Custom ranges<a class="hl" href="#custom-ranges" aria-label="Link to this section">#</a></h3>
 <p>Type kHz ranges as <code>low-high</code>, separated by spaces or commas, for example:</p>
 <pre><code>3500-3800 5351.5-5366.5 7000-7200 14000-14350</code></pre>
