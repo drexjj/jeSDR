@@ -66,9 +66,11 @@ a minute, the radio puts the previous version back.
 
 ## Copyright and licenses
 
-jeSDR is Copyright © 2026 J. Kujawa, W9JES. All rights reserved. It is built
-on the sBitx software created by Ashhar Farhan, VU2ESE. The enhanced code is by
-J. Kujawa, W9JES, with contributions from Jon W2JON, Alan N1QM, Lee W4WHL, Matt NM7D, Lars OZ7BX, Jeff KF7DYU, Mike KB2ML, Shawn K7IHZ, Jared KJ5DTK, Fabrizio F4VUK, Bob KD8CGH, Bob W7PUA, Phil KA9Q, Gerald K5SDR, Steve N3SB and Juan WP3DN. Thanks, with gratitude, to the community
+jeSDR is Copyright © 2026 J. Kujawa, W9JES. All rights reserved. It is a new
+program by J. Kujawa, W9JES, not a continuation of the sBitx 64-bit project.
+Parts of its radio core began as code from the sBitx software by Ashhar
+Farhan, VU2ESE (listed in THIRD_PARTY_NOTICES.md). Thanks to Jon W2JON, Alan N1QM, Lee W4WHL, Matt NM7D, Lars OZ7BX, Jeff KF7DYU, Mike KB2ML, Shawn K7IHZ, Jared KJ5DTK, Fabrizio F4VUK, Bob KD8CGH, Bob W7PUA, Phil KA9Q, Gerald K5SDR, Steve N3SB and Juan WP3DN for their work on the sBitx 64-bit
+project, which came before jeSDR. Thanks, with gratitude, to the community
 members of the Radio & Electronics Hub on Discord for their help and
 support. jeSDR includes
 software by others under their own licenses; see
