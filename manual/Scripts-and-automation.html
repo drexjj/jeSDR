@@ -62,7 +62,7 @@
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
 </ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#safety-first">Safety first</a><a href="#the-console-tcp-8081">The console (TCP 8081)</a><a href="#hamlib-rigctld-tcp-4532">Hamlib rigctld (TCP 4532)</a><a href="#which-to-use">Which to use</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#safety-first">Safety first</a><a href="#the-console-tcp-8081">The console (TCP 8081)</a><a href="#hamlib-rigctld-tcp-4532">Hamlib rigctld (TCP 4532)</a><a href="#which-to-use">Which to use</a><a href="#example-a-small-control-panel">Example: a small control panel</a></nav>
     <article><h1 id="scripts-and-automation">Scripts and automation<a class="hl" href="#scripts-and-automation" aria-label="Link to this section">#</a></h1>
 <p>Other programs, scripts and gadgets (a Stream Deck, Node-RED, Home
 Assistant, a shell script run by cron) can control the radio with plain
@@ -173,6 +173,9 @@ def jesdr(*commands, host="radio", port=8081):
                         values.append(None); break
             else:
                 time.sleep(0.05)
+        s.shutdown(socket.SHUT_WR)                # done; wait for the radio to close
+        while s.recv(1000):                       # (closing with unread text could
+            pass                                  #  lose the last commands)
     return values
 
 jesdr("band 40m", "mode CW", "WPM 22")
@@ -219,6 +222,195 @@ Hamlib: <strong>rigctld</strong>.</li>
 down): <strong>the console</strong>.</li>
 <li>Both can be used at the same time; changes from either show at once on
 every screen.</li>
+</ul>
+<h2 id="example-a-small-control-panel">Example: a small control panel<a class="hl" href="#example-a-small-control-panel" aria-label="Link to this section">#</a></h2>
+<p>A window with the frequency, the S-meter (power and SWR while
+transmitting), tuning buttons, band and mode buttons and a TX button, in
+about 130 lines of Python. It runs on the Pi's own desktop or on any
+computer on the same network.</p>
+<p><img src="images/panel-example.png" alt="The example panel" loading="lazy"></p>
+<p><strong>Run it</strong></p>
+<ol>
+<li>Save the code below as <code>jesdr_panel.py</code>.</li>
+<li>Change <code>RADIO = "radio"</code> to the radio's address (<code>localhost</code> on the Pi
+itself, otherwise its IP address or <code>&lt;hostname&gt;.local</code>).</li>
+<li>Run <code>python3 jesdr_panel.py</code>. It needs Python 3 and its standard
+<code>tkinter</code> (included on Windows and macOS; on the Pi or other Linux, if
+it is missing: <code>sudo apt install python3-tk</code>).</li>
+</ol>
+<p>Turn the mouse wheel over the frequency to tune in 100 Hz steps, or type
+a frequency in kHz and press Enter.</p>
+<p><strong>How it works</strong></p>
+<ul>
+<li><strong>Live display and tuning use Hamlib (port 4532).</strong> The panel keeps one
+Hamlib connection open and asks for the frequency, mode, PTT and meter
+twice a second (<code>f</code>, <code>m</code>, <code>t</code>, <code>l STRENGTH</code>; <code>l RFPOWER_METER_WATTS</code>
+and <code>l SWR</code> while transmitting). Tuning is <code>F</code>, TX is <code>T 1</code> / <code>T 0</code>.
+Hamlib allows many connections, so the panel can stay open alongside
+WSJT-X or a logger.</li>
+<li><strong>Band and mode buttons use the console (port 8081)</strong>, because
+<code>band 20m</code> and jeSDR's own modes (FT8, RTTY…) aren't in Hamlib. Each
+press connects, sends, and closes (about half a second), so the panel
+doesn't hold the console's one connection. A press fails with a
+message while a telnet session is connected.</li>
+<li>Hamlib reports jeSDR's data modes (FT8, FT4, RTTY, PSK) as <code>USB</code> and
+DIGI as <code>PKTUSB</code>, so the panel shows those names.</li>
+<li><strong>Closing the window un-keys the radio.</strong> Test into a dummy load first.</li>
+</ul>
+<pre><code class="lang-python">#!/usr/bin/env python3
+"""jeSDR mini panel: a small window that tunes the radio, changes band and
+mode, keys it, and shows the S-meter, power and SWR. Python 3, no extra
+packages (on the Pi: sudo apt install python3-tk if tkinter is missing)."""
+import socket, tkinter as tk
+
+RADIO = "radio"        # the radio's address; "localhost" on the Pi itself
+
+class Rig:
+    """One Hamlib connection (port 4532), kept open; reconnects if dropped."""
+    def __init__(self, host, port=4532):
+        self.addr, self.f = (host, port), None
+
+    def ask(self, cmd, lines=1):
+        if self.f is None:
+            s = socket.create_connection(self.addr, timeout=2)
+            self.f = s.makefile("rw", newline="\n")
+        try:
+            self.f.write(cmd + "\n"); self.f.flush()
+            out = [self.f.readline().strip() for _ in range(lines)]
+            if "" in out:
+                raise ConnectionError("connection closed")
+            return out
+        except OSError:
+            self.f = None
+            raise
+
+def console(*commands):
+    """Open the console (port 8081), send the commands, close."""
+    with socket.create_connection((RADIO, 8081), timeout=2) as s:
+        s.recv(200)                          # the "jesdr &lt;version&gt;" banner
+        s.sendall(("\n".join(commands) + "\n").encode())
+        s.shutdown(socket.SHUT_WR)           # "that's all"; the radio closes
+        try:
+            while s.recv(1000):              # read until it does, so nothing
+                pass                         # sent is lost to a reset
+        except OSError:
+            pass
+
+def s_units(db):                 # dB relative to S9 -&gt; "S7" or "S9+10"
+    return f"S9+{db}" if db &gt; 0 else f"S{max(0, 9 + round(db / 6))}"
+
+class Panel(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("jeSDR panel")
+        self.rig, self.freq, self.tx = Rig(RADIO), 0, False
+
+        self.f_lbl = tk.Label(self, text="--", font=("Helvetica", 32, "bold"))
+        self.f_lbl.grid(row=0, column=0, columnspan=6, pady=4)
+        self.f_lbl.bind("&lt;MouseWheel&gt;", lambda e: self.step(100 if e.delta &gt; 0 else -100))
+        self.f_lbl.bind("&lt;Button-4&gt;", lambda e: self.step(100))     # Linux wheel
+        self.f_lbl.bind("&lt;Button-5&gt;", lambda e: self.step(-100))
+        self.info = tk.Label(self, text="", font=("Helvetica", 14))
+        self.info.grid(row=1, column=0, columnspan=6)
+
+        for i, hz in enumerate((-1000, -100, 100, 1000)):
+            tk.Button(self, text=f"{hz:+}", width=6,
+                      command=lambda hz=hz: self.step(hz)).grid(row=2, column=i)
+        self.entry = tk.Entry(self, width=9)
+        self.entry.grid(row=2, column=4)
+        self.entry.bind("&lt;Return&gt;", self.go)
+        tk.Button(self, text="kHz", command=self.go).grid(row=2, column=5)
+
+        for i, b in enumerate(("80m", "40m", "30m", "20m", "17m", "15m")):
+            tk.Button(self, text=b, width=6,
+                      command=lambda b=b: self.send(f"band {b}")).grid(row=3, column=i)
+        for i, m in enumerate(("LSB", "USB", "CW", "AM", "FT8")):
+            tk.Button(self, text=m, width=6,
+                      command=lambda m=m: self.send(f"mode {m}")).grid(row=4, column=i)
+
+        self.tx_btn = tk.Button(self, text="TX", width=6, command=self.toggle_tx)
+        self.tx_btn.grid(row=4, column=5)
+        self.idle_bg = self.tx_btn.cget("bg")
+        self.protocol("WM_DELETE_WINDOW", self.quit_safely)
+        self.poll()
+
+    def send(self, *commands):           # band and mode: the console
+        try:
+            console(*commands)
+        except OSError as e:
+            self.info.config(text=f"console: {e}")
+
+    def step(self, hz):
+        if self.freq:
+            self.set_freq(self.freq + hz)
+
+    def go(self, _event=None):
+        try:
+            self.set_freq(round(float(self.entry.get()) * 1000))
+        except ValueError:
+            pass
+
+    def set_freq(self, hz):
+        try:
+            self.rig.ask(f"F {hz}")          # answers RPRT 0
+            self.freq = hz
+            self.f_lbl.config(text=f"{hz / 1000:,.2f}")
+        except OSError:
+            pass
+
+    def toggle_tx(self):
+        try:
+            self.rig.ask(f"T {0 if self.tx else 1}")
+        except OSError:
+            pass
+
+    def poll(self):                      # read the radio twice a second
+        try:
+            self.freq = int(self.rig.ask("f")[0])
+            mode = self.rig.ask("m", lines=2)[0]   # mode, then passband
+            self.tx = self.rig.ask("t")[0] == "1"
+            if self.tx:
+                watts, swr = self.rig.ask("l RFPOWER_METER_WATTS")[0], self.rig.ask("l SWR")[0]
+                meter = f"{watts} W   SWR {swr}"
+            else:
+                meter = s_units(int(self.rig.ask("l STRENGTH")[0]))
+            self.f_lbl.config(text=f"{self.freq / 1000:,.2f}")
+            self.info.config(text=f"{mode}   {meter}")
+            self.tx_btn.config(bg="red" if self.tx else self.idle_bg)
+        except (OSError, ValueError):
+            self.info.config(text="no connection to the radio")
+        self.after(500, self.poll)
+
+    def quit_safely(self):               # never leave the transmitter keyed
+        try:
+            if self.tx:
+                self.rig.ask("T 0")
+        except OSError:
+            pass
+        self.destroy()
+
+Panel().mainloop()</code></pre>
+<p><strong>Change it</strong></p>
+<ul>
+<li>More buttons: copy a <code>tk.Button(...)</code> line. Any console command works
+with <code>self.send(...)</code>, for example <code>self.send("tune on")</code>,
+<code>self.send("vk play 1")</code> or <code>self.send("cwtext CQ CQ DE W9XYZ K")</code>.</li>
+<li>More meters: <code>self.rig.ask("l ALC")</code>; <code>l ?</code> lists them all.</li>
+<li>Read any jeSDR setting the same way as the <a href="#the-console-tcp-8081">Python
+example</a> above, with <code>?NAME</code> on the console.</li>
+</ul>
+<p><strong>Other toolkits.</strong> The two pieces, <code>Rig.ask()</code> for Hamlib and
+<code>console()</code> for the console, are plain sockets and work unchanged with
+any toolkit.</p>
+<ul>
+<li><strong>GTK (PyGObject):</strong> make <code>Gtk.Button</code>s and connect their <code>clicked</code>
+signal to the same methods, and poll with <code>GLib.timeout_add(500, poll)</code>
+(return <code>True</code> from <code>poll</code> to keep it running) instead of <code>after</code>.</li>
+<li><strong>LVGL</strong> (C, for a small touch screen, or an ESP32 with a display as a
+Wi-Fi remote head): open a TCP socket to port 4532, send the same lines
+(<code>F 7074000\n</code>, <code>T 1\n</code>), and read the answers in an <code>lv_timer</code>
+callback every 500 ms; set <code>lv_label</code> text from them. Keep the socket
+non-blocking so the screen never freezes while the radio answers.</li>
 </ul></article>
     <footer><p>jeSDR is Copyright © 2026 J. Kujawa, W9JES. · <a href="https://github.com/drexjj/jeSDR/releases" target="_blank" rel="noopener">Releases</a></p></footer>
   </main>
