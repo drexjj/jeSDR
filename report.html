@@ -131,6 +131,16 @@
             </select>
           </div>
           <div class="field">
+            <label for="sdcard">Pi SD card</label>
+            <select id="sdcard" name="Pi SD card" required>
+              <option value="">Choose…</option>
+              <option>jeSDR SD card image (preconfigured)</option>
+              <option>sBitx SD card with sBitx v5.x software (preconfigured)</option>
+              <option>Other</option>
+            </select>
+            <p class="hint">The card the Pi starts from. For Other, say which in “What happened”.</p>
+          </div>
+          <div class="field">
             <label for="client">Used from <span class="opt-l">(optional)</span></label>
             <input id="client" name="Used from" type="text" placeholder="e.g. the radio's screen, Chrome on Windows, iPhone">
           </div>

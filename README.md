@@ -27,9 +27,9 @@ not affiliated with or endorsed by the makers of the sBitx.
 
 ## Install
 
-From the [latest release](https://github.com/drexjj/jeSDR/releases/latest):
-
-**SD card image** (`jesdr-<version>-sdcard.img.xz`)
+**SD card image**: from the newest release tagged **SD-Card**
+([find it](https://github.com/drexjj/jeSDR/releases?q=SD-Card&expanded=true)); the SD card images are separate releases from the program
+updates.
 
 1. Write it to a microSD card (16 GB or more) with Raspberry Pi Imager
    ("Use custom") or balenaEtcher.
@@ -47,7 +47,7 @@ Writing a new image erases the card. Your settings, log and voice messages
 are in `~/jeSDR/data` on the radio: copy that folder off first and back
 afterwards, or use the update button instead (below), which keeps them.
 
-**Package**, for a Raspberry Pi 4 or Pi 5 with Raspberry Pi OS 64-bit (Bookworm or later):
+**Package**, from the [latest release](https://github.com/drexjj/jeSDR/releases/latest), for a Raspberry Pi 4 or Pi 5 with Raspberry Pi OS 64-bit (Bookworm or later):
 
 ```console
 sudo apt install ./jesdr_<version>_arm64.deb

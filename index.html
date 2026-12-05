@@ -183,7 +183,7 @@
           <li>Open <code>https://&lt;radio&gt;:8443/</code>, or the jeSDR icon on the radio's desktop.</li>
         </ol>
         <p class="muted" style="font-size:.9rem;margin:0 0 12px">Works on a Pi 4 or a Pi 5: jeSDR drives the radio's GPIO and I²C through the kernel, with no GPIO library to install.</p>
-        <a class="btn" id="dl-img" href="https://github.com/drexjj/jeSDR/releases/latest">Get the SD card image</a>
+        <a class="btn" id="dl-img" href="https://github.com/drexjj/jeSDR/releases?q=SD-Card&amp;expanded=true">Get the SD card image</a>
       </div>
       <div class="card">
         <span class="tag">Recommended</span>
@@ -386,8 +386,9 @@ sudo apt install curl openssl python3 alsa-utils gpsd</pre>
 
 <script>
 // Latest release: latest.json is served from this same site (the repository's
-// main branch) and is the one place the version number comes from; the
-// GitHub API supplies the SD card image link if there is one.
+// main branch) and is the one place the version number comes from. The SD
+// card images are separate releases, tagged SD-Card…: the GitHub API finds
+// the newest one and its image file.
 (function () {
   const $ = id => document.getElementById(id);
   const fmtSize = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' kB';
@@ -407,14 +408,21 @@ sudo apt install curl openssl python3 alsa-utils gpsd</pre>
     })
     .catch(() => {});
 
-  fetch('https://api.github.com/repos/drexjj/jeSDR/releases/latest')
+  // the newest SD-Card… release (not a draft); its image file, or else its page
+  fetch('https://api.github.com/repos/drexjj/jeSDR/releases?per_page=100')
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(rel => {
-      const img = (rel.assets || []).find(a => /\.img(\.xz|\.gz|\.zip)?$/i.test(a.name));
+    .then(list => {
+      const sd = (list || [])
+        .filter(rel => !rel.draft && /^sd-card/i.test(rel.tag_name || ''))
+        .sort((a, b) => new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at))[0];
+      if (!sd) return;
+      const img = (sd.assets || []).find(a => /\.img(\.xz|\.gz|\.zip)?$/i.test(a.name));
       if (img) {
         $('dl-img').href = img.browser_download_url;
         $('dl-img').textContent = 'Download image (' + fmtSize(img.size) + ')';
-        $('hero-dl').href = img.browser_download_url;
+        $('dl-img').title = img.name + ' (' + sd.tag_name + ')';
+      } else {
+        $('dl-img').href = sd.html_url;   // the release page: the image is linked there
       }
     })
     .catch(() => {});
