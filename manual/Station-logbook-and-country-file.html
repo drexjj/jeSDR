@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#station">Station</a><a href="#logbook">Logbook</a><a href="#country-file">Country file</a><a href="#gps">GPS</a></nav>
     <article><h1 id="station-logbook-country-file-and-gps">Station, logbook, country file and GPS<a class="hl" href="#station-logbook-country-file-and-gps" aria-label="Link to this section">#</a></h1>
@@ -84,7 +85,27 @@ to a telnet cluster node, <code>ve7cc.net:23</code> by default; the node buttons
 others, or type any DXSpider, AR-Cluster or CC Cluster node as <code>host:port</code>.
 Spots appear as labels under the band ribbons at their frequency: tap one to
 tune there, hold it for the station's details. They fade and drop after
-<em>Spot age</em> minutes. Console: <code>cluster status|reconnect|send &lt;text&gt;</code> (for
+<em>Spot age</em> minutes.</p>
+<p><strong>Logging a spotted station.</strong> Tapping a spot also gets its call ready for
+the log:</p>
+<ol>
+<li>Tap the spot. The radio tunes there, and the <strong>Log</strong> tile shows the call
+above <em>Log</em>. In CW, RTTY, PSK and JTTY the call also becomes <strong>their
+call</strong> (the <em>Call</em> box, used by <code>{CALL}</code> in the macros); in FT8, FT4 and
+FT2 it becomes the <strong>DX call</strong>, with the messages set up to call it
+(nothing is sent until you start). An FT8 QSO already under way with
+another station is left alone.</li>
+<li>Work the station.</li>
+<li>Tap <strong>Log</strong>. A new QSO opens with the call filled in, and the time,
+frequency, band, mode, RST and power as for any new QSO.</li>
+<li>Check it, correct anything, and tap <strong>Save QSO</strong>.</li>
+</ol>
+<p>The call stays waiting until you save it, tap <strong>Clear</strong>, or tap another
+spot, so closing the log in between loses nothing. In FT8, FT4 and FT2 the
+dial stays put when the station is already in the passband (it is decoded
+there); otherwise the radio goes to the band's FT8 frequency, or puts the
+station about 1.5 kHz up. When the radio logs the FT8 QSO itself, the
+waiting call is dropped, so it isn't logged twice. Console: <code>cluster status|reconnect|send &lt;text&gt;</code> (for
 example a node filter command).</p>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
@@ -107,14 +128,18 @@ example a node filter command).</p>
 screen sees the same log. Open it with <strong>Log</strong> on the control strip.</p>
 <p><img src="images/log-new.png" alt="New QSO" loading="lazy"></p>
 <ul>
-<li><strong>New QSO:</strong> the time (UTC, taken when you start typing the call),
+<li><strong>New QSO:</strong> the time (UTC, taken when you start typing the call, or
+when the form opens with a <a href="#dx-cluster">spotted call</a>),
 frequency, band and mode come from the radio; mode chips pick SSB, CW, AM,
 FM, FT8, FT4, FT2, RTTY or PSK31. RST defaults suit the mode and the power
 is the peak of your last transmission. While you type a call it shows
 whether you have worked it before and fills in name, QTH and grid from the
 last QSO. Under the call: its country, continent, zones, and distance and
 bearing from your grid. <strong>QRZ</strong> opens its qrz.com page in a new tab (no
-QRZ login is kept on the radio).</li>
+QRZ login is kept on the radio).
+On a small screen with the on-screen keyboard up, the form shows only the
+fields and a slim <strong>Save QSO</strong> row, and <strong>Next</strong> steps from field to field;
+<strong>Done</strong> brings back the tabs and mode chips.</li>
 <li><strong>Logbook:</strong> newest first; search by call; tap a QSO to edit or delete it.</li>
 <li><strong>Export ADIF</strong> downloads the log; <strong>Import ADIF</strong> merges a file from
 another program, skipping QSOs already logged.</li>

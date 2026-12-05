@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#gain">Gain</a><a href="#filter">Filter</a><a href="#noise">Noise</a><a href="#squelch-and-tone">Squelch and tone</a><a href="#all-receive-settings">All receive settings</a></nav>
     <article><h1 id="receive">Receive<a class="hl" href="#receive" aria-label="Link to this section">#</a></h1>
@@ -70,10 +71,27 @@ settings. Most of them are also tiles on the control strip.</p>
 <ul>
 <li><strong>Volume</strong> is the speaker; the left knob and the header's volume button
 set the same value.</li>
+<li><strong>Speaker waits for the screen</strong> (<code>SPKWAIT</code>, on by default): when the
+radio starts at boot, the speaker stays silent until jeSDR opens on a
+screen: the radio's own (the desktop app or kiosk on the Pi) or a browser
+on another device (after signing in, when the
+<a href="Display-and-themes.html#web-interface-password">web interface password</a> is
+on). Turning or pushing the volume knob opens it too. Turn it off to hear
+the speaker as soon as the radio has started.</li>
 <li><strong>IF gain</strong> is the receiver's input gain (the codec ahead of the ADC). Set
 it so the band noise moves the S-meter a little; too much and strong
 signals overload, too little and weak ones fall into the ADC's own noise.
 The S-meter allows for the IF gain, so it reads the same at any setting.</li>
+<li><strong>AGC</strong> evens out the audio: weak signals are turned up and strong ones
+down, so in SSB, CW, AM and FM a strong station comes out about as loud as
+a weak one. The speed sets how long it holds the gain after a loud peak
+before letting the level come back up: <strong>FAST</strong> about 50 ms, <strong>MED</strong> about
+0.2 s, <strong>SLOW</strong> about 0.5 s; SLOW suits SSB voice best. <strong>OFF</strong> never turns
+strong signals down, so their loudness follows the signal. In data modes (FT8, RTTY, PSK,
+DIGI…) the AGC only adds gain to weak signals and never turns strong ones
+down, so a strong station doesn't push weaker ones down for the decoders.
+The console's <code>agcstat</code> shows the input level and the gain the AGC is
+applying.</li>
 <li><strong>Attenuator</strong> (6, 12, 18 dB) helps when a very strong signal overloads the
 receiver: the waterfall goes solid and audio distorts. The sBitx has no RF
 attenuator, so this lowers the gain ahead of the ADC.</li>
@@ -132,6 +150,7 @@ of the 38 standard tones from the list.</li>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Volume</td><td><code>AUDIO</code></td><td>20</td><td>0–100</td><td>Speaker volume (the left knob)</td></tr>
+<tr><td>Speaker waits for the screen</td><td><code>SPKWAIT</code></td><td>ON</td><td>ON, OFF</td><td>After start-up the speaker stays silent until jeSDR opens on the radio's screen or another device, or the volume knob is used</td></tr>
 <tr><td>AGC</td><td><code>AGC</code></td><td>SLOW</td><td>OFF, SLOW, MED, FAST</td><td>Automatic gain control speed</td></tr>
 <tr><td>IF gain</td><td><code>IF</code></td><td>60</td><td>0–100</td><td>Receiver input gain</td></tr>
 <tr><td>Auto IF gain</td><td><code>IFAUTO</code></td><td>OFF</td><td>ON, OFF</td><td>Moves the IF gain to keep the band noise steady on the S-meter: less gain when the band is noisy or a signal would overload, more when it is quiet. Set the IF gain you like, then turn it on: it holds that noise level. Setting the IF gain by hand turns it off</td></tr>

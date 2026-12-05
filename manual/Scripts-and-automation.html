@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts and automation · jeSDR manual</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: light)" srcset="images/jesdr-logo-600.png"><img src="images/jesdr-logo-dark-600.png" alt="jeSDR" width="92" height="38"></picture><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">jeSDR.com</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Start</strong></p>
+<ul>
+<li><a href="Installing-and-updating.html">Installing and updating</a></li>
+<li><a href="The-main-screen.html">The main screen</a></li>
+<li><a href="Quick-page.html">Quick page</a></li>
+</ul>
+<p><strong>Operating</strong></p>
+<ul>
+<li><a href="Receive.html">Receive</a></li>
+<li><a href="Transmit.html">Transmit</a></li>
+<li><a href="Band-plan.html">Band plan</a></li>
+<li><a href="Equalizer.html">Equalizer</a></li>
+<li><a href="CW-voice-keyer-and-recordings.html">CW, voice keyer, recordings</a></li>
+<li><a href="Digital-modes.html">Digital modes</a></li>
+<li><a href="Tuning-knobs-and-MIDI.html">Tuning, knobs and MIDI</a></li>
+<li><a href="Display-and-themes.html">Display and themes</a></li>
+</ul>
+<p><strong>Station</strong></p>
+<ul>
+<li><a href="Station-logbook-and-country-file.html">Station, logbook, country file, GPS</a></li>
+<li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
+<li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
+<li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html" aria-current="page">Scripts and automation</a></li>
+<li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
+<li><a href="Diagnostics.html">Diagnostics</a></li>
+<li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
+</ul>
+<p><strong>The radio</strong></p>
+<ul>
+<li><a href="Opening-the-case.html">Opening the case</a></li>
+<li><a href="SD-card-images-and-backups.html">SD card images and backups</a></li>
+<li><a href="Managing-the-jeSDR-service.html">Managing the jeSDR service</a></li>
+<li><a href="sBitx-hardware.html">sBitx hardware and upgrades</a></li>
+<li><a href="No-RF-output.html">No RF output</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="All-settings.html">All settings A–Z</a></li>
+<li><a href="Console-commands.html">Console commands</a></li>
+<li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#safety-first">Safety first</a><a href="#the-console-tcp-8081">The console (TCP 8081)</a><a href="#hamlib-rigctld-tcp-4532">Hamlib rigctld (TCP 4532)</a><a href="#which-to-use">Which to use</a></nav>
+    <article><h1 id="scripts-and-automation">Scripts and automation<a class="hl" href="#scripts-and-automation" aria-label="Link to this section">#</a></h1>
+<p>Other programs, scripts and gadgets (a Stream Deck, Node-RED, Home
+Assistant, a shell script run by cron) can control the radio with plain
+text over the network. Anything that can open a TCP connection and send a
+line of text will do.</p>
+<div class="tw"><table>
+<thead><tr><th>Interface</th><th>Port</th><th>Speaks</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td><strong>Console</strong></td><td>TCP 8081</td><td>jeSDR's own commands and settings</td><td>Anything jeSDR can do: every setting, FT8, CW text, the voice keyer, calibration, shut down</td></tr>
+<tr><td><strong>Hamlib rigctld</strong></td><td>TCP 4532</td><td>the standard Hamlib "NET rigctl" commands</td><td>Frequency, mode, PTT, levels and meters, with tools that already speak Hamlib</td></tr>
+<tr><td><strong>TCI</strong></td><td>TCP 50001</td><td>TCI (WebSocket)</td><td>SDR programs; see <a href="Connecting-other-programs.html#sdroxide">Connecting other programs</a></td></tr>
+</tbody></table></div>
+<p>The radio can also <em>send</em> to other programs: decodes and QSOs over UDP
+(see <a href="Connecting-other-programs.html#logging-programs">Logging programs</a>).</p>
+<p>On the Pi itself use <code>localhost</code>; from another computer use the radio's
+IP address or <code>&lt;hostname&gt;.local</code>. Below, <code>radio</code> stands for that address.</p>
+<h2 id="safety-first">Safety first<a class="hl" href="#safety-first" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>There is no password</strong> on the console or Hamlib (the
+<a href="Display-and-themes.html#web-interface-password">web interface password</a> covers
+only the web interface). Anyone who can reach the radio on the network
+can tune it and transmit. Keep these ports on your own network: don't
+forward 8081 or 4532 on your router. For operating from away, use a VPN
+(WireGuard, Tailscale or your router's own). Turn off what you don't use:
+<code>CONSOLE OFF</code>, <code>HAMLIB OFF</code> (<strong>More → Network</strong>, then restart).</li>
+<li><strong>A script that transmits must also stop.</strong> End with <code>rx</code> (or <code>T 0</code> on
+Hamlib), and test it into a dummy load first. The transmit timeout
+(<code>TOT</code>, 10 minutes by default; <strong>More → Power &amp; battery</strong>) un-keys a
+transmitter left on. SWR protection works as usual.</li>
+<li>You are the control operator for whatever a script sends.</li>
+</ul>
+<h2 id="the-console-tcp-8081">The console (TCP 8081)<a class="hl" href="#the-console-tcp-8081" aria-label="Link to this section">#</a></h2>
+<p><strong>How it talks</strong></p>
+<ul>
+<li>Connect to port 8081. The radio sends one line, <code>jesdr &lt;version&gt;</code>.</li>
+<li>Send commands as lines of text. Several lines in one write are fine, and
+a last line without a line ending runs after 0.15 s. Commands run in the
+order sent and are not case-sensitive.</li>
+<li>The commands are on <a href="Console-commands.html">Console commands</a>. Every setting
+can be set by its console name (<a href="All-settings.html">All settings</a>):
+<code>&lt;NAME&gt; &lt;value&gt;</code>, for example <code>WPM 20</code> or <code>AUDIO 30</code>.</li>
+<li><strong>Reading a setting:</strong> send <code>?NAME</code>, for example <code>?FREQ</code>. One line comes
+back, <code>FREQ 14074000</code>: the name and the value, the same form that sets it
+(so a script can save settings and send them back later). An unknown name
+gives <code>?NAME: no such setting</code>. The answer comes after any commands sent
+before it, so <code>mode CW</code> then <code>?MODE</code> reads <code>MODE CW</code>.</li>
+<li>Most commands that set something answer nothing; others (<code>status</code>,
+<code>band</code>, <code>txplan</code>…) print text. While you are connected you also see the
+radio's other console messages, so look for the line you want rather than
+taking the next one.</li>
+<li><strong>One connection at a time.</strong> A second connection gets <em>the console is
+in use by another connection</em> and is closed. Scripts should connect, send,
+and close; close a telnet session before running a script.</li>
+<li><code>exit</code> stops jeSDR; don't send it by accident. <code>system poweroff</code> shuts
+the Pi down.</li>
+</ul>
+<p><strong>Useful commands for scripts</strong></p>
+<div class="tw"><table>
+<thead><tr><th>To</th><th>Send</th></tr></thead>
+<tbody>
+<tr><td>Tune / change mode</td><td><code>freq 14074000</code>, <code>mode FT8</code> (USB LSB CW CWR AM FM DIGI JS8 FT8 FT4 FT2 JTTY RTTY PSK RADE)</td></tr>
+<tr><td>Change band (band stacking)</td><td><code>band 20m</code>, <code>band 40m 2</code></td></tr>
+<tr><td>Read the frequency or mode</td><td><code>?FREQ</code>, <code>?MODE</code></td></tr>
+<tr><td>Volume, IF gain, drive</td><td><code>AUDIO 30</code>, <code>IF 60</code>, <code>DRIVE 50</code></td></tr>
+<tr><td>Key / un-key (local mic)</td><td><code>tx</code>, <code>rx</code></td></tr>
+<tr><td>Tune carrier</td><td><code>tune on</code>, <code>tune off</code></td></tr>
+<tr><td>Send CW text</td><td><code>cwtext CQ CQ DE W9XYZ K</code>, <code>cwstop</code></td></tr>
+<tr><td>Voice keyer</td><td><code>vk play 1</code>, <code>vk stop</code></td></tr>
+<tr><td>FT8</td><td><code>ft8 cq</code>, <code>ft8 halt</code>, <code>ft8 hunt on</code></td></tr>
+<tr><td>Mute</td><td><code>mute on</code>, <code>mute off</code></td></tr>
+<tr><td>Radio state</td><td><code>status</code></td></tr>
+<tr><td>Shut down / restart the Pi</td><td><code>system poweroff</code>, <code>system reboot</code></td></tr>
+</tbody></table></div>
+<p><strong>From a shell (Linux, the Pi, macOS)</strong></p>
+<p><code>nc</code> (netcat) sends a few commands and closes:</p>
+<pre><code class="lang-sh"># go to the FT8 frequency on 20 m
+printf 'mode FT8\nfreq 14074000\n' | nc -q 1 radio 8081
+
+# read the frequency
+printf '?FREQ\n' | nc -q 1 radio 8081 | awk '$1 == "FREQ" { print $2 }'</code></pre>
+<p>(On macOS use <code>nc -G 2 radio 8081</code>; <code>-q</code> is the Linux netcat's.)
+For typing commands by hand: <code>telnet radio 8081</code>.</p>
+<p><strong>Scheduled: FT8 on 20 m every morning, the Pi off at night</strong> (cron on the
+Pi, <code>crontab -e</code>):</p>
+<pre><code>0 6 * * *   printf 'band 20m\nmode FT8\nfreq 14074000\n' | nc -q 1 localhost 8081
+30 23 * * * printf 'system poweroff\n' | nc -q 1 localhost 8081</code></pre>
+<p><strong>Python</strong> (any computer; no extra packages):</p>
+<pre><code class="lang-python">import socket, time
+
+def jesdr(*commands, host="radio", port=8081):
+    """Send console commands; return the values asked for with ?NAME."""
+    values = []
+    with socket.create_connection((host, port), timeout=5) as s:
+        f = s.makefile("rw", newline="\n")
+        f.readline()                              # the "jesdr &lt;version&gt;" banner
+        for c in commands:
+            f.write(c + "\n"); f.flush()
+            if c.startswith("?"):
+                name = c[1:].strip().upper()
+                while True:                       # skip the radio's other messages
+                    line = f.readline()
+                    if not line:
+                        raise ConnectionError("the console closed the connection")
+                    line = line.rstrip("\r\n")
+                    if line.upper().startswith(name + " "):
+                        values.append(line[len(name) + 1:]); break
+                    if line.upper().startswith("?" + name + ":"):
+                        values.append(None); break
+            else:
+                time.sleep(0.05)
+    return values
+
+jesdr("band 40m", "mode CW", "WPM 22")
+print(jesdr("?FREQ", "?MODE"))               # e.g. ['7030000', 'CW']</code></pre>
+<p><strong>Windows PowerShell:</strong></p>
+<pre><code class="lang-powershell">function Send-Jesdr([string[]]$Commands, [string]$Radio = 'radio') {
+  $c = New-Object System.Net.Sockets.TcpClient($Radio, 8081)
+  $w = New-Object System.IO.StreamWriter($c.GetStream())
+  $w.NewLine = "`n"
+  foreach ($cmd in $Commands) { $w.WriteLine($cmd) }
+  $w.Flush(); Start-Sleep -Milliseconds 300; $c.Close()
+}
+Send-Jesdr 'mode USB', 'freq 14250000'</code></pre>
+<p><strong>Buttons and home automation.</strong> Most of these can send text to a TCP
+port: in Node-RED a <em>tcp request</em> node (host, port 8081, payload
+<code>vk play 1\n</code>), in Home Assistant a <code>shell_command</code> running the <code>nc</code> line
+above, on a Stream Deck a plug-in or script that runs <code>nc</code> or the Python
+above. Each press opens the console, sends, and closes.</p>
+<h2 id="hamlib-rigctld-tcp-4532">Hamlib rigctld (TCP 4532)<a class="hl" href="#hamlib-rigctld-tcp-4532" aria-label="Link to this section">#</a></h2>
+<p>The radio answers the standard Hamlib network protocol (rig model 2,
+"Hamlib NET rigctl"), the same one WSJT-X uses. With Hamlib's <code>rigctl</code>
+tool (on the Pi: <code>sudo apt install libhamlib-utils</code>; Windows and macOS:
+the Hamlib release):</p>
+<pre><code class="lang-sh">rigctl -m 2 -r radio:4532 f                # read the frequency
+rigctl -m 2 -r radio:4532 F 7074000        # set it
+rigctl -m 2 -r radio:4532 M USB 2700       # mode and passband
+rigctl -m 2 -r radio:4532 l STRENGTH       # S-meter, dB relative to S9
+rigctl -m 2 -r radio:4532 T 1              # key (then T 0 to un-key)
+rigctl -m 2 -r radio:4532 b "CQ TEST"      # send CW text
+rigctl -m 2 -r radio:4532                  # interactive: type commands, q quits</code></pre>
+<p>Without <code>rigctl</code>, send the same short commands as lines to port 4532: one
+answer line per value (<code>f</code> → <code>14074000</code>), and <code>RPRT 0</code> (done) or
+<code>RPRT -n</code> (error) after a set:</p>
+<pre><code class="lang-sh">printf 'f\nl RFPOWER_METER_WATTS\nl SWR\n' | nc -q 1 radio 4532</code></pre>
+<p>Several Hamlib connections may be open at once (up to 10), alongside the
+console. <code>l ?</code> and <code>u ?</code> list the levels and functions the radio supports;
+the full list is under
+<a href="Connecting-other-programs.html#wsjt-x-fldigi-and-other-hamlib-programs">WSJT-X, fldigi and other Hamlib programs</a>.</p>
+<h2 id="which-to-use">Which to use<a class="hl" href="#which-to-use" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Only frequency, mode, PTT and meters, or a tool that already speaks
+Hamlib: <strong>rigctld</strong>.</li>
+<li>Anything else (bands, FT8, CW text, the voice keyer, settings, shut
+down): <strong>the console</strong>.</li>
+<li>Both can be used at the same time; changes from either show at once on
+every screen.</li>
+</ul></article>
+    <footer><p>jeSDR is Copyright © 2026 J. Kujawa, W9JES. · <a href="https://github.com/drexjj/jeSDR/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html" aria-current="page">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#wsjt-x-fldigi-and-other-hamlib-programs">WSJT-X, fldigi and other Hamlib programs</a><a href="#audio-for-programs-on-the-pi">Audio for programs on the Pi</a><a href="#sdroxide">SDROxide</a><a href="#browser-audio">Browser audio</a><a href="#network">Network</a><a href="#logging-programs">Logging programs</a></nav>
     <article><h1 id="connecting-other-programs">Connecting other programs<a class="hl" href="#connecting-other-programs" aria-label="Link to this section">#</a></h1>
@@ -71,7 +72,7 @@
 <tr><td><strong>TCI</strong> (WebSocket)</td><td>TCP 50001</td><td>SDROxide, loggers, TCI-aware apps: IQ to the program, TX audio modulated by the radio, two-way control</td></tr>
 <tr><td><strong>HPSDR Protocol 1</strong> (Hermes-Lite 2)</td><td>UDP 1024</td><td>SDROxide, SparkSDR, SDR Console: the program does the DSP and sends TX IQ</td></tr>
 <tr><td><strong>Web UI</strong></td><td>TCP 8443 (HTTPS), 8080</td><td>the radio's screen in any browser</td></tr>
-<tr><td><strong>Console</strong></td><td>TCP 8081</td><td>set-up and status (<a href="Console-commands.html">Console commands</a>)</td></tr>
+<tr><td><strong>Console</strong></td><td>TCP 8081</td><td>set-up, status, and scripts (<a href="Console-commands.html">Console commands</a>, <a href="Scripts-and-automation.html">Scripts and automation</a>)</td></tr>
 <tr><td><strong>Audio devices</strong></td><td>PipeWire: <em>jeSDR Receive</em>, <em>jeSDR Transmit</em>, <em>jeSDR Speaker</em></td><td>the radio's audio for programs on the Pi (<a href="#audio-for-programs-on-the-pi">below</a>)</td></tr>
 <tr><td><strong>MIDI</strong></td><td>ALSA <code>jeSDR:Controls</code></td><td>the knobs, key and PTT (<a href="Tuning-knobs-and-MIDI.html#midi">MIDI</a>)</td></tr>
 <tr><td><strong>WSJT-X UDP</strong>, <strong>ADIF UDP</strong></td><td>your choice</td><td>GridTracker, JTAlert, Log4OM, N1MM+</td></tr>
@@ -90,7 +91,8 @@ method <strong>CAT</strong>.</li>
 NB, drive, mic gain, keyer speed, compressor, monitor and AGC all work both
 ways, and changes show up at once on the radio's screen. The S-meter, power
 and SWR can be read; CW text can be sent with <code>b</code> / <code>\send_morse</code>. <code>l ?</code> and
-<code>u ?</code> list the supported levels and functions.</p>
+<code>u ?</code> list the supported levels and functions. For using it from your own
+scripts (<code>rigctl</code>, <code>nc</code>), see <a href="Scripts-and-automation.html#hamlib-rigctld-tcp-4532">Scripts and automation</a>.</p>
 <p><strong>JS8Call</strong> is set up the same way (rig <em>Hamlib NET rigctl</em>, PTT CAT, audio
 jeSDR Receive / jeSDR Transmit), but choose <strong>JS8</strong> on the radio rather than DIGI: jeSDR then
 also reads JS8Call through its TCP API and shows its traffic in the JS8 panel.

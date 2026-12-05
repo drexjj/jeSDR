@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#power-and-audio">Power and audio</a><a href="#alc-meter">ALC meter</a><a href="#ptt">PTT</a><a href="#external-amplifier">External amplifier</a><a href="#tune">Tune</a><a href="#swr-protection">SWR protection</a><a href="#swr-scan">SWR scan</a><a href="#two-tone-test">Two-tone test</a><a href="#talking-from-another-device">Talking from another device</a><a href="#fm">FM</a><a href="#all-transmit-settings">All transmit settings</a></nav>
     <article><h1 id="transmit">Transmit<a class="hl" href="#transmit" aria-label="Link to this section">#</a></h1>
@@ -115,8 +116,16 @@ and as the bar's tooltip. Hamlib programs can read it as the <code>ALC</code> le
 wiring, and other microphones that fit it, are on
 <a href="sBitx-hardware.html#microphones">sBitx hardware</a>.</li>
 </ul>
-<p>The <strong>RX/TX</strong> button in the header is press-and-hold PTT. The transmit
-timeout (<code>TOT</code>, 10 minutes) un-keys a stuck PTT; see
+<p>The <strong>RX/TX</strong> button in the header is press-and-hold PTT.</p>
+<p><strong>PTT hotkey</strong>: with a keyboard, hold the <strong>space bar</strong> to talk and release it
+to receive, the same as holding the RX/TX button (with
+<a href="#talking-from-another-device">this device's microphone</a> when chosen). It works
+in USB, LSB, AM, FM and RADE, and not while you are typing in a text box.
+Under <strong>More → Transmit → PTT hotkey</strong>, <strong>Change…</strong> and then a key picks
+another key (Esc keeps the current one), and <strong>Off</strong> turns it off. Each
+browser keeps its own choice, like the theme. If the page loses focus while
+the key is held (another window, another tab), the radio un-keys.</p>
+<p>The transmit timeout (<code>TOT</code>, 10 minutes) un-keys a stuck PTT; see
 <a href="Power-backup-shutdown-and-about.html#power--battery">Power and battery</a>.</p>
 <h2 id="external-amplifier">External amplifier<a class="hl" href="#external-amplifier" aria-label="Link to this section">#</a></h2>
 <p>To drive an external amplifier (a linear, or a transverter's input), turn on
@@ -133,8 +142,7 @@ amplifier.</p>
 amplifier's input). A single reading more than 10 % over the set power cuts
 the drive at once, within a few milliseconds, and the band remembers the
 lower level.</li>
-<li>Each band learns its level on a <strong>steady carrier</strong>: <strong>Tune</strong> (at any Tune
-power), CW key-down or FT8/FT4/FT2. It is moved toward the set power a step
+<li>Each band learns its level on a <strong>steady carrier</strong>: <strong>Tune</strong>, CW key-down or FT8/FT4/FT2. It is moved toward the set power a step
 at a time until it is within a few percent. Voice only ever lowers it.</li>
 <li>A band that has never been used starts at about 40 % of the set power, so
 its first transmission is under it. Key <strong>Tune</strong> once on each band you use
@@ -156,7 +164,28 @@ dummy load, not the amplifier.</li>
 <p>Console: <code>ampdrive</code> lists each band's state; <code>ampdrive reset</code> is Learn again.</p>
 <h2 id="tune">Tune<a class="hl" href="#tune" aria-label="Link to this section">#</a></h2>
 <p><strong>Tune</strong> (on the <a href="Quick-page.html">Quick page</a>, or console <code>tune on</code>) sends a
-steady carrier at <em>Tune power</em> for <em>Tune time</em> seconds, for an antenna tuner.</p>
+steady carrier for <em>Tune time</em> seconds, for an antenna tuner.</p>
+<p>The carrier is <em>Tune watts</em> (<code>TUNE_W</code>, 1–30 W, default 5) on every band, held by the power
+meter (SWR bridge). Antenna tuners want a known power, inside their own
+minimum and maximum, and Drive % gives different watts on every band (the PA
+is not flat: 15 % may be 5 W on 80 m when 10 m needs 60 %).</p>
+<ul>
+<li>Each band remembers its carrier level, so the next Tune there starts close.
+A band's first Tune starts at about 40 % of the watts and climbs to them in
+under a second once the tuner has found the match.</li>
+<li>A reading more than 10 % over the watts cuts the carrier at once, whatever
+the match. While the tuner is still searching (SWR 2.5 or more) the level
+is never raised, since the forward reading can't be trusted then.</li>
+<li>If a band can't give the watts at the PA calibration's 100 %, it stays at
+that maximum.</li>
+<li>With the <a href="#external-amplifier">external amp drive</a> on, Tune uses the lower
+of <em>Tune watts</em> and its watts.</li>
+<li>The <em>Tune power</em> tile on the strip (digital modes) shows and sets the watts.</li>
+</ul>
+<p><strong>The SWR protection is off during Tune</strong>: an antenna tuner's search swings
+the match, and a trip would stop the tune. The power holding keeps the
+forward power at <em>Tune watts</em> whatever the load, so the PA sees only that.
+The protection is back as soon as Tune ends.</p>
 <p>While it is on, the <strong>Tune</strong> button shows the power and SWR, and a red strip
 across the top of the menu shows them too, with a bar for the power and a
 <strong>Stop</strong> button. The menu covers the meter, so you can watch the tuner
@@ -168,7 +197,8 @@ or on a trip.</p>
 most antennas) on any transmit path, the drive drops to 1 % and remote
 drive changes are ignored. <strong>Status</strong> shows <em>OK</em> or the trip; fix the
 antenna, then <strong>Clear trip</strong> and set the drive back. Turning protection off
-takes two taps and is not recommended. Console: <code>maxvswr</code>, <code>swrreset</code>.</p>
+takes two taps and is not recommended. Console: <code>maxvswr</code>, <code>swrreset</code>.
+It stands aside during <a href="#tune">Tune</a>, so an antenna tuner can search.</p>
 <h2 id="swr-scan">SWR scan<a class="hl" href="#swr-scan" aria-label="Link to this section">#</a></h2>
 <p><strong>Scan SWR across this band</strong> (also in the band sheet) keys a carrier at
 <em>SWR scan drive</em> (10 %) and steps it across the band the dial is on in <em>SWR
@@ -210,7 +240,8 @@ accept the certificate warning once.</p>
 <li><strong>Test mic</strong> shows the level. <strong>Browser's auto gain</strong> lets the device
 level your voice; <strong>Browser mic level</strong> (<code>WEBTXLVL</code>) is the gain at the
 radio.</li>
-<li>Hold <strong>PTT</strong> and talk (USB, LSB, AM, FM, DIGI or RADE). The audio goes
+<li>Hold <strong>PTT</strong> (or the <a href="#ptt">PTT hotkey</a>, the space bar) and talk (USB,
+LSB, AM, FM, DIGI or RADE). The audio goes
 through the usual chain: compressor, equalizer, CESSB.</li>
 </ol>
 <p>Releasing PTT, closing the page, or 1.5 s without audio (lost Wi-Fi) un-keys
@@ -244,7 +275,7 @@ that need one. Pick it from the list; <em>CTCSS receive</em> is on the
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Tune power</td><td><code>TNPWR</code></td><td>20</td><td>1–100</td><td>Drive for TUNE, %</td></tr>
+<tr><td>Tune watts</td><td><code>TUNE_W</code></td><td>5</td><td>1–30</td><td>The Tune carrier on every band, held by the power meter</td></tr>
 <tr><td>Tune time</td><td><code>TNDUR</code></td><td>5</td><td>2–30</td><td>TUNE stops by itself after this many seconds</td></tr>
 </tbody></table></div>
 <p><strong>SWR protection</strong></p>

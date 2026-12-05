@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-screen">The screen</a><a href="#receiving">Receiving</a><a href="#transmitting">Transmitting</a><a href="#digital-modes">Digital modes</a><a href="#the-pi">The Pi</a></nav>
     <article><h1 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h1>
@@ -68,6 +69,11 @@
 certificate. Choose <em>Advanced → Proceed</em> once on each device. After changing
 the radio's address, delete <code>~/jeSDR/data/jesdr_cert.pem</code> and
 <code>jesdr_key.pem</code> and restart to make a new one.</p>
+<p><strong>Another device shows a sign-in page, or "Wrong password".</strong> The
+<a href="Display-and-themes.html#web-interface-password">web interface password</a> is on.
+If the password is forgotten, set a new one, or turn it off, on the radio's
+own screen (<strong>More → Display</strong>), which never asks. After five wrong tries,
+wait a minute.</p>
 <p><strong>The page doesn't load at all.</strong> Check the service on the radio:</p>
 <pre><code class="lang-console">sudo systemctl status jesdr
 journalctl -u jesdr -f</code></pre>
@@ -75,6 +81,17 @@ journalctl -u jesdr -f</code></pre>
 <a href="Managing-the-jeSDR-service.html">Managing the jeSDR service</a>.</p>
 <p>Nothing else may use the audio codec or the GPIO: remove any other radio
 program from the desktop autostart.</p>
+<p><strong>The page won't open on a Windows computer the first time.</strong> One operator
+could not open the radio in Chrome on Windows 11 after installing, however
+often they tried. What got it working:</p>
+<ol>
+<li>Restart the jeSDR service on the radio: <code>sudo systemctl restart jesdr</code>.</li>
+<li>Open <code>https://&lt;radio&gt;:8443/</code> in another browser, such as Edge, and accept
+the certificate warning (<em>Advanced → Continue</em>).</li>
+<li>Go back to Chrome and open the page again.</li>
+</ol>
+<p>After that, Chrome opened it every time. If it still fails, check the
+service with the commands above, and see the next entry.</p>
 <p><strong>ERR_TOO_MANY_RETRIES or "This site can't be reached" on some phones or
 computers, while others work.</strong> The device isn't letting the browser reach
 devices on your home network. Newer Android versions, iPhones, iPads and Macs
@@ -178,6 +195,11 @@ it plays. The radio's volume knob sets its level.</p>
 <p><strong>A red Pi badge.</strong> The Pi is hot or short of power: check
 <strong>More → Power &amp; battery</strong>. Under-voltage can corrupt the SD card; use a
 supply that holds the voltage while transmitting.</p>
+<p><strong>The Pi gets hot (75–90 °C).</strong> A Pi 4 that shows the jeSDR window on its own
+screen needs a fan. Without one, if the heat keeps coming back, operate from
+a browser on another computer (<code>https://&lt;radio&gt;:8443/</code>), where that computer
+does the drawing, or lower <strong>More → Display → Waterfall speed</strong> on the
+radio's screen. The next entry shows what is using the CPU.</p>
 <p><strong>The Pi's CPU is near 100 %.</strong> jeSDR itself uses about a quarter of one
 core; most of the load is what draws and sends the screen. In <code>htop</code>:</p>
 <ul>

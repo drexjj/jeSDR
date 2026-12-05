@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,12 +60,14 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
-    
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#language">Language</a><a href="#themes">Themes</a><a href="#web-interface-password">Web interface password</a></nav>
     <article><h1 id="display-and-themes">Display and themes<a class="hl" href="#display-and-themes" aria-label="Link to this section">#</a></h1>
 <p><strong>More → Display</strong> holds the look of the screen. These settings are kept in
-each browser, so the radio's touchscreen and a phone can differ.</p>
+each browser, so the radio's touchscreen and a phone can differ. The
+<a href="#web-interface-password">web interface password</a> at the bottom is the
+radio's own.</p>
 <p><img src="images/settings-display.png" alt="Display settings" loading="lazy"></p>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
@@ -77,6 +80,7 @@ each browser, so the radio's touchscreen and a phone can differ.</p>
 <tr><td><strong>Band privilege ribbons</strong></td><td>All classes, My class (from <em>US license class</em>) or Off. With another country's band plan, one row shows where you may transmit</td></tr>
 <tr><td><strong>DX cluster spots on the scope</strong></td><td>show or hide the spot labels in this browser</td></tr>
 <tr><td><strong>On-screen keyboard</strong></td><td>AUTO shows it on touchscreens without a keyboard</td></tr>
+<tr><td><strong>Password for other devices</strong></td><td>ON: browsers on other devices must sign in. See <a href="#web-interface-password">Web interface password</a></td></tr>
 </tbody></table></div>
 <h2 id="language">Language<a class="hl" href="#language" aria-label="Link to this section">#</a></h2>
 <p>The screens, buttons and settings can be shown in <strong>English</strong>, <strong>Spanish</strong>,
@@ -121,7 +125,37 @@ Daylight theme gets it automatically.</p>
 <p><strong>Customize</strong> opens the selected theme in an editor with a live preview:
 every color, the waterfall palette and a red filter for night use. Save it
 as your own theme. <strong>Export</strong> gives the theme as text, and <strong>Import…</strong> on
-another browser takes it in.</p></article>
+another browser takes it in.</p>
+<h2 id="web-interface-password">Web interface password<a class="hl" href="#web-interface-password" aria-label="Link to this section">#</a></h2>
+<p>Under <strong>More → Display → Web interface password</strong>, a password keeps other
+people on your network (or anyone reaching the radio from outside) out of
+the web interface.</p>
+<ol>
+<li>Type a password (4 to 128 characters) in <strong>Password</strong> and tap <strong>Set</strong>.</li>
+<li>Turn <strong>Password for other devices</strong> (<code>WEBPASS</code>) <strong>ON</strong>.</li>
+</ol>
+<p>From then on a browser on another device gets a sign-in page first. After
+signing in it stays signed in for 30 days, until jeSDR restarts, or until
+the password is changed. <strong>The radio's own screen never asks</strong>, so you can't
+lock yourself out there: to change or forget the password, go to the radio.</p>
+<ul>
+<li>Turning it on, or setting a new password, signs out every other device
+at once; they get the sign-in page.</li>
+<li>Five wrong passwords from one device lock it out for a minute.</li>
+<li>The radio keeps only a salted, one-way hash of the password (in
+<code>~/jeSDR/data/webpass</code>), not the password itself, and it is not part of
+<a href="Power-backup-shutdown-and-about.html#backup">backups</a>. After a restore, set the password again.</li>
+<li>Sign in over the HTTPS address (<code>https://&lt;radio&gt;:8443/</code>, what other
+devices are sent to by default), so the password is not sent in the
+clear. With HTTPS turned off (<code>UI_TLS_PORT 0</code>), it is.</li>
+<li>It protects the web interface only. The console (TCP 8081), Hamlib
+(4532), TCI and HPSDR have no password: turn off the ones you don't use
+under <strong>More → Network</strong> (see
+<a href="Scripts-and-automation.html#safety-first">Scripts and automation</a>). From the
+console, <code>WEBPASS OFF</code> turns the password off.</li>
+<li>Don't open the radio to the internet with port forwarding, even with a
+password: use a VPN to operate from away.</li>
+</ul></article>
     <footer><p>jeSDR is Copyright © 2026 J. Kujawa, W9JES. · <a href="https://github.com/drexjj/jeSDR/releases" target="_blank" rel="noopener">Releases</a></p></footer>
   </main>
 </div>

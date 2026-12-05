@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#header">Header</a><a href="#scope-and-waterfall">Scope and waterfall</a><a href="#control-strip">Control strip</a><a href="#mode-panels">Mode panels</a><a href="#smaller-screens">Smaller screens</a></nav>
     <article><h1 id="the-main-screen">The main screen<a class="hl" href="#the-main-screen" aria-label="Link to this section">#</a></h1>
@@ -95,7 +96,7 @@ Double-tap the button to point the right knob at the volume.</p>
 <p>A band button goes to the register you used last on that band. Tapping the
 band you are already on steps to its next register, and the three registers
 of the current band are shown underneath to pick one directly. Each register
-remembers frequency, mode, filter, drive, tune power and IF gain; where you
+remembers frequency, mode, filter, drive and IF gain; where you
 were is saved when you leave it. The registers live on the radio, so every
 screen shares them. <strong>SWR scan…</strong> is described on the <a href="Transmit.html#swr-scan">Transmit</a> page.</p>
 <h3 id="mode-sheet-and-keypad">Mode sheet and keypad<a class="hl" href="#mode-sheet-and-keypad" aria-label="Link to this section">#</a></h3>
@@ -125,13 +126,24 @@ are on the <a href="Display-and-themes.html">Display and themes</a> page.</li>
 <p>The tiles along the bottom change with the mode: SSB, CW, the digital modes,
 FT8/FT4/FT2, RADE and AM/FM each have their own set. In FT8, FT4 and FT2
 <strong>Sidetone</strong> (your own tones while transmitting) takes Volume's place; the
-volume is always on the speaker button at the top.</p>
+volume is always on the speaker button at the top.
+<strong>IF gain</strong> (the receiver's input gain, see <a href="Receive.html">Receive</a>) and
+<strong>Drive</strong> are on the strip in every mode, side by side with IF gain on the
+left. When a value is too long for its tile, it is shown in a
+smaller font.</p>
+<p>In CW the <strong>RIT</strong> tile (next to Pitch) moves the receiver without moving
+your transmit frequency: drag it, scroll it or turn the right knob after
+tapping it, 10 Hz a step; changing it turns RIT on, and the tile lights up
+with the offset. <strong>Hold</strong> it to set RIT back to 0 and off. (RIT is also on
+the <a href="Quick-page.html">Quick page</a>, in every mode.)</p>
 <ul>
 <li><strong>Drag or scroll</strong> a tile to change its value.</li>
 <li><strong>Tap</strong> a tile to point the radio's right knob at it; push the knob (or
 wait 10 s) to go back to tuning. Some tiles open a sheet instead (Filter,
 Equalizer, Voice keyer).</li>
 <li><strong>Log</strong> opens the <a href="Station-logbook-and-country-file.html#logbook">logbook</a>;
+after you tap a cluster spot it shows the call and opens a new QSO with it
+filled in;
 <strong>More</strong> opens the settings.</li>
 </ul>
 <h3 id="filter">Filter<a class="hl" href="#filter" aria-label="Link to this section">#</a></h3>

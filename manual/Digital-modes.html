@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#ft8-ft4-and-ft2">FT8, FT4 and FT2</a><a href="#rtty">RTTY</a><a href="#psk">PSK</a><a href="#jtty">JTTY</a><a href="#js8">JS8</a><a href="#freedv-rade-v1">FreeDV RADE V1</a><a href="#mode-frequencies">Mode frequencies</a></nav>
     <article><h1 id="digital-modes">Digital modes<a class="hl" href="#digital-modes" aria-label="Link to this section">#</a></h1>
@@ -131,9 +132,10 @@ slot. <em>TX watchdog</em> (10 minutes) stops automatic transmitting when you ha
 not touched anything for that long: automatic operation still needs you at
 the station.</p>
 <h3 id="portable-activations">Portable activations<a class="hl" href="#portable-activations" aria-label="Link to this section">#</a></h3>
-<p>Set <strong>Activating</strong> (POTA, SOTA, WWFF or IOTA) and <strong>Your reference</strong>. Your
-CQ says <code>CQ POTA</code>, every other CQ sends the reference, and every QSO (FT8 or
-logged by hand) is logged with <code>MY_SIG</code>, <code>MY_SIG_INFO</code> and the matching
+<p>Set <strong>Activating</strong> (POTA, SOTA, WWFF or IOTA) and <strong>Your reference</strong>. Every
+CQ is the standard <code>CQ POTA &lt;call&gt; &lt;grid&gt;</code> (FT8 has no standard way to send a
+park or summit number, so it isn't sent), and every QSO (FT8 or logged by
+hand) is logged with <code>MY_SIG</code>, <code>MY_SIG_INFO</code> and the matching
 <code>MY_*_REF</code> field. The logbook's <strong>Activations</strong> tab downloads each day's file
 for the program (see <a href="Station-logbook-and-country-file.html#logbook">Logbook</a>).</p>
 <p><img src="images/settings-digi.jpg" alt="FT8 and digital settings" loading="lazy"></p>
@@ -167,8 +169,8 @@ for the program (see <a href="Station-logbook-and-country-file.html#logbook">Log
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Activating</td><td><code>XOTA</code></td><td>OFF</td><td>OFF, POTA, SOTA, WWFF, IOTA</td><td>POTA, SOTA, WWFF or IOTA: CQ says so, every other CQ sends your reference, and QSOs are logged with it</td></tr>
-<tr><td>Your reference</td><td><code>XOTA_REF</code></td><td>(empty)</td><td>text</td><td>Park, summit or island, e.g. US-1234 (up to 10 characters go on air)</td></tr>
+<tr><td>Activating</td><td><code>XOTA</code></td><td>OFF</td><td>OFF, POTA, SOTA, WWFF, IOTA</td><td>POTA, SOTA, WWFF or IOTA: CQ says so (CQ POTA …), and QSOs are logged with your reference</td></tr>
+<tr><td>Your reference</td><td><code>XOTA_REF</code></td><td>(empty)</td><td>text</td><td>Park, summit or island, e.g. US-1234: logged with each QSO, not sent in FT8</td></tr>
 </tbody></table></div>
 <h2 id="rtty">RTTY<a class="hl" href="#rtty" aria-label="Link to this section">#</a></h2>
 <p><img src="images/mode-rtty.jpg" alt="RTTY mode" loading="lazy"></p>

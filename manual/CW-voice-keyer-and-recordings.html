@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#cw">CW</a><a href="#voice-keyer">Voice keyer</a><a href="#recordings">Recordings</a></nav>
     <article><h1 id="cw-voice-keyer-and-recordings">CW, voice keyer and recordings<a class="hl" href="#cw-voice-keyer-and-recordings" aria-label="Link to this section">#</a></h1>
@@ -82,6 +83,10 @@ key, ring = dot) and set <strong>More → CW → Key type</strong>:</p>
 (level, independent of the volume) and <strong>Break-in delay</strong> (how long after
 the last element the radio returns to receive) complete it. <strong>Reverse
 paddles</strong> swaps dot and dash for left-handed operators.</p>
+<p>The break-in delay applies to macros and typed text too: the radio is back
+on receive that long after the last element, so you hear a reply that
+starts right away. Lower it (down to 50 ms) for faster break-in; raise it if
+the transmitter drops out between words you send by hand.</p>
 <h3 id="keyer-timing">Keyer timing<a class="hl" href="#keyer-timing" aria-label="Link to this section">#</a></h3>
 <p>Under <strong>More → CW → Timing</strong>:</p>
 <div class="tw"><table>

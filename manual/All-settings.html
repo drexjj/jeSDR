@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     
     <article><h1 id="all-settings-az">All settings A–Z<a class="hl" href="#all-settings-az" aria-label="Link to this section">#</a></h1>
@@ -84,6 +85,7 @@
 <tr><td><code>CLUSTER</code></td><td>Cluster connection</td><td><a href="Station-logbook-and-country-file.html">Station</a></td><td>OFF</td><td>ON, OFF</td></tr>
 <tr><td><code>CLUSTER_AGE</code></td><td>Spot age</td><td><a href="Station-logbook-and-country-file.html">Station</a></td><td>30</td><td>5–120</td></tr>
 <tr><td><code>CLUSTER_HOST</code></td><td>Cluster node address</td><td><a href="Station-logbook-and-country-file.html">Station</a></td><td>ve7cc.net:23</td><td>text</td></tr>
+<tr><td><code>CODEC_PPM</code></td><td>Codec clock correction</td><td><a href="PA-power-and-calibration.html#codec-clock-calibration">Calibration</a></td><td>0</td><td>ppm, set by Apply</td></tr>
 <tr><td><code>COMP</code></td><td>Compressor</td><td><a href="Transmit.html">Transmit</a></td><td>0</td><td>0–10</td></tr>
 <tr><td><code>CONSOLE</code></td><td>Console</td><td><a href="Connecting-other-programs.html">Network</a></td><td>ON</td><td>ON, OFF</td></tr>
 <tr><td><code>CTCSS_RX</code></td><td>CTCSS receive</td><td><a href="Receive.html">Receive</a></td><td>OFF</td><td>OFF or one of the 38 standard tones (67.0–250.3 Hz)</td></tr>
@@ -199,6 +201,7 @@
 <tr><td><code>SMCAL60M</code></td><td>60 m</td><td><a href="PA-power-and-calibration.html">Calibration</a></td><td>0</td><td>-200–200</td></tr>
 <tr><td><code>SMCAL80M</code></td><td>80 m</td><td><a href="PA-power-and-calibration.html">Calibration</a></td><td>0</td><td>-200–200</td></tr>
 <tr><td><code>SOLAR</code></td><td>Band conditions</td><td><a href="Clock-and-band-conditions.html">Clock &amp; conditions</a></td><td>ON</td><td>ON, OFF</td></tr>
+<tr><td><code>SPKWAIT</code></td><td>Speaker waits for the screen</td><td><a href="Receive.html">Receive</a></td><td>ON</td><td>ON, OFF</td></tr>
 <tr><td><code>SQL</code></td><td>Squelch</td><td><a href="Receive.html">Receive</a></td><td>0</td><td>0–20</td></tr>
 <tr><td><code>STEP</code></td><td>Tuning step</td><td><a href="Tuning-knobs-and-MIDI.html">Tuning and knobs</a></td><td>100H</td><td>10H, 100H, 500H, 1K, 10K</td></tr>
 <tr><td><code>TCI</code></td><td>TCI server</td><td><a href="Connecting-other-programs.html">Network</a></td><td>ON</td><td>ON, OFF</td></tr>
@@ -206,9 +209,9 @@
 <tr><td><code>TCI_PORT</code></td><td>TCI port</td><td><a href="Connecting-other-programs.html">Network</a></td><td>50001</td><td>1–65535</td></tr>
 <tr><td><code>TCI_TXLEVEL</code></td><td>TCI TX level</td><td><a href="Connecting-other-programs.html">Network</a></td><td>100</td><td>1–200</td></tr>
 <tr><td><code>TNDUR</code></td><td>Tune time</td><td><a href="Transmit.html">Transmit</a></td><td>5</td><td>2–30</td></tr>
-<tr><td><code>TNPWR</code></td><td>Tune power</td><td><a href="Transmit.html">Transmit</a></td><td>20</td><td>1–100</td></tr>
 <tr><td><code>TOT</code></td><td>Transmit timeout</td><td><a href="Power-backup-shutdown-and-about.html">Power &amp; battery</a></td><td>10</td><td>0–30</td></tr>
 <tr><td><code>TTDUR</code></td><td>Two-tone time</td><td><a href="Transmit.html">Transmit</a></td><td>30</td><td>5–120</td></tr>
+<tr><td><code>TUNE_W</code></td><td>Tune watts</td><td><a href="Transmit.html#tune">Transmit</a></td><td>5</td><td>1–30</td></tr>
 <tr><td><code>TUNEKNOB</code></td><td>Tuning knob</td><td><a href="Tuning-knobs-and-MIDI.html">Tuning and knobs</a></td><td>ON</td><td>ON, OFF</td></tr>
 <tr><td><code>TXEDGES</code></td><td>Custom ranges</td><td><a href="Band-plan.html">Band plan</a></td><td>(empty)</td><td>text</td></tr>
 <tr><td><code>TXEQ</code></td><td>Transmit EQ</td><td><a href="Equalizer.html">Equalizer</a></td><td>OFF</td><td>ON, OFF</td></tr>
@@ -236,6 +239,7 @@
 <tr><td><code>VKREPEAT</code></td><td>Voice keyer repeat</td><td><a href="CW-voice-keyer-and-recordings.html">Voice keyer</a></td><td>6</td><td>1–60</td></tr>
 <tr><td><code>VOLKNOB</code></td><td>Volume knob</td><td><a href="Tuning-knobs-and-MIDI.html">Tuning and knobs</a></td><td>ON</td><td>ON, OFF</td></tr>
 <tr><td><code>VOLMIDI</code></td><td>Volume knob to MIDI</td><td><a href="Tuning-knobs-and-MIDI.html">Tuning and knobs</a></td><td>OFF</td><td>ON, OFF</td></tr>
+<tr><td><code>WEBPASS</code></td><td>Password for other devices</td><td><a href="Display-and-themes.html#web-interface-password">Display</a></td><td>OFF</td><td>ON, OFF</td></tr>
 <tr><td><code>WEBTXLVL</code></td><td>Browser mic level</td><td><a href="Transmit.html">Transmit</a></td><td>100</td><td>0–200</td></tr>
 <tr><td><code>WPM</code></td><td>Speed</td><td><a href="CW-voice-keyer-and-recordings.html">CW</a></td><td>12</td><td>5–50</td></tr>
 <tr><td><code>WSJTX_UDP</code></td><td>WSJT-X UDP</td><td><a href="Connecting-other-programs.html">Logging programs</a></td><td>(empty)</td><td>text</td></tr>

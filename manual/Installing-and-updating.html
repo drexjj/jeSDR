@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#choose-a-way-to-install">Choose a way to install</a><a href="#opening-the-radios-screen">Opening the radio's screen</a><a href="#updates">Updates</a><a href="#kernel-i2c-and-the-clock">Kernel I2C and the clock</a><a href="#where-your-data-lives">Where your data lives</a></nav>
     <article><h1 id="installing-and-updating">Installing and updating<a class="hl" href="#installing-and-updating" aria-label="Link to this section">#</a></h1>
@@ -70,6 +71,11 @@ library (WiringPi) is needed; SPI must stay off (<code>dtparam=spi=on</code> in
 config.txt takes the pins the filters and the volume knob use). The SD card image is made on a Pi 4: on a Pi 5, run the one-line
 installer once after the first start. Nothing else may use the audio codec or the GPIO at the
 same time, so remove any other radio program from the desktop autostart.</p>
+<p><strong>Cooling.</strong> A Pi 4 that shows the jeSDR window on its own screen needs a
+fan: drawing the waterfall keeps it busy, and without a fan it can reach
+75–90 °C. Without a fan, if the heat keeps coming back, operate from a
+browser on another computer, or lower <strong>More → Display → Waterfall speed</strong>
+on the radio's screen (see <a href="Troubleshooting.html#the-pi">Troubleshooting</a>).</p>
 <h2 id="choose-a-way-to-install">Choose a way to install<a class="hl" href="#choose-a-way-to-install" aria-label="Link to this section">#</a></h2>
 <div class="tw"><table>
 <thead><tr><th></th><th>Use it when</th><th>Keeps your data</th></tr></thead>
@@ -78,10 +84,13 @@ same time, so remove any other radio program from the desktop autostart.</p>
 <tr><td><strong>One-line installer</strong></td><td>you already run Raspberry Pi OS on the radio</td><td>yes</td></tr>
 <tr><td><strong>Package (.deb)</strong></td><td>the codec is already set up</td><td>yes</td></tr>
 </tbody></table></div>
-<p>The installer and the package come from the <a href="https://github.com/drexjj/jeSDR/releases/latest" target="_blank" rel="noopener">latest release</a>; the SD card images are separate releases, tagged <strong>SD-Card</strong> (<a href="https://github.com/drexjj/jeSDR/releases?q=SD-Card&amp;expanded=true" target="_blank" rel="noopener">find them</a>).</p>
+<p>The installer and the package come from the
+<a href="https://github.com/drexjj/jeSDR/releases/latest" target="_blank" rel="noopener">latest release</a>; the SD card
+images are separate releases, tagged <strong>SD-Card</strong> (<a href="https://github.com/drexjj/jeSDR/releases?q=SD-Card&amp;expanded=true" target="_blank" rel="noopener">find them</a>).</p>
 <h3 id="sd-card-image">SD card image<a class="hl" href="#sd-card-image" aria-label="Link to this section">#</a></h3>
 <ol>
-<li>Download the image (<code>.img.xz</code>) from the newest release tagged <strong>SD-Card</strong> (<a href="https://github.com/drexjj/jeSDR/releases?q=SD-Card&amp;expanded=true" target="_blank" rel="noopener">find it</a>).</li>
+<li>Download the image (<code>.img.xz</code>) from the newest release tagged <strong>SD-Card</strong>
+(<a href="https://github.com/drexjj/jeSDR/releases?q=SD-Card&amp;expanded=true" target="_blank" rel="noopener">find it</a>).</li>
 <li>Write it to a microSD card (16 GB or more) with Raspberry Pi Imager
 (<em>Use custom</em>) or balenaEtcher.</li>
 <li>Put the card in the radio and switch on. The first start takes a little

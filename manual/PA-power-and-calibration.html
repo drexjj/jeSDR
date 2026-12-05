@@ -41,6 +41,7 @@
 <li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
 <li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
 <li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
 <li><a href="PA-power-and-calibration.html" aria-current="page">PA power and calibration</a></li>
 <li><a href="Diagnostics.html">Diagnostics</a></li>
 <li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
@@ -59,13 +60,14 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.0</p></aside>
+</ul><p class="ver">jeSDR 1.9.1</p></aside>
   <main>
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-power-calibration">PA power calibration</a><a href="#pa-bias-adjustment">PA bias adjustment</a><a href="#power-meter-swr-bridge-calibration">Power meter (SWR bridge) calibration</a><a href="#frequency-calibration">Frequency calibration</a><a href="#s-meter-calibration">S-meter calibration</a><a href="#birdie-reduction">Birdie reduction</a><a href="#birdie-shift">Birdie shift</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-power-calibration">PA power calibration</a><a href="#pa-bias-adjustment">PA bias adjustment</a><a href="#power-meter-swr-bridge-calibration">Power meter (SWR bridge) calibration</a><a href="#codec-clock-calibration">Codec clock calibration</a><a href="#frequency-calibration">Frequency calibration</a><a href="#s-meter-calibration">S-meter calibration</a><a href="#birdie-reduction">Birdie reduction</a><a href="#birdie-shift">Birdie shift</a></nav>
     <article><h1 id="pa-power-and-calibration">PA power and calibration<a class="hl" href="#pa-power-and-calibration" aria-label="Link to this section">#</a></h1>
-<p><strong>More → Calibration</strong> has six sections: <strong>PA power</strong>, the <strong>PA bias</strong>
-(PA_BIAS1), the <strong>Power meter</strong> (SWR bridge), the <strong>Frequency</strong> (reference
-crystal), the <strong>S-meter</strong> and the <strong>Receiver</strong> (birdie shift). The LPF sweep is on the
+<p><strong>More → Calibration</strong> has seven sections: <strong>PA power</strong>, the <strong>PA bias</strong>
+(PA_BIAS1), the <strong>Power meter</strong> (SWR bridge), the <strong>Codec clock</strong> (WM8731),
+the <strong>Frequency</strong> (reference crystal), the <strong>S-meter</strong> and the <strong>Receiver</strong>
+(birdie shift). The LPF sweep is on the
 <a href="Diagnostics.html#lpf-sweep-low-pass-filters">Diagnostics</a> page.</p>
 <p><img src="images/settings-cal.jpg" alt="Calibration page" loading="lazy"></p>
 <h2 id="pa-power-calibration">PA power calibration<a class="hl" href="#pa-power-calibration" aria-label="Link to this section">#</a></h2>
@@ -191,6 +193,40 @@ it measures with this meter. SWR readings don't change (they are a ratio).</p>
 <tbody>
 <tr><td>SWR bridge</td><td><code>BRIDGE</code></td><td>100</td><td>25–400</td><td>Power meter calibration for your board: higher reads lower</td></tr>
 </tbody></table></div>
+<h2 id="codec-clock-calibration">Codec clock calibration<a class="hl" href="#codec-clock-calibration" aria-label="Link to this section">#</a></h2>
+<p><strong>More → Calibration → Codec clock (WM8731)</strong> (or search the settings for
+"codec"). No antenna; it does not tune or transmit. Run it before the
+frequency calibration.</p>
+<p>The audio codec samples at 96 kHz from its own crystal, separate from the
+Si5351's. The receiver mixes the 24 kHz IF down <em>in samples</em>, so if the
+codec's crystal is off by N ppm, the IF it really mixes is 24 kHz × N ppm
+away, and receive and transmit both sit that far off on every band (about
+1 Hz at 40 ppm). Receive and transmit move together, so you still transmit
+on a station you tuned to, but the dial reads wrong, and the frequency
+calibration below takes the difference as the reference crystal's error.</p>
+<p>It counts the samples the codec delivers for three minutes against the Pi's
+clock, which internet time (NTP) keeps at the right rate, and fits a line
+through some 15,000 points: the codec's real sample rate, to a fraction of a
+ppm. The Pi's clock must be synchronized (the radio on the internet for a
+few minutes after start-up; <code>timedatectl</code> shows <em>System clock synchronized:
+yes</em>).</p>
+<p><strong>Apply</strong> (console <code>diag codec apply</code>) saves the error as <code>CODEC_PPM</code> and
+moves the local oscillator so the IF lands where the codec really mixes it,
+to the millihertz. The Si5351 then rounds to its own steps (about 1.7 Hz;
+2.4 Hz on 10 m), so on a single frequency the dial can still be up to half a
+step off, but the codec's share of the error is gone. Then run the frequency
+calibration again.</p>
+<p>The same error also scales every offset from the dial: a signal 20 kHz away
+reads 20 kHz × N ppm off (about 6 Hz at 280 ppm, an error seen on these
+boards). Once applied, the web interface spreads the scope over the true
+span, so tapping a signal, the frequency scale and the spot markers land on
+true frequencies. Programs reading the IQ over TCI or HPSDR still see the
+nominal sample rate, which those protocols can't correct. Errors over 100 ppm
+are unusual for a crystal but are corrected the same way; over 500 ppm the
+measurement is refused, as the codec's clock is then likely wrong. Timing is not affected in practice: FT8 slots are kept on
+the Pi's clock, and the audio to and from other programs is matched to the
+codec's clock as it runs.</p>
+<p>Console: <code>diag codec</code>, <code>diag codec apply</code>, <code>diag show codec</code>.</p>
 <h2 id="frequency-calibration">Frequency calibration<a class="hl" href="#frequency-calibration" aria-label="Link to this section">#</a></h2>
 <p><strong>More → Calibration → Frequency (reference crystal)</strong> (or search the
 settings for "frequency"). Needs the antenna; it does not transmit.</p>
