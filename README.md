@@ -31,7 +31,7 @@ not affiliated with or endorsed by the makers of the sBitx.
 ([find it](https://github.com/drexjj/jeSDR/releases?q=SD-Card&expanded=true)); the SD card images are separate releases from the program
 updates.
 
-1. Write it to a microSD card (16 GB or more) with Raspberry Pi Imager
+1. Write it to a microSD card (32 GB or more) with Raspberry Pi Imager
    ("Use custom") or balenaEtcher.
 2. Put the card in the radio's Raspberry Pi and switch on. The first start
    takes a little longer (the card is expanded and the radio makes its own
