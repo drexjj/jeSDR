@@ -149,7 +149,7 @@
         <thead><tr><th>Interface</th><th>Port</th><th>Use it for</th></tr></thead>
         <tbody>
           <tr><td>Web UI</td><td class="port">TCP 8443</td><td>The radio's own screen, in any browser, over HTTPS. <code>http://&lt;radio&gt;:8080/</code> redirects here.</td></tr>
-          <tr><td>TCI</td><td class="port">TCP 50001</td><td>SDROxide, loggers and TCI-aware apps: IQ to the client, two-way rig control, TX audio modulated by the radio.</td></tr>
+          <tr><td>TCI</td><td class="port">TCP 50001</td><td>SDROxide, the <a href="https://drexjj.github.io/jeSDR-Companion-Display-CYD">Companion Display</a>, loggers and TCI-aware apps: IQ to the client, two-way rig control, TX audio modulated by the radio.</td></tr>
           <tr><td>HPSDR Protocol 1</td><td class="port">UDP 1024</td><td>Hermes-Lite 2 emulation for SDROxide, SparkSDR, SDR Console and others; the client does the DSP.</td></tr>
           <tr><td>Hamlib rigctld</td><td class="port">TCP 4532</td><td>WSJT-X, fldigi and loggers (rig model 2, <em>Hamlib NET rigctl</em>).</td></tr>
           <tr><td>WSJT-X and ADIF over UDP</td><td class="port">UDP, you choose</td><td>GridTracker, JTAlert, Log4OM and N1MM+: FT8 decodes, status and logged contacts, sent to the addresses you set in More → Logging programs.</td></tr>
@@ -159,6 +159,8 @@
         </tbody>
       </table>
     </div>
+    <div class="card" style="margin-top:22px"><span class="tag">Companion display</span><h3>Your sBitx on a pocket touchscreen <span class="new">NEW</span></h3>
+      <p>Free, open-source firmware for 2.8&Prime; ESP32 &ldquo;CYD&rdquo; touchscreens such as the ESP32-2432S028R and ESP32-32E (E32R28T): a live waterfall, S-meter, operating controls, FT8, FT4 and FT2 decodes, a CW decoder and macros. It talks to jeSDR over Wi-Fi with TCI, so nothing is installed on the radio, and you flash it from Chrome or Edge on a computer with a USB data cable. <a href="https://drexjj.github.io/jeSDR-Companion-Display-CYD"><b>jeSDR Companion Display &rarr;</b></a></p></div>
   </div>
 </section>
 
