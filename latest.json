@@ -1,10 +1,10 @@
 {
-  "version": "1.9.1",
-  "url": "https://github.com/drexjj/jeSDR/releases/download/v1.9.1/jesdr_1.9.1_arm64.deb",
-  "sha256": "8a400c939324fb9c22333e9ab155ead0135617b05a2dd2e9b80abc7eba5f0134",
-  "size": 12038420,
-  "date": "2026-12-05",
-  "notes": "Added configurable Spacebar PTT, universal IF gain, password-protected Web UI, CW RIT, audio drift calibration, and API documentation. DX Cluster spot selection now populates logging fields. Tuning uses watts with SWR protection disabled. Improved AGC, spectrum performance (~20% lower CPU), and compiler optimizations. Fixed FT8 POTA messaging, Cluster/FreeDV color conflicts, OSK field visibility. Added startup audio mute/unmute behavior.",
+  "version": "1.9.2",
+  "url": "https://github.com/drexjj/jeSDR/releases/download/v1.9.2/jesdr_1.9.2_arm64.deb",
+  "sha256": "fb5952c19b73b7df82da20338f90cd6e739783e02165f185e2b3e0722579c3bb",
+  "size": 12061876,
+  "date": "2026-12-11",
+  "notes": "POTA logging, tune power fix, passband tuning, More menu reorganised\n\n- FT8: fix \"No Answer\" blocking every 1-click after an unanswered call\n- Editable mode frequencies per band (QRG_<MODE>) for FT8/FT4/FT2/RADE/PSK/JTTY/JS8\n- Typed calls are staged on the Log tile like cluster spots\n- POTA: IZ2LSC cluster node; SIG/SIG_INFO, MY_SIG/MY_SIG_INFO, *_REF fields,\n  filled from spots (FT8 too); OPERATOR, MY_STATE, STATION_CALLSIGN on every QSO\n- Tune: reworked power learning (fixes low/no power on some bands);\n  tune status/reset; TCI tune uses TUNE_W with SWR protection off;\n  Drive and TUNE_W changes during Tune handled correctly\n- Display: TUNEMOVES WATERFALL/PASSBAND; Keep screen on for phones/tablets\n- More menu: 19 pages under 5 headings, jump buttons, two-tone test moved to\n  Calibration, other settings regrouped, duplicates removed\n- Manual and es/de/fr translations updated",
   "history": {
     "1.6.0": "a72d5e1c1dee643155cdf226c6c0718c38ec1324817effd5884e5dfca2d8035d",
     "1.7.0": "baf87f6b267db60b3da4c41b2a512501dd0aa5eae8872906eec00481850bd5ac",
@@ -15,6 +15,7 @@
     "1.8.3": "5323eb374ba8aaf3788e99ef13ea50380ed138335cab2089f2fc50d46f570797",
     "1.8.4": "26b4d00e3a4f3d387796a8c58ee366067e75d536b6994539076ff376368896f6",
     "1.9.0": "48e778e20920863acd1e89331be841afeea05119d715093a8d41635c81226966",
-    "1.9.1": "8a400c939324fb9c22333e9ab155ead0135617b05a2dd2e9b80abc7eba5f0134"
+    "1.9.1": "8a400c939324fb9c22333e9ab155ead0135617b05a2dd2e9b80abc7eba5f0134",
+    "1.9.2": "fb5952c19b73b7df82da20338f90cd6e739783e02165f185e2b3e0722579c3bb"
   }
 }
