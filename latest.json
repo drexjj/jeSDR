@@ -1,8 +1,8 @@
 {
   "version": "1.9.2",
   "url": "https://github.com/drexjj/jeSDR/releases/download/v1.9.2/jesdr_1.9.2_arm64.deb",
-  "sha256": "fb5952c19b73b7df82da20338f90cd6e739783e02165f185e2b3e0722579c3bb",
-  "size": 12061876,
+  "sha256": "b950467212130ee5c0d46f2c96e31228b8b8beab9783c4954cbbbba0fb4ad71b",
+  "size": 12620144,
   "date": "2026-12-11",
   "notes": "POTA logging, tune power fix, passband tuning, More menu reorganised\n\n- FT8: fix \"No Answer\" blocking every 1-click after an unanswered call\n- Editable mode frequencies per band (QRG_<MODE>) for FT8/FT4/FT2/RADE/PSK/JTTY/JS8\n- Typed calls are staged on the Log tile like cluster spots\n- POTA: IZ2LSC cluster node; SIG/SIG_INFO, MY_SIG/MY_SIG_INFO, *_REF fields,\n  filled from spots (FT8 too); OPERATOR, MY_STATE, STATION_CALLSIGN on every QSO\n- Tune: reworked power learning (fixes low/no power on some bands);\n  tune status/reset; TCI tune uses TUNE_W with SWR protection off;\n  Drive and TUNE_W changes during Tune handled correctly\n- Display: TUNEMOVES WATERFALL/PASSBAND; Keep screen on for phones/tablets\n- More menu: 19 pages under 5 headings, jump buttons, two-tone test moved to\n  Calibration, other settings regrouped, duplicates removed\n- Manual and es/de/fr translations updated",
   "history": {
@@ -16,6 +16,6 @@
     "1.8.4": "26b4d00e3a4f3d387796a8c58ee366067e75d536b6994539076ff376368896f6",
     "1.9.0": "48e778e20920863acd1e89331be841afeea05119d715093a8d41635c81226966",
     "1.9.1": "8a400c939324fb9c22333e9ab155ead0135617b05a2dd2e9b80abc7eba5f0134",
-    "1.9.2": "fb5952c19b73b7df82da20338f90cd6e739783e02165f185e2b3e0722579c3bb"
+    "1.9.2": "b950467212130ee5c0d46f2c96e31228b8b8beab9783c4954cbbbba0fb4ad71b"
   }
 }
