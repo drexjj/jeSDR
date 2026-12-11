@@ -60,7 +60,7 @@
 <li><a href="Console-commands.html" aria-current="page">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     
     <article><h1 id="console-commands">Console commands<a class="hl" href="#console-commands" aria-label="Link to this section">#</a></h1>
@@ -82,6 +82,8 @@ bw &lt;hz&gt;   if &lt;0-100&gt;   audio &lt;0-100&gt;   drive &lt;1-100&gt;   m
 agc &lt;OFF|SLOW|MED|FAST&gt;
 tx | rx                 key / un-key with the local mic
 tune on|off             carrier at TUNE_W watts for the tune time (SWR protection off while tuning)
+tune status             the level each band's Tune starts from (learned from the power meter)
+tune reset [band]       forget the bands' Tune levels (or one: tune reset 40m), learned again on the next Tune
 twotone on|off          two-tone test, 700 + 1900 Hz USB at the Drive (dummy load)
 mute on|off
 rit on|off|clear|&lt;hz&gt;   receive incremental tuning

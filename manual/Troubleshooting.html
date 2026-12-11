@@ -60,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html" aria-current="page">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#the-screen">The screen</a><a href="#receiving">Receiving</a><a href="#transmitting">Transmitting</a><a href="#digital-modes">Digital modes</a><a href="#the-pi">The Pi</a></nav>
     <article><h1 id="troubleshooting">Troubleshooting<a class="hl" href="#troubleshooting" aria-label="Link to this section">#</a></h1>
@@ -70,7 +70,7 @@ certificate. Choose <em>Advanced → Proceed</em> once on each device. After cha
 the radio's address, delete <code>~/jeSDR/data/jesdr_cert.pem</code> and
 <code>jesdr_key.pem</code> and restart to make a new one.</p>
 <p><strong>Another device shows a sign-in page, or "Wrong password".</strong> The
-<a href="Display-and-themes.html#web-interface-password">web interface password</a> is on.
+<a href="Connecting-other-programs.html#web-interface-password">web interface password</a> is on.
 If the password is forgotten, set a new one, or turn it off, on the radio's
 own screen (<strong>More → Display</strong>), which never asks. After five wrong tries,
 wait a minute.</p>
@@ -127,7 +127,7 @@ preamp until the band noise moves the S-meter a little.</p>
 <p><strong>Clicks or dropouts in the speaker.</strong> These are audio underruns. The
 console's <code>status</code> shows how many there have been since start, and the log
 gets one line a minute while they happen (<code>journalctl -u jesdr</code>). Check the Pi
-isn't hot or short of power (<strong>More → Power &amp; battery</strong>), and close other
+isn't hot or short of power (<strong>More → Power, battery and backup</strong>), and close other
 heavy programs on the Pi.</p>
 <p><strong>A steady tone sits on every signal.</strong> Try the
 <a href="PA-power-and-calibration.html#birdie-shift">birdie shift</a>, or the auto notch for a
@@ -147,6 +147,14 @@ tone from another station.</p>
 </tbody></table></div>
 <p><strong>Power differs from band to band.</strong> Run the
 <a href="PA-power-and-calibration.html">PA power calibration</a>.</p>
+<p><strong>Tune gives little or no power on some bands.</strong> Earlier versions saved
+the Tune level after every cut a tuner's search caused, so on some bands it
+could sink until the tuner had too little power to tune. 1.9.1 keeps only
+measured, settled levels and drops the stuck ones from the old file by
+itself. If a band is still low, <code>tune status</code> on the
+<a href="Console-commands.html">console</a> shows what it starts from, and <code>tune reset 40m</code>
+(or <code>tune reset</code> for every band) makes it learn again on the next Tune. See
+<a href="Transmit.html#tune">Tune</a>.</p>
 <p><strong>It keys, but little or no power comes out.</strong> See <a href="No-RF-output.html">No RF output</a>:
 the settings to check first, the self-tests that find most faults, and the
 PA chain step by step.</p>
@@ -189,11 +197,11 @@ output or in the desktop's volume menu (the desktop keeps an output you
 picked before). <code>status</code> on the console shows <em>jeSDR Speaker in use</em> while
 it plays. The radio's volume knob sets its level.</p>
 <p><strong>No DX cluster spots.</strong> Set <em>My call sign</em>, turn <em>Cluster connection</em> ON in
-<strong>More → Station</strong>, and check <em>DX cluster spots on the scope</em> in
+<strong>More → Station and logging</strong>, and check <em>DX cluster spots on the scope</em> in
 <strong>More → Display</strong>.</p>
 <h2 id="the-pi">The Pi<a class="hl" href="#the-pi" aria-label="Link to this section">#</a></h2>
 <p><strong>A red Pi badge.</strong> The Pi is hot or short of power: check
-<strong>More → Power &amp; battery</strong>. Under-voltage can corrupt the SD card; use a
+<strong>More → Power, battery and backup</strong>. Under-voltage can corrupt the SD card; use a
 supply that holds the voltage while transmitting.</p>
 <p><strong>The Pi gets hot (75–90 °C).</strong> A Pi 4 that shows the jeSDR window on its own
 screen needs a fan. Without one, if the heat keeps coming back, operate from

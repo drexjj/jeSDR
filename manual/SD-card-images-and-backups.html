@@ -60,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#writing-the-jesdr-image">Writing the jeSDR image</a><a href="#without-opening-the-case">Without opening the case</a><a href="#backing-up-the-whole-card">Backing up the whole card</a><a href="#moving-to-a-new-card">Moving to a new card</a></nav>
     <article><h1 id="sd-card-images-and-backups">SD card images and backups<a class="hl" href="#sd-card-images-and-backups" aria-label="Link to this section">#</a></h1>
@@ -76,7 +76,7 @@ or to update it, you don't need an image: see
 <div class="tw"><table>
 <thead><tr><th>Your radio's</th><th>What keeps it</th></tr></thead>
 <tbody>
-<tr><td>settings, log, calibration, voice messages</td><td><strong>More → Backup → Download a backup</strong> (one small file)</td></tr>
+<tr><td>settings, log, calibration, voice messages</td><td><strong>More → Power, battery and backup → Download a backup</strong> (one small file)</td></tr>
 <tr><td>everything on the card</td><td>a whole-card copy (below)</td></tr>
 </tbody></table></div>
 <p>The calibration (<code>hw_settings.ini</code>) belongs to your radio's own boards, so
@@ -104,7 +104,7 @@ the settings, choose <em>No</em>: the image is already set up.</li>
 </ol>
 <p>The first start takes a little longer: the card is expanded to its full size,
 and the radio makes its own HTTPS certificate and SSH keys. Then restore your
-backup in <strong>More → Backup → Restore from a file…</strong>. The image is made on a
+backup in <strong>More → Power, battery and backup → Restore from a file…</strong>. The image is made on a
 Pi 4: on a Pi 5, run the <a href="Installing-and-updating.html#one-line-installer">one-line installer</a>
 once after the first start.</p>
 <p>If the card isn't recognised, try another reader or USB port, and make sure
@@ -164,9 +164,9 @@ certificate, and your log. Keep it for yourself; don't share it as an image
 for others.</p>
 <h2 id="moving-to-a-new-card">Moving to a new card<a class="hl" href="#moving-to-a-new-card" aria-label="Link to this section">#</a></h2>
 <ol>
-<li><strong>More → Backup → Download a backup</strong> on the old card.</li>
+<li><strong>More → Power, battery and backup → Download a backup</strong> on the old card.</li>
 <li>Write the jeSDR image to the new card and start the radio with it.</li>
-<li><strong>More → Backup → Restore from a file…</strong> with the backup.</li>
+<li><strong>More → Power, battery and backup → Restore from a file…</strong> with the backup.</li>
 </ol>
 <p>Programs you added yourself (WSJT-X, fldigi, JS8Call…) are not in the
 backup: install them again, or use a whole-card copy instead. Their own

@@ -60,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#power--battery">Power & battery</a><a href="#backup">Backup</a><a href="#shut-down">Shut down</a><a href="#about">About</a></nav>
     <article><h1 id="power--battery-backup-shut-down-and-about">Power &amp; battery, backup, shut down and About<a class="hl" href="#power--battery-backup-shut-down-and-about" aria-label="Link to this section">#</a></h1>
@@ -73,10 +73,8 @@ most important of them; tap it to open this page.</p>
 the battery stage, the transmit power limit, the saver, the Pi's temperature
 and its power and speed flags, now and since start-up.</p>
 <ul>
-<li><strong>Transmit timeout</strong> (10 minutes; 0 = off): after that long transmitting
-without a break (a stuck PTT, VOX or CAT program) the radio un-keys, stops
-the keyer, voice keyer and digital modes, and refuses to transmit while
-something keeps asking. The badge counts down the last minute.</li>
+<li>The <strong>transmit timeout</strong> (<code>TOT</code>) is under
+<a href="Transmit.html#ptt">More → Transmit → PTT</a>.</li>
 <li><p><strong>Battery protection</strong> (needs the INA260): choose <strong>LIFEPO4</strong> or <strong>AGM</strong>.
 It watches the resting voltage (readings while transmitting, and just
 after, are left out):</p>
@@ -99,7 +97,6 @@ shows <strong>ECO</strong>.</li>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Transmit timeout</td><td><code>TOT</code></td><td>10</td><td>0–30</td><td>Minutes of transmitting without a break before the radio un-keys itself (a stuck PTT, VOX or CAT program); 0 = off</td></tr>
 <tr><td>Battery protection</td><td><code>BATT</code></td><td>OFF</td><td>OFF, LIFEPO4, AGM</td><td>Battery type, for the INA260 supply voltage: warn, then half power and the saver, then no transmitting when it is flat. LIFEPO4: 12.8 / 12.5 / 12.0 V. AGM (sealed lead-acid): 12.0 / 11.7 / 11.4 V</td></tr>
 <tr><td>Shut down when flat</td><td><code>BATT_SHUT</code></td><td>OFF</td><td>ON, OFF</td><td>After 60 s on a flat battery, shut the Pi down cleanly before the supply takes the SD card with it</td></tr>
 <tr><td>Battery saver</td><td><code>SAVER</code></td><td>AUTO</td><td>OFF, ON, AUTO</td><td>Fewer waterfall updates (5 a second) and a dimmer screen. AUTO: when the battery is low</td></tr>

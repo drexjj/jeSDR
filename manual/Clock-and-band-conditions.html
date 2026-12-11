@@ -60,13 +60,15 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#band-conditions">Band conditions</a><a href="#clock-tool">Clock tool</a><a href="#console">Console</a></nav>
     <article><h1 id="clock-and-band-conditions">Clock and band conditions<a class="hl" href="#clock-and-band-conditions" aria-label="Link to this section">#</a></h1>
-<p><strong>More → Clock &amp; conditions</strong> has two tools: one checks and sets the clocks
+<p><strong>More → Time and location</strong> has two tools: one checks and sets the clocks
 against network time, and one shows the current HF band conditions. The band
-conditions also have a small indicator in the header.</p>
+conditions also have a small indicator in the header. A USB GPS receiver's
+status and settings are further down the same page (see
+<a href="Station-logbook-and-country-file.html#gps">GPS</a>).</p>
 <h2 id="band-conditions">Band conditions<a class="hl" href="#band-conditions" aria-label="Link to this section">#</a></h2>
 <p><img src="images/band-conditions.png" alt="Band conditions pop-up" loading="lazy"></p>
 <p>The indicator sits next to the clock. The top line is the <strong>solar flux</strong>
@@ -90,14 +92,14 @@ using. <strong>Refresh</strong> fetches the data again.</p>
 once an hour, or 10 minutes after a failed try, and only while <strong>Band
 conditions</strong> is ON. The radio needs internet for this; your browser does not.
 If the radio can't reach the feed, the indicator stays hidden, and More →
-Clock &amp; conditions says why.</p>
+Time and location says why.</p>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Band conditions</td><td><code>SOLAR</code></td><td>ON</td><td>ON, OFF</td><td>Solar flux, K index and MUF in the header, and HF conditions by day and night</td></tr>
 </tbody></table></div>
 <h2 id="clock-tool">Clock tool<a class="hl" href="#clock-tool" aria-label="Link to this section">#</a></h2>
-<p><img src="images/settings-clock.jpg" alt="Clock &amp; conditions page" loading="lazy"></p>
+<p><img src="images/settings-clock.jpg" alt="Time and location page" loading="lazy"></p>
 <p>FT8 and the other timed modes need the clock right to within about a second,
 and a tenth of a second is better. When the Pi is online it keeps network
 time by itself (systemd-timesyncd). The clock tool lets you see how good the

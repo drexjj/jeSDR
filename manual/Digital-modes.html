@@ -60,13 +60,13 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#ft8-ft4-and-ft2">FT8, FT4 and FT2</a><a href="#rtty">RTTY</a><a href="#psk">PSK</a><a href="#jtty">JTTY</a><a href="#js8">JS8</a><a href="#freedv-rade-v1">FreeDV RADE V1</a><a href="#mode-frequencies">Mode frequencies</a></nav>
     <article><h1 id="digital-modes">Digital modes<a class="hl" href="#digital-modes" aria-label="Link to this section">#</a></h1>
 <p>FT8, FT4, FT2, JTTY, RTTY, PSK and FreeDV RADE V1 run on the radio itself:
 pick them from the mode sheet. Set <strong>My call sign</strong> and <strong>My grid</strong> first
-(<strong>More → Station</strong>). FT8 and FT4 need the radio's clock right to within
+(<strong>More → Station and logging</strong>). FT8 and FT4 need the radio's clock right to within
 about a second; Raspberry Pi OS keeps it with internet time, and in the field
 a <a href="Station-logbook-and-country-file.html#gps">GPS</a> can.</p>
 <p><strong>JS8</strong> works with JS8Call running on the radio: see <a href="#js8">JS8</a> below.
@@ -113,6 +113,18 @@ is locked (<em>Lock tuning in FT modes</em>): the knob, a drag and the arrow key
 don't move the dial, and a tap on the waterfall moves the TX offset instead.
 Typed frequencies, the band buttons and CAT still tune; <strong>VFO lock</strong> on the
 Quick page turns the FT lock off for a while.</p>
+<p><strong>Your own mode frequencies.</strong> Where your area uses another frequency (a
+local RADE or JS8 net, a different FT8 or PSK frequency, or a band the usual
+list leaves out, such as 60 m), set it under <strong>More → FT8 and digital →
+Mode frequencies</strong>: pick the mode, then type the band's frequency in kHz.
+Each box shows the usual one, greyed, until you type your own; empty it to
+go back to the usual one, and type <code>0</code> for none on that band. <strong>Use the
+usual list</strong> clears the mode's changes. A frequency outside the band turns
+red and isn't saved. Choosing the mode, and tapping its spots, then use your
+frequency. Console: <code>QRG_RADE 40m=7140000</code> (several as
+<code>40m=7140000,20m=14236000</code>; kHz works too, <code>40m=7140</code>), <code>QRG_RADE ""</code> for the
+usual list; the same for <code>QRG_FT8</code>, <code>QRG_FT4</code>, <code>QRG_FT2</code>, <code>QRG_PSK</code>,
+<code>QRG_JTTY</code> and <code>QRG_JS8</code>.</p>
 <p>FT2 is the open FT2 of WSJT-X Improved 3.1 (FT4's coding at twice the speed).
 It is experimental and needs a clock within about ±60 ms.</p>
 <h3 id="automatic-operating">Automatic operating<a class="hl" href="#automatic-operating" aria-label="Link to this section">#</a></h3>
@@ -132,11 +144,17 @@ slot. <em>TX watchdog</em> (10 minutes) stops automatic transmitting when you ha
 not touched anything for that long: automatic operation still needs you at
 the station.</p>
 <h3 id="portable-activations">Portable activations<a class="hl" href="#portable-activations" aria-label="Link to this section">#</a></h3>
-<p>Set <strong>Activating</strong> (POTA, SOTA, WWFF or IOTA) and <strong>Your reference</strong>. Every
+<p>Under <strong>More → Station and logging → Portable activations</strong>, set <strong>Activating</strong>
+(POTA, SOTA, WWFF or IOTA), <strong>Your reference</strong> and, for a
+park that crosses a state or province line, <strong>Your state</strong> (<code>OH</code>, <code>ON</code>; logged
+as <code>MY_STATE</code>, so POTA's uploader places the activation without asking). Every
 CQ is the standard <code>CQ POTA &lt;call&gt; &lt;grid&gt;</code> (FT8 has no standard way to send a
 park or summit number, so it isn't sent), and every QSO (FT8 or logged by
 hand) is logged with <code>MY_SIG</code>, <code>MY_SIG_INFO</code> and the matching
-<code>MY_*_REF</code> field. The logbook's <strong>Activations</strong> tab downloads each day's file
+<code>MY_*_REF</code> field. A station you work is logged with its park, summit or WWFF
+area (<code>SIG</code>, <code>SIG_INFO</code> and <code>POTA_REF</code> …) when a current <a href="Station-logbook-and-country-file.html#dx-cluster">DX cluster
+spot</a> of it names one, so a
+park-to-park is complete. The logbook's <strong>Activations</strong> tab downloads each day's file
 for the program (see <a href="Station-logbook-and-country-file.html#logbook">Logbook</a>).</p>
 <p><img src="images/settings-digi.jpg" alt="FT8 and digital settings" loading="lazy"></p>
 <p><strong>Transmit audio</strong></p>
@@ -151,6 +169,7 @@ for the program (see <a href="Station-logbook-and-country-file.html#logbook">Log
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Tune to mode frequency</td><td><code>MODEQRG</code></td><td>ON</td><td>ON, OFF</td><td>Choosing FT8, FT4, FT2, JS8, JTTY, PSK or RADE goes to that mode’s usual frequency on the band</td></tr>
+<tr><td>Mode frequencies</td><td><code>QRG_FT8</code> … <code>QRG_JS8</code></td><td>(empty)</td><td>band=Hz, …</td><td>Your own frequency for a mode on a band; empty = the usual list</td></tr>
 <tr><td>Lock tuning in FT modes</td><td><code>FTXLOCK</code></td><td>ON</td><td>ON, OFF</td><td>In FT8, FT4 and FT2 the knob, waterfall drag and scroll don’t move the dial, and a tap on the waterfall moves the TX offset. Typed frequencies, band buttons and CAT still tune</td></tr>
 </tbody></table></div>
 <p><strong>Automatic operating</strong></p>
@@ -171,6 +190,7 @@ for the program (see <a href="Station-logbook-and-country-file.html#logbook">Log
 <tbody>
 <tr><td>Activating</td><td><code>XOTA</code></td><td>OFF</td><td>OFF, POTA, SOTA, WWFF, IOTA</td><td>POTA, SOTA, WWFF or IOTA: CQ says so (CQ POTA …), and QSOs are logged with your reference</td></tr>
 <tr><td>Your reference</td><td><code>XOTA_REF</code></td><td>(empty)</td><td>text</td><td>Park, summit or island, e.g. US-1234: logged with each QSO, not sent in FT8</td></tr>
+<tr><td>Your state</td><td><code>XOTA_STATE</code></td><td>(empty)</td><td>text</td><td>State, province or prefecture (OH, ON): logged as MY_STATE, for a park across a state line</td></tr>
 </tbody></table></div>
 <h2 id="rtty">RTTY<a class="hl" href="#rtty" aria-label="Link to this section">#</a></h2>
 <p><img src="images/mode-rtty.jpg" alt="RTTY mode" loading="lazy"></p>

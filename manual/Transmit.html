@@ -60,9 +60,9 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#power-and-audio">Power and audio</a><a href="#alc-meter">ALC meter</a><a href="#ptt">PTT</a><a href="#external-amplifier">External amplifier</a><a href="#tune">Tune</a><a href="#swr-protection">SWR protection</a><a href="#swr-scan">SWR scan</a><a href="#two-tone-test">Two-tone test</a><a href="#talking-from-another-device">Talking from another device</a><a href="#fm">FM</a><a href="#all-transmit-settings">All transmit settings</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#power-and-audio">Power and audio</a><a href="#alc-meter">ALC meter</a><a href="#ptt">PTT</a><a href="#external-amplifier">External amplifier</a><a href="#tune">Tune</a><a href="#swr-protection">SWR protection</a><a href="#swr-scan">SWR scan</a><a href="#talking-from-another-device">Talking from another device</a><a href="#fm">FM</a><a href="#all-transmit-settings">All transmit settings</a></nav>
     <article><h1 id="transmit">Transmit<a class="hl" href="#transmit" aria-label="Link to this section">#</a></h1>
 <p><strong>More → Transmit</strong>: power and microphone, PTT, the tune carrier, SWR
 protection and the SWR scan, a microphone in another device's browser, and
@@ -125,8 +125,11 @@ Under <strong>More → Transmit → PTT hotkey</strong>, <strong>Change…</stro
 another key (Esc keeps the current one), and <strong>Off</strong> turns it off. Each
 browser keeps its own choice, like the theme. If the page loses focus while
 the key is held (another window, another tab), the radio un-keys.</p>
-<p>The transmit timeout (<code>TOT</code>, 10 minutes) un-keys a stuck PTT; see
-<a href="Power-backup-shutdown-and-about.html#power--battery">Power and battery</a>.</p>
+<p><strong>Transmit timeout</strong> (<code>TOT</code>, More → Transmit → PTT; 10 minutes, 0 = off):
+after that long transmitting without a break (a stuck PTT, VOX or CAT
+program) the radio un-keys, stops the keyer, voice keyer and digital modes,
+and refuses to transmit while something keeps asking. The badge counts down
+the last minute.</p>
 <h2 id="external-amplifier">External amplifier<a class="hl" href="#external-amplifier" aria-label="Link to this section">#</a></h2>
 <p>To drive an external amplifier (a linear, or a transverter's input), turn on
 <strong>External amp drive</strong> (<code>EXTPA</code>) under <strong>More → Transmit → External
@@ -170,17 +173,30 @@ meter (SWR bridge). Antenna tuners want a known power, inside their own
 minimum and maximum, and Drive % gives different watts on every band (the PA
 is not flat: 15 % may be 5 W on 80 m when 10 m needs 60 %).</p>
 <ul>
-<li>Each band remembers its carrier level, so the next Tune there starts close.
-A band's first Tune starts at about 40 % of the watts and climbs to them in
-under a second once the tuner has found the match.</li>
+<li>Each band remembers one measured point: the carrier level that gave a
+steady, settled power with a usable match (SWR under 4). The next Tune
+there starts from it, worked out for the watts asked for, so changing
+<em>Tune watts</em> doesn't wear it down. A band's first Tune starts at about
+60 % of the watts and climbs to them in under a second.</li>
 <li>A reading more than 10 % over the watts cuts the carrier at once, whatever
-the match. While the tuner is still searching (SWR 2.5 or more) the level
-is never raised, since the forward reading can't be trusted then.</li>
+the match, but only for that Tune: a tuner's search swings the reading,
+and the cut isn't kept. The level is raised only while the reading is
+steady (the tuner has stopped moving) and the SWR is under 4.</li>
 <li>If a band can't give the watts at the PA calibration's 100 %, it stays at
 that maximum.</li>
+<li>Console <code>tune status</code> lists what each band starts from; <code>tune reset</code>
+forgets every band's level (<code>tune reset 40m</code> one band), to learn it again
+on the next Tune: after a PA recalibration, for example.</li>
 <li>With the <a href="#external-amplifier">external amp drive</a> on, Tune uses the lower
 of <em>Tune watts</em> and its watts.</li>
-<li>The <em>Tune power</em> tile on the strip (digital modes) shows and sets the watts.</li>
+<li>The <em>Tune power</em> tile on the strip (digital modes) shows and sets the watts.
+Changing the watts during Tune takes effect at once.</li>
+<li>The Drive setting isn't used for Tune (it runs at 100 % and the power
+holding sets the level). A Drive change made during Tune is kept for
+afterwards.</li>
+<li>A TCI program's tune button (SDROxide and others) starts this same Tune:
+its <em>tune drive</em> is the watts (100 % = 30 W), the SWR protection is off,
+and it stops after <em>Tune time</em>.</li>
 </ul>
 <p><strong>The SWR protection is off during Tune</strong>: an antenna tuner's search swings
 the match, and a trip would stop the tune. The power holding keeps the
@@ -211,31 +227,12 @@ often a band edge. Instead the scan protects the PA itself: above 25 % drive,
 wherever the SWR goes past the trip level it drops to 25 % at once and goes
 back up when the match is good again. Every point is still measured.</p>
 <p><img src="images/swr-scan.png" alt="SWR scan" loading="lazy"></p>
-<h2 id="two-tone-test">Two-tone test<a class="hl" href="#two-tone-test" aria-label="Link to this section">#</a></h2>
-<p><strong>Two-tone test</strong> (on this page, or add it to the <a href="Quick-page.html">Quick page</a>)
-sends two equal tones, 700 Hz and 1900 Hz, on upper sideband at the normal
-<strong>Drive</strong>. It is the standard signal for checking an SSB transmitter's
-linearity: on a spectrum analyzer the intermodulation products show beside
-the two tones, and on an oscilloscope the envelope should be clean,
-un-flattened arches.</p>
-<ol>
-<li>Connect a <strong>dummy load</strong> rated for the power (and the analyzer through a
-suitable attenuator or sampler).</li>
-<li>Set the <strong>Drive</strong> you want to test.</li>
-<li>Tap <strong>Two-tone test</strong>. The header shows <strong>2-TONE</strong>.</li>
-<li>It stops after <em>Two-tone time</em> seconds (30), or tap the button again, or
-press PTT.</li>
-</ol>
-<p>The peak envelope power (PEP) is twice the average, so a wattmeter that reads
-average power shows about half the PEP. The band plan, SWR protection and the
-power limits apply as for any transmission. Console: <code>twotone on|off</code>.</p>
-<p><img src="images/settings-twotone.png" alt="Two-tone test on the Transmit page" loading="lazy"></p>
 <h2 id="talking-from-another-device">Talking from another device<a class="hl" href="#talking-from-another-device" aria-label="Link to this section">#</a></h2>
 <p>A phone, tablet or laptop can transmit with its own microphone. Browsers
 only allow the microphone over HTTPS, so open <code>https://&lt;radio&gt;:8443/</code> and
 accept the certificate warning once.</p>
 <ol>
-<li><strong>More → Transmit → Microphone for this browser</strong>: choose
+<li><strong>More → Audio devices → Microphone for this browser</strong>: choose
 <strong>This device's mic</strong> and allow the microphone when the browser asks.</li>
 <li><strong>Test mic</strong> shows the level. <strong>Browser's auto gain</strong> lets the device
 level your voice; <strong>Browser mic level</strong> (<code>WEBTXLVL</code>) is the gain at the
@@ -270,6 +267,7 @@ that need one. Pick it from the list; <em>CTCSS receive</em> is on the
 <tr><td>External amp drive</td><td><code>EXTPA</code></td><td>OFF</td><td>ON, OFF</td><td>For driving an external amplifier: Drive 100 % gives the power below on every band (80–10 m), measured by the radio’s SWR bridge, and a reading over it cuts the drive at once. Each band learns its level on a steady carrier (Tune, CW, FT8); the PA calibration is not changed</td></tr>
 <tr><td>Amplifier drive power</td><td><code>EXTPA_W</code></td><td>5</td><td>1–40</td><td>Watts into the amplifier at Drive 100 %, 1–40 W. Check your amplifier’s maximum input power</td></tr>
 <tr><td>Mic PTT</td><td><code>LOCALPTT</code></td><td>ON</td><td>ON, OFF</td><td>The mic PTT keys the radio</td></tr>
+<tr><td>Transmit timeout</td><td><code>TOT</code></td><td>10</td><td>0–30</td><td>Minutes of transmitting without a break before the radio un-keys itself (a stuck PTT, VOX or CAT program); 0 = off</td></tr>
 </tbody></table></div>
 <p><strong>Tune</strong></p>
 <div class="tw"><table>
@@ -291,7 +289,6 @@ that need one. Pick it from the list; <em>CTCSS receive</em> is on the
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Two-tone time</td><td><code>TTDUR</code></td><td>30</td><td>5–120</td><td>The two-tone test stops by itself after this many seconds</td></tr>
 </tbody></table></div>
 <p><strong>Microphone for this browser</strong></p>
 <div class="tw"><table>

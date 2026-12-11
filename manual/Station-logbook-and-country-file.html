@@ -60,12 +60,12 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#station">Station</a><a href="#logbook">Logbook</a><a href="#country-file">Country file</a><a href="#gps">GPS</a></nav>
     <article><h1 id="station-logbook-country-file-and-gps">Station, logbook, country file and GPS<a class="hl" href="#station-logbook-country-file-and-gps" aria-label="Link to this section">#</a></h1>
 <h2 id="station">Station<a class="hl" href="#station" aria-label="Link to this section">#</a></h2>
-<p><strong>More → Station</strong>: your call sign and grid, a transverter, the DX cluster
+<p><strong>More → Station and logging</strong>: your call sign and grid, a transverter, the DX cluster
 and the logbook.</p>
 <p><img src="images/settings-station.jpg" alt="Station settings" loading="lazy"></p>
 <ul>
@@ -73,6 +73,10 @@ and the logbook.</p>
 modes, the macros (<code>{MYCALL}</code>, <code>{MYGRID}</code>), the log (<code>STATION_CALLSIGN</code>,
 <code>MY_GRIDSQUARE</code>), distances and bearings, and the DX cluster login. Set
 them first.</li>
+<li><strong>Operator</strong>: only when <em>My call sign</em> is a club or special-event call:
+your own call, logged as <code>OPERATOR</code> on every QSO (the club call stays in
+<code>STATION_CALLSIGN</code>), as POTA's uploader requires for a club activation.
+Leave it empty for your own call.</li>
 <li><strong>Transverter</strong>: with a 2 m or 70 cm transverter on the 10 m output, set
 2M (+116 MHz) or 70CM (+404 MHz), or CUSTOM with <em>Transverter offset</em> in kHz.
 While the dial is on 10 m (28–32 MHz) the header, band button, scope,
@@ -85,7 +89,19 @@ to a telnet cluster node, <code>ve7cc.net:23</code> by default; the node buttons
 others, or type any DXSpider, AR-Cluster or CC Cluster node as <code>host:port</code>.
 Spots appear as labels under the band ribbons at their frequency: tap one to
 tune there, hold it for the station's details. They fade and drop after
-<em>Spot age</em> minutes.</p>
+<em>Spot age</em> minutes.
+<strong>DX cluster spots on the scope</strong>, at the end of this section, shows or
+hides the labels on this screen only (each browser keeps its own choice),
+while the radio stays connected.</p>
+<p><strong>Parks, summits and WWFF.</strong> The <strong>POTA / SOTA (IZ2LSC)</strong> node button
+connects to <code>pota-cluster.iz2lsc.eu:7373</code>, a DX Spider node whose activator
+spots carry the program and reference, for example
+<code>[-POTA-] US-4427 FT8</code>. Tap such a spot (on any node; a comment like
+<code>POTA US-2372</code>, <code>KFF-1234</code> or <code>W7A/AE-001</code> works too) and the new QSO has
+their program and reference filled in. FT8, FT4 and FT2 QSOs the radio logs
+itself get them the same way, from a current spot of the station. To see only
+activator spots on that node: <code>cluster send ACC/SPOTS INFO -POTA- OR INFO -SOTA-</code>
+(the node remembers it; <code>cluster send CLEAR/SPOTS ALL</code> undoes it).</p>
 <p><strong>Logging a spotted station.</strong> Tapping a spot also gets its call ready for
 the log:</p>
 <ol>
@@ -96,12 +112,17 @@ FT2 it becomes the <strong>DX call</strong>, with the messages set up to call it
 (nothing is sent until you start). An FT8 QSO already under way with
 another station is left alone.</li>
 <li>Work the station.</li>
-<li>Tap <strong>Log</strong>. A new QSO opens with the call filled in, and the time,
-frequency, band, mode, RST and power as for any new QSO.</li>
+<li>Tap <strong>Log</strong>. A new QSO opens with the call filled in (and their park,
+summit or WWFF area, for an activator's spot), and the time, frequency,
+band, mode, RST and power as for any new QSO.</li>
 <li>Check it, correct anything, and tap <strong>Save QSO</strong>.</li>
 </ol>
-<p>The call stays waiting until you save it, tap <strong>Clear</strong>, or tap another
-spot, so closing the log in between loses nothing. In FT8, FT4 and FT2 the
+<p>A call you type yourself works the same way: setting <strong>their call</strong> in CW,
+RTTY, PSK or JTTY, or the <strong>DX call…</strong> in FT8, FT4 and FT2, also puts it on
+the <strong>Log</strong> tile for the next QSO (with their park, if a current spot of them
+names one).</p>
+<p>The call stays waiting until you save it, tap <strong>Clear</strong>, tap another spot or
+type another call, so closing the log in between loses nothing. In FT8, FT4 and FT2 the
 dial stays put when the station is already in the passband (it is decoded
 there); otherwise the radio goes to the band's FT8 frequency, or puts the
 station about 1.5 kHz up. When the radio logs the FT8 QSO itself, the
@@ -112,6 +133,7 @@ example a node filter command).</p>
 <tbody>
 <tr><td>My call sign</td><td><code>MYCALL</code></td><td>(empty)</td><td>text</td><td>Logged as STATION_CALLSIGN</td></tr>
 <tr><td>My grid</td><td><code>MYGRID</code></td><td>(empty)</td><td>text</td><td>Logged as MY_GRIDSQUARE</td></tr>
+<tr><td>Operator</td><td><code>OPERATOR</code></td><td>(empty)</td><td>text</td><td>Your own call when My call sign is a club call; logged as OPERATOR. Empty for your own call</td></tr>
 <tr><td>Transverter</td><td><code>XVTR</code></td><td>OFF</td><td>OFF, 2M, 70CM, CUSTOM</td><td>On 10 m (28–32 MHz) show and log the frequency on 2 m (+116 MHz), 70 cm (+404 MHz) or a custom offset</td></tr>
 <tr><td>Transverter offset</td><td><code>XVTR_OFS</code></td><td>116000</td><td>0–9000000</td><td>For CUSTOM: kHz added to the 10 m dial (e.g. 116000 for 144 MHz on 28 MHz)</td></tr>
 </tbody></table></div>
@@ -137,6 +159,17 @@ whether you have worked it before and fills in name, QTH and grid from the
 last QSO. Under the call: its country, continent, zones, and distance and
 bearing from your grid. <strong>QRZ</strong> opens its qrz.com page in a new tab (no
 QRZ login is kept on the radio).
+<strong>Their program / Their ref</strong> (POTA, SOTA, WWFF, IOTA and a reference such
+as US-1234; a two-fer as <code>US-1234,US-5678</code>) is the station you worked, filled in from a
+cluster spot of them when there is one. <strong>My program / My ref</strong> is yours,
+filled in from <em>Activating</em> (More → Station and logging). They are logged as
+ADIF <code>SIG</code>/<code>SIG_INFO</code> and <code>MY_SIG</code>/<code>MY_SIG_INFO</code>, with the matching
+<code>POTA_REF</code>, <code>SOTA_REF</code>, <code>WWFF_REF</code> or <code>IOTA</code> field (and <code>MY_…</code>), so the
+POTA, WWFF and SOTA uploads and other loggers find them, park-to-park
+included. As <a href="https://docs.pota.app/docs/activator_reference/ADIF_for_POTA_reference.html" target="_blank" rel="noopener">POTA's ADIF reference</a>
+asks, <code>SIG_INFO</code> holds one park; a two-fer's whole list is kept in
+<code>POTA_REF</code> (<code>MY_POTA_REF</code> for yours), and the Activations file has one
+record per park.
 On a small screen with the on-screen keyboard up, the form shows only the
 fields and a slim <strong>Save QSO</strong> row, and <strong>Next</strong> steps from field to field;
 <strong>Done</strong> brings back the tabs and mode chips.</li>
@@ -157,7 +190,7 @@ log's DXCC fields, FT8's "new one" colors) use Jim Reisert AD1C's <strong>Big
 CTY</strong> file. It is a free download, not part of jeSDR; the installer fetches
 it, and a new one comes out a few times a year.</p>
 <p><img src="images/station-cty.png" alt="Country file" loading="lazy"></p>
-<p>The <strong>Country file</strong> section at the bottom of <strong>More → Station</strong> shows the
+<p>The <strong>Country file</strong> section at the bottom of <strong>More → Station and logging</strong> shows the
 version in use (search the settings for "country" to jump there).</p>
 <ul>
 <li><strong>Download the latest</strong>: the radio fetches the newest Big CTY from
@@ -173,7 +206,7 @@ home the Pi gets the time from the internet; in the field a USB GPS receiver
 (a u-blox 7/8 or VK-162 "puck") gives it the time and your grid. Plug it in:
 <code>gpsd</code> finds it and jeSDR reads it.</p>
 <p><img src="images/settings-gps.png" alt="GPS page, before a receiver is connected" loading="lazy"></p>
-<p><strong>More → GPS</strong> shows a sky plot of the satellites (filled when used in the
+<p><strong>More → Time and location → GPS</strong> shows a sky plot of the satellites (filled when used in the
 fix), their signal strengths, the fix, position, grid, altitude, the GPS time
 and how far the Pi's clock is from it. A <strong>GPS</strong> badge in the header is green
 with a 3D fix, amber with 2D and gray without; tap it to open the page.</p>

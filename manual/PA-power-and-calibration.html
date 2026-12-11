@@ -60,9 +60,9 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-power-calibration">PA power calibration</a><a href="#pa-bias-adjustment">PA bias adjustment</a><a href="#power-meter-swr-bridge-calibration">Power meter (SWR bridge) calibration</a><a href="#codec-clock-calibration">Codec clock calibration</a><a href="#frequency-calibration">Frequency calibration</a><a href="#s-meter-calibration">S-meter calibration</a><a href="#birdie-reduction">Birdie reduction</a><a href="#birdie-shift">Birdie shift</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-power-calibration">PA power calibration</a><a href="#pa-bias-adjustment">PA bias adjustment</a><a href="#power-meter-swr-bridge-calibration">Power meter (SWR bridge) calibration</a><a href="#two-tone-test">Two-tone test</a><a href="#codec-clock-calibration">Codec clock calibration</a><a href="#frequency-calibration">Frequency calibration</a><a href="#s-meter-calibration">S-meter calibration</a><a href="#birdie-reduction">Birdie reduction</a><a href="#birdie-shift">Birdie shift</a></nav>
     <article><h1 id="pa-power-and-calibration">PA power and calibration<a class="hl" href="#pa-power-and-calibration" aria-label="Link to this section">#</a></h1>
 <p><strong>More → Calibration</strong> has seven sections: <strong>PA power</strong>, the <strong>PA bias</strong>
 (PA_BIAS1), the <strong>Power meter</strong> (SWR bridge), the <strong>Codec clock</strong> (WM8731),
@@ -192,6 +192,30 @@ it measures with this meter. SWR readings don't change (they are a ratio).</p>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>SWR bridge</td><td><code>BRIDGE</code></td><td>100</td><td>25–400</td><td>Power meter calibration for your board: higher reads lower</td></tr>
+</tbody></table></div>
+<h2 id="two-tone-test">Two-tone test<a class="hl" href="#two-tone-test" aria-label="Link to this section">#</a></h2>
+<p><strong>Two-tone test</strong> (More → Calibration, or add it to the <a href="Quick-page.html">Quick page</a>)
+sends two equal tones, 700 Hz and 1900 Hz, on upper sideband at the normal
+<strong>Drive</strong>. It is the standard signal for checking an SSB transmitter's
+linearity: on a spectrum analyzer the intermodulation products show beside
+the two tones, and on an oscilloscope the envelope should be clean,
+un-flattened arches.</p>
+<ol>
+<li>Connect a <strong>dummy load</strong> rated for the power (and the analyzer through a
+suitable attenuator or sampler).</li>
+<li>Set the <strong>Drive</strong> you want to test.</li>
+<li>Tap <strong>Two-tone test</strong>. The header shows <strong>2-TONE</strong>.</li>
+<li>It stops after <em>Two-tone time</em> seconds (30), or tap the button again, or
+press PTT.</li>
+</ol>
+<p>The peak envelope power (PEP) is twice the average, so a wattmeter that reads
+average power shows about half the PEP. The band plan, SWR protection and the
+power limits apply as for any transmission. Console: <code>twotone on|off</code>.</p>
+<p><img src="images/settings-twotone.png" alt="Two-tone test" loading="lazy"></p>
+<div class="tw"><table>
+<thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Two-tone time</td><td><code>TTDUR</code></td><td>30</td><td>5–120</td><td>The two-tone test stops by itself after this many seconds</td></tr>
 </tbody></table></div>
 <h2 id="codec-clock-calibration">Codec clock calibration<a class="hl" href="#codec-clock-calibration" aria-label="Link to this section">#</a></h2>
 <p><strong>More → Calibration → Codec clock (WM8731)</strong> (or search the settings for

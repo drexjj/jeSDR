@@ -60,9 +60,9 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#wsjt-x-fldigi-and-other-hamlib-programs">WSJT-X, fldigi and other Hamlib programs</a><a href="#audio-for-programs-on-the-pi">Audio for programs on the Pi</a><a href="#sdroxide">SDROxide</a><a href="#browser-audio">Browser audio</a><a href="#network">Network</a><a href="#logging-programs">Logging programs</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#wsjt-x-fldigi-and-other-hamlib-programs">WSJT-X, fldigi and other Hamlib programs</a><a href="#audio-for-programs-on-the-pi">Audio for programs on the Pi</a><a href="#sdroxide">SDROxide</a><a href="#browser-audio">Browser audio</a><a href="#network">Network</a><a href="#web-interface-password">Web interface password</a><a href="#logging-programs">Logging programs</a></nav>
     <article><h1 id="connecting-other-programs">Connecting other programs<a class="hl" href="#connecting-other-programs" aria-label="Link to this section">#</a></h1>
 <p>The radio serves itself to other programs on the Pi and on your network:</p>
 <div class="tw"><table>
@@ -169,7 +169,7 @@ the radio's own receiver tunes to where you click in the client's waterfall
 <p>The 🔈 button next to PTT plays the radio's receive audio in the browser (16
 kHz, about 32 kB/s, after the noise reduction and equalizer). On another
 device it is on by default and starts at the first tap; on the radio's own
-screen it is hidden. <em>Listening in this browser</em> sets this device's volume
+screen it is hidden. <em>Listening in this browser</em> (More → Audio devices) sets this device's volume
 and the delay: <strong>Low</strong> (80 ms), <strong>Normal</strong> (150 ms) or <strong>Steady</strong> (300 ms) for
 a poor Wi-Fi link. Nothing is sent while transmitting.</p>
 <h2 id="network">Network<a class="hl" href="#network" aria-label="Link to this section">#</a></h2>
@@ -208,8 +208,38 @@ the servers take effect after a restart of the radio.</p>
 <tr><td>Web UI port</td><td><code>UI_PORT</code></td><td>8080</td><td>1–65535</td><td>Restart to apply</td></tr>
 <tr><td>Web UI HTTPS port</td><td><code>UI_TLS_PORT</code></td><td>8443</td><td>0–65535</td><td>For a browser microphone on another device; 0 = off (restart to apply)</td></tr>
 </tbody></table></div>
+<h2 id="web-interface-password">Web interface password<a class="hl" href="#web-interface-password" aria-label="Link to this section">#</a></h2>
+<p>Under <strong>More → Network → Web interface password</strong>, a password keeps other
+people on your network (or anyone reaching the radio from outside) out of
+the web interface.</p>
+<ol>
+<li>Type a password (4 to 128 characters) in <strong>Password</strong> and tap <strong>Set</strong>.</li>
+<li>Turn <strong>Password for other devices</strong> (<code>WEBPASS</code>) <strong>ON</strong>.</li>
+</ol>
+<p>From then on a browser on another device gets a sign-in page first. After
+signing in it stays signed in for 30 days, until jeSDR restarts, or until
+the password is changed. <strong>The radio's own screen never asks</strong>, so you can't
+lock yourself out there: to change or forget the password, go to the radio.</p>
+<ul>
+<li>Turning it on, or setting a new password, signs out every other device
+at once; they get the sign-in page.</li>
+<li>Five wrong passwords from one device lock it out for a minute.</li>
+<li>The radio keeps only a salted, one-way hash of the password (in
+<code>~/jeSDR/data/webpass</code>), not the password itself, and it is not part of
+<a href="Power-backup-shutdown-and-about.html#backup">backups</a>. After a restore, set the password again.</li>
+<li>Sign in over the HTTPS address (<code>https://&lt;radio&gt;:8443/</code>, what other
+devices are sent to by default), so the password is not sent in the
+clear. With HTTPS turned off (<code>UI_TLS_PORT 0</code>), it is.</li>
+<li>It protects the web interface only. The console (TCP 8081), Hamlib
+(4532), TCI and HPSDR have no password: turn off the ones you don't use
+under <strong>More → Network</strong> (see
+<a href="Scripts-and-automation.html#safety-first">Scripts and automation</a>). From the
+console, <code>WEBPASS OFF</code> turns the password off.</li>
+<li>Don't open the radio to the internet with port forwarding, even with a
+password: use a VPN to operate from away.</li>
+</ul>
 <h2 id="logging-programs">Logging programs<a class="hl" href="#logging-programs" aria-label="Link to this section">#</a></h2>
-<p><strong>More → Logging programs</strong> sends what happens on the radio to other
+<p><strong>More → Network → Logging programs</strong> sends what happens on the radio to other
 programs over UDP. Each setting is a list of <code>host:port</code> destinations
 separated by <code>;</code>; leave it empty for off.</p>
 <p><img src="images/settings-udp.png" alt="Logging programs" loading="lazy"></p>

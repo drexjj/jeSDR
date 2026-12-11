@@ -60,7 +60,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.1</p></aside>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#safety-first">Safety first</a><a href="#the-console-tcp-8081">The console (TCP 8081)</a><a href="#hamlib-rigctld-tcp-4532">Hamlib rigctld (TCP 4532)</a><a href="#which-to-use">Which to use</a><a href="#example-a-small-control-panel">Example: a small control panel</a></nav>
     <article><h1 id="scripts-and-automation">Scripts and automation<a class="hl" href="#scripts-and-automation" aria-label="Link to this section">#</a></h1>
@@ -82,7 +82,7 @@ IP address or <code>&lt;hostname&gt;.local</code>. Below, <code>radio</code> sta
 <h2 id="safety-first">Safety first<a class="hl" href="#safety-first" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><strong>There is no password</strong> on the console or Hamlib (the
-<a href="Display-and-themes.html#web-interface-password">web interface password</a> covers
+<a href="Connecting-other-programs.html#web-interface-password">web interface password</a> covers
 only the web interface). Anyone who can reach the radio on the network
 can tune it and transmit. Keep these ports on your own network: don't
 forward 8081 or 4532 on your router. For operating from away, use a VPN
@@ -90,7 +90,7 @@ forward 8081 or 4532 on your router. For operating from away, use a VPN
 <code>CONSOLE OFF</code>, <code>HAMLIB OFF</code> (<strong>More → Network</strong>, then restart).</li>
 <li><strong>A script that transmits must also stop.</strong> End with <code>rx</code> (or <code>T 0</code> on
 Hamlib), and test it into a dummy load first. The transmit timeout
-(<code>TOT</code>, 10 minutes by default; <strong>More → Power &amp; battery</strong>) un-keys a
+(<code>TOT</code>, 10 minutes by default; <strong>More → Power, battery and backup</strong>) un-keys a
 transmitter left on. SWR protection works as usual.</li>
 <li>You are the control operator for whatever a script sends.</li>
 </ul>
