@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jeSDR FAQ — common questions</title>
+<meta name="description" content="Answers to the questions sBitx operators ask most about jeSDR: installing, updating, the screen, power and tune, digital modes, other programs and remote operation.">
+<meta property="og:title" content="jeSDR FAQ">
+<meta property="og:description" content="Answers to the questions sBitx operators ask most about jeSDR.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drexjj.github.io/jeSDR/faq.html">
+<meta property="og:image" content="https://drexjj.github.io/jeSDR/assets/jesdr-social.png">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/jesdr-icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/jesdr-icon-180.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .faqtools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 26px; }
+  .faqtools input { flex:1 1 260px; min-width:0; font:inherit; color:inherit; background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:11px 14px; }
+  .faqtools input:focus { outline:none; border-color:var(--accent, #4aa3ff); }
+  .faqjump { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; }
+  .faqjump a { font-size:.9rem; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.14);
+    text-decoration:none; color:inherit; }
+  .faqjump a:hover { border-color:var(--accent, #4aa3ff); }
+  .faqgroup { margin:0 0 34px; scroll-margin-top:90px; }
+  .faqgroup h2 { margin-bottom:12px; }
+  details.q { border:1px solid rgba(255,255,255,.10); border-radius:12px; margin:0 0 10px;
+    background:rgba(255,255,255,.025); }
+  details.q > summary { cursor:pointer; list-style:none; padding:14px 44px 14px 16px; font-weight:600;
+    position:relative; line-height:1.4; }
+  details.q > summary::-webkit-details-marker { display:none; }
+  details.q > summary::after { content:"+"; position:absolute; right:16px; top:12px; font-size:1.3rem;
+    font-weight:400; opacity:.6; }
+  details.q[open] > summary::after { content:"−"; }
+  details.q > summary:focus-visible { outline:2px solid var(--accent, #4aa3ff); outline-offset:2px; border-radius:12px; }
+  details.q .a { padding:0 16px 14px; }
+  details.q .a p, details.q .a ul, details.q .a ol, details.q .a pre { margin:0 0 10px; }
+  details.q .a ul, details.q .a ol { padding-left:22px; }
+  details.q .a li { margin:3px 0; }
+  details.q .a .more { font-size:.92rem; opacity:.85; }
+  details.q pre code { background:none; border:0; padding:0; }
+  details.q { scroll-margin-top:90px; }
+  details.q:target { border-color:var(--accent, #4aa3ff); }
+  .faqnone { display:none; opacity:.8; }
+  .faqnone.show { display:block; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="jeSDR home"><img src="assets/jesdr-logo-dark-300.png" srcset="assets/jesdr-logo-dark-300.png 1x, assets/jesdr-logo-dark-600.png 2x" alt="jeSDR" width="83" height="40"></a>
+    <div class="links">
+      <a class="opt" href="index.html#screens">Screens</a>
+      <a class="opt" href="index.html#features">Features</a>
+      <a class="opt" href="index.html#connect">Connect</a>
+      <a href="index.html#download">Download</a>
+      <a href="index.html#install">Install</a>
+      <a class="opt" href="manual/index.html">Manual</a>
+      <a class="opt opt2" href="faq.html" aria-current="page">FAQ</a>
+      <a class="opt opt2" href="report.html">Report a bug</a>
+      <a class="opt opt2" href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Community</a>
+      <a class="pill" href="donate.html">Donate</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <div class="drawer">
+        <a href="index.html#screens">Screens</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#connect">Connect</a>
+        <a href="index.html#download">Download</a>
+        <a href="index.html#install">Install</a>
+        <a href="manual/index.html">Manual</a>
+        <a href="faq.html" aria-current="page">FAQ</a>
+        <a href="index.html#manage">Help</a>
+        <a href="report.html">Report a bug</a>
+        <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Community</a>
+        <a href="donate.html">Donate</a>
+      </div>
+    </details>
+  </div>
+</nav>
+
+<header class="hero compact">
+  <canvas id="spectrum" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Frequently asked questions</p>
+    <h1>jeSDR questions, answered.</h1>
+    <p class="lede">The questions sBitx operators ask most in the community, with short answers and a link to the full
+      story in the <a href="manual/index.html">manual</a>.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+
+    <div class="faqtools">
+      <input id="faqfilter" type="search" placeholder="Search the questions (e.g. tune, keyboard, WSJT-X)" aria-label="Search the questions" autocomplete="off">
+    </div>
+    <div class="faqjump" role="navigation" aria-label="FAQ sections">
+      <a href="#about">About jeSDR</a>
+      <a href="#install">Installing</a>
+      <a href="#running">Starting and stopping</a>
+      <a href="#updates">Updates</a>
+      <a href="#screen">The screen and keyboard</a>
+      <a href="#power">Power, tune and amplifiers</a>
+      <a href="#digital">FT8 and digital modes</a>
+      <a href="#programs">Other programs and remote</a>
+      <a href="#trouble">Troubleshooting</a>
+      <a href="#help">Getting help</a>
+    </div>
+    <p class="faqnone" id="faqnone">No question matches. Try a shorter word, search the <a href="manual/index.html">manual</a>, or ask in the <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Discord community</a>.</p>
+
+    <!-- ===================================================== ABOUT -->
+    <div class="faqgroup" id="about">
+      <h2>About jeSDR</h2>
+
+      <details class="q" id="what">
+        <summary>What is jeSDR?</summary>
+        <div class="a">
+          <p>jeSDR is new software for the sBitx HF transceiver. It replaces the original sBitx program with a
+            touchscreen and browser interface, spectrum and waterfall, built-in FT8/FT4/FT2, RTTY, PSK, JTTY and JS8,
+            a CW decoder, keyer and macros, FreeDV RADE, DX cluster spots on the waterfall, PA calibration, SWR protection
+            and remote operation from a phone, tablet or computer. It also serves the radio to other programs over
+            Hamlib, TCI and HPSDR.</p>
+          <p>It's a new foundation, not a version of the old sBitx software, so most of the old add-ons and files don't
+            carry over (see <a href="#oldsettings">bringing your old settings</a>).</p>
+        </div>
+      </details>
+
+      <details class="q" id="free">
+        <summary>Does jeSDR cost anything? Is it open source?</summary>
+        <div class="a">
+          <p>jeSDR is free to download and use, and it will stay free. It is closed source, but it is built to be
+            extended: the console has every setting and command as a line of text, and there are documented
+            interfaces for your own programs and hardware (Hamlib, TCI, HPSDR and the console). The
+            <a href="https://drexjj.github.io/jeSDR-Companion-Display-CYD">Companion Display</a> was built using only
+            those interfaces.</p>
+          <p class="more">See <a href="manual/Scripts-and-automation.html">Scripts and automation</a> and
+            <a href="manual/Console-commands.html">Console commands</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="who">
+        <summary>Who makes jeSDR?</summary>
+        <div class="a">
+          <p>jeSDR is developed by one person, JJ (W9JES), who also does the testing and support. That's why bug reports
+            and feature requests go through <a href="report.html">one form</a>: it keeps them from getting lost between
+            Discord, email and social media.</p>
+        </div>
+      </details>
+
+      <details class="q" id="hardware">
+        <summary>Which radios and Raspberry Pis does it run on? Does it work on the zBitx?</summary>
+        <div class="a">
+          <p>jeSDR runs on the sBitx (DE, V2 and V3) with its Raspberry Pi 4, or with a Raspberry Pi 5 upgrade, under
+            Raspberry Pi OS 64-bit (Bookworm or later). A Pi 5 needs a 5 V supply that can give 5 A.</p>
+          <p>It does <b>not</b> run on the zBitx. The zBitx has its own firmware.</p>
+          <p class="more">See <a href="manual/Installing-and-updating.html">Installing and updating</a> and
+            <a href="manual/sBitx-hardware.html#raspberry-pi-5">Raspberry Pi 5</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="3d">
+        <summary>Is there a 3D waterfall?</summary>
+        <div class="a">
+          <p>Not built in: drawing it would cost the Pi too much processing power and heat. You can get one by connecting
+            SDROxide (on the radio or on another computer), which takes the radio's IQ stream over TCI.</p>
+          <p class="more">See <a href="manual/Connecting-other-programs.html#sdroxide">SDROxide</a>.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== INSTALL -->
+    <div class="faqgroup" id="install">
+      <h2>Installing</h2>
+
+      <details class="q" id="whichway">
+        <summary>Should I use the SD card image or the installer?</summary>
+        <div class="a">
+          <ul>
+            <li><b>SD card image</b>: a fresh start on a new card. This is the easiest way, and most people find that
+              everything just works. It erases the card.</li>
+            <li><b>One-line installer</b>: if you already run Raspberry Pi OS on the radio and want to keep it.</li>
+            <li><b>Package (.deb)</b>: if the codec is already set up and you prefer to do it by hand.</li>
+          </ul>
+          <p class="more">Step by step: <a href="index.html#install">Install</a> and
+            <a href="manual/Installing-and-updating.html">Installing and updating</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="imageversion">
+        <summary>The SD card image is an older version. Is there an image for the latest release?</summary>
+        <div class="a">
+          <p>There isn't a new image for every release. Write the newest image tagged <b>SD-Card</b> on the
+            <a href="https://github.com/drexjj/jeSDR/releases?q=SD-Card&amp;expanded=true">releases page</a>, start the
+            radio, connect it to the internet and use the built-in updater (<b>More → About → Software updates → Check
+            now</b>, then <b>Install</b>). That brings it up to the latest version.</p>
+        </div>
+      </details>
+
+      <details class="q" id="etcher">
+        <summary>Etcher says there's no bootable image, or the card won't write. What am I doing wrong?</summary>
+        <div class="a">
+          <p>You don't need to format the card or set a boot flag first: the imager writes the whole card. Download the
+            <code>.img.xz</code> file from the SD-Card release (not the <code>.tar.gz</code> source archive), then:</p>
+          <ol>
+            <li>Open <a href="https://www.raspberrypi.com/software/" target="_blank" rel="noopener">Raspberry Pi Imager</a>
+              (most people find it the most reliable) or balenaEtcher.</li>
+            <li>In Raspberry Pi Imager choose <b>Use custom</b> at the bottom of the operating system list and pick the
+              <code>.img.xz</code> file.</li>
+            <li>Choose the microSD card (32 GB or more) and write.</li>
+          </ol>
+          <p class="more">See <a href="manual/SD-card-images-and-backups.html">SD card images and backups</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="oldstarts">
+        <summary>I installed jeSDR, but the old sBitx program still starts at boot.</summary>
+        <div class="a">
+          <p>jeSDR and the old program can't run at the same time: both need the audio codec and the GPIO. Remove the
+            old program from the desktop autostart in a terminal, then reboot:</p>
+          <pre><code>rm -f ~/.config/autostart/sbitx*</code></pre>
+          <p>The SD card image doesn't have this problem.</p>
+        </div>
+      </details>
+
+      <details class="q" id="keyring">
+        <summary>At start-up I'm asked to unlock a "login keyring". What's the password?</summary>
+        <div class="a">
+          <p>That prompt comes from Chromium on Raspberry Pi OS, not from jeSDR. The password it wants is the Pi
+            user's login password. You can also press <b>Cancel</b>: the radio still opens.</p>
+          <p>The jeSDR SD card image is set up so this prompt doesn't appear.</p>
+        </div>
+      </details>
+
+      <details class="q" id="oldsettings">
+        <summary>Can I bring my settings and log over from the old sBitx software? What about the Toolbox?</summary>
+        <div class="a">
+          <ul>
+            <li><b>Calibration</b>: copy your old <code>hw_settings.ini</code> to <code>~/jeSDR/data/</code>. Even
+              that is optional: with a dummy load and a power meter, the
+              <a href="manual/PA-power-and-calibration.html">PA power calibration</a> makes a new one, often with more
+              power than before.</li>
+            <li><b>Logbook</b>: export ADIF from the old software and use <b>Import ADIF</b> in jeSDR's logbook.</li>
+            <li><b>Other settings</b> don't carry over: jeSDR is a different program.</li>
+            <li><b>Don't use the sBitx Toolbox</b> with jeSDR. It is made for the old software and is not compatible.
+              Back up and restore with <b>More → Power, battery and backup → Backup</b> instead.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="q" id="scriptprompt">
+        <summary>Clicking the desktop icon asks whether to execute or open a script.</summary>
+        <div class="a">
+          <p>Update jeSDR to the latest version: the package fixes the shortcut. The SD card image doesn't ask.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== RUNNING -->
+    <div class="faqgroup" id="running">
+      <h2>Starting and stopping</h2>
+
+      <details class="q" id="service">
+        <summary>I closed the window, but jeSDR is still running. How do I stop it, or keep it from starting at boot?</summary>
+        <div class="a">
+          <p>That's by design. jeSDR is a service, like a network radio: the radio part keeps running whether or not a
+            window is open, so phones, computers and other programs can always reach it. A watchdog restarts it if it is
+            killed.</p>
+          <ul>
+            <li>Stop it from the screen: <b>More → Shut down → Stop jeSDR</b>. The desktop icon starts it again.</li>
+            <li>From a terminal: <code>sudo systemctl stop jesdr</code> (and <code>start</code>, <code>restart</code>).</li>
+            <li>Don't start at boot: <code>sudo systemctl disable jesdr</code> (<code>enable</code> to undo).</li>
+          </ul>
+          <p class="more">All the commands: <a href="manual/Managing-the-jeSDR-service.html">Managing the jeSDR service</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="hwini">
+        <summary>When does jeSDR read hw_settings.ini? Can I edit it while it runs?</summary>
+        <div class="a">
+          <p>Editing it is safe, but jeSDR reads <code>~/jeSDR/data/hw_settings.ini</code> only when it starts (and the
+            PA calibration writes it). Restart jeSDR after editing: <code>sudo systemctl restart jesdr</code>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="kiosk">
+        <summary>Can the radio's screen be full screen, without the browser bars?</summary>
+        <div class="a">
+          <p>Yes, with kiosk mode. Add an autostart entry that runs <code>/opt/jeSDR/jesdr-app --kiosk</code>, for
+            example <code>~/.config/autostart/jesdr-kiosk.desktop</code>:</p>
+          <pre><code>[Desktop Entry]
+Type=Application
+Name=jeSDR kiosk
+Exec=/opt/jeSDR/jesdr-app --kiosk</code></pre>
+          <p>Press <b>Alt+F4</b> to leave kiosk mode. On the Pi, use Chromium (the jeSDR shortcut opens it); other
+            browsers such as Firefox aren't supported there.</p>
+          <p class="more">See <a href="manual/Installing-and-updating.html#opening-the-radios-screen">Opening the radio's screen</a>.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== UPDATES -->
+    <div class="faqgroup" id="updates">
+      <h2>Updates</h2>
+
+      <details class="q" id="howupdate">
+        <summary>How do I update jeSDR? Do I need a new SD card for each version?</summary>
+        <div class="a">
+          <p>No new card needed. With the radio on the internet, go to <b>More → About → Software updates → Check
+            now</b>, then <b>Install</b>. The radio also checks once a day and says when there is a new version.
+            Your settings, log, calibration and voice messages are kept.</p>
+          <p>After an update, <b>reload the page</b> on every browser that has the radio open (or restart the radio's
+            app). An old page mixed with a new radio shows a jumble of old and new controls.</p>
+        </div>
+      </details>
+
+      <details class="q" id="manifest">
+        <summary>The updater says "the download does not match the signed manifest (SHA-256)".</summary>
+        <div class="a">
+          <p>Every update is signed, and the radio installs only a file that matches the signature exactly. This message
+            means the file on the download server didn't match, so nothing was installed and your radio is unchanged.
+            It's usually a publishing hiccup on the release side. Wait a few minutes and press <b>Check now</b> again. If it
+            keeps happening, mention it in the Discord community.</p>
+        </div>
+      </details>
+
+      <details class="q" id="osupdates">
+        <summary>Raspberry Pi OS keeps offering updates. Should I install them?</summary>
+        <div class="a">
+          <p>Yes, install the Raspberry Pi OS updates. They don't replace jeSDR, which updates itself separately.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== SCREEN -->
+    <div class="faqgroup" id="screen">
+      <h2>The screen and keyboard</h2>
+
+      <details class="q" id="osk">
+        <summary>The on-screen keyboard keeps popping up while I use a USB keyboard. Can I turn it off?</summary>
+        <div class="a">
+          <p>Yes: <b>More → Display → On-screen keyboard</b>. <b>AUTO</b> shows it only on touchscreens without a
+            keyboard; <b>OFF</b> never shows it. Each screen keeps its own choice.</p>
+          <p class="more">See <a href="manual/Display-and-themes.html">Display and themes</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="kbcw">
+        <summary>How do I send CW (or RTTY/PSK text) by typing on a keyboard?</summary>
+        <div class="a">
+          <p>Tap or click the text box under the decoder, or Tab to it, so it has the focus, then type. If the on-screen
+            keyboard gets in the way, set <b>More → Display → On-screen keyboard</b> to OFF.</p>
+          <p class="more">See <a href="manual/CW-voice-keyer-and-recordings.html">CW, voice keyer and recordings</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="spacebar">
+        <summary>Can I use the keyboard as a PTT?</summary>
+        <div class="a">
+          <p>Yes. With a keyboard, hold the <b>space bar</b> to talk in USB, LSB, AM, FM and RADE, and release it to
+            receive. It doesn't key while you're typing in a text box. Change the key or turn it off under
+            <b>More → Transmit → PTT hotkey</b>.</p>
+          <p class="more">See <a href="manual/Transmit.html#ptt">PTT</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="wakelock">
+        <summary>My phone or tablet keeps going to sleep while I operate.</summary>
+        <div class="a">
+          <p>Turn on <b>More → Display → Keep screen on</b> on that device (it's on by default on phones and tablets). It
+            works on the secure address, <code>https://&lt;radio&gt;:8443</code>, and only on the device where you set
+            it, not on every device.</p>
+        </div>
+      </details>
+
+      <details class="q" id="background">
+        <summary>Is there a background or layout for bigger screens like 1280×800?</summary>
+        <div class="a">
+          <p>The interface fills whatever screen it's shown on, so it works on 800×480, 1280×800 and larger displays, and
+            in any browser window.</p>
+        </div>
+      </details>
+
+      <details class="q" id="language">
+        <summary>Can the interface be shown in another language?</summary>
+        <div class="a">
+          <p>Yes: <b>More → Display → Language</b> has English, Spanish, German and French. Each device keeps its own
+            choice, and <b>Auto</b> follows the browser.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== POWER -->
+    <div class="faqgroup" id="power">
+      <h2>Power, tune and amplifiers</h2>
+
+      <details class="q" id="pacal">
+        <summary>How does the PA power calibration work? Do I run it one band at a time?</summary>
+        <div class="a">
+          <p>Run it once for all the bands you select, into a dummy load with a power meter. It sets each band so that
+            <b>Drive 100 %</b> gives the target power (up to your board's rating: DE and V2 40 W, V3 25 W). The low bands
+            are turned down to the target. A higher band that can't reach the target is set to the most its PA gives and
+            marked <i>PA maximum</i>, so even after calibrating, expect less power on 10–15 m. That's a limit of
+            the sBitx PA, not the software.</p>
+          <p>Calibrate the power meter first (<b>Power meter (SWR bridge)</b> on the same page) against a meter you
+            trust: an accurate reading gives an accurate calibration.</p>
+          <p class="more">See <a href="manual/PA-power-and-calibration.html">PA power and calibration</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="drive">
+        <summary>Is Drive the output power in watts?</summary>
+        <div class="a">
+          <p>No. Drive is a percentage of what the PA gives on that band after calibration: 100 % is the calibrated
+            power, and the same Drive can mean different watts on different bands. Tune and the external amplifier drive
+            are set in watts.</p>
+        </div>
+      </details>
+
+      <details class="q" id="tunelow">
+        <summary>Tune gives low power, or the power climbs and then falls back, on some bands.</summary>
+        <div class="a">
+          <p>Tune sends <i>Tune watts</i> (<b>More → Transmit → Tune</b>) and holds it with the power meter. Each band
+            remembers the level that worked last time. If a band has learned a bad level, for example after a PA
+            recalibration, make it learn again with the <a href="manual/Console-commands.html">console</a>:</p>
+          <pre><code>tune status        # what each band starts from
+tune reset 40m     # forget one band
+tune reset         # forget every band</code></pre>
+          <p>Then key Tune once on that band. Also check that Tune watts is inside your tuner's range: a few watts is
+            enough for most tuners. With a high SWR, less power reaches the tuner and the power meter may read
+            lower, because the sBitx's PA folds back into a bad match.</p>
+          <p class="more">See <a href="manual/Transmit.html#tune">Tune</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="tuneswr">
+        <summary>Is SWR protection turned off while I tune?</summary>
+        <div class="a">
+          <p>Yes. SWR protection is set aside during Tune, so a tuner's search can't trip it, and it comes back when
+            Tune ends. This also applies to Tune started from a TCI program such as SDROxide. A reading more than 10 %
+            over the Tune watts still cuts the carrier at once.</p>
+        </div>
+      </details>
+
+      <details class="q" id="extamp">
+        <summary>The external amplifier drive shows "learning" or "not used yet", and the power isn't right.</summary>
+        <div class="a">
+          <p>The amplifier drive has to learn each band's level before it holds the power. It learns on a <b>steady
+            carrier</b>: Tune, a CW key-down, or FT8/FT4/FT2 (voice only ever lowers it). Key Tune for a few seconds
+            on each band you use, until the band shows <i>on target</i>. <b>Learn again</b> starts every band over.</p>
+          <p class="more">See <a href="manual/Transmit.html#external-amplifier">External amplifier</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="amptkey">
+        <summary>How do I key an external amplifier? Is there a delay so it isn't hot-switched?</summary>
+        <div class="a">
+          <p>Turn on <b>External PTT</b> (<b>More → Transmit → PTT</b>): it keys GPIO 26 while transmitting. Use a
+            suitable keying interface between the radio and the amplifier, such as a ready-made external PTT module.
+            Operators using these with amplifiers haven't reported hot-switching, but check yours with your own
+            amplifier.</p>
+        </div>
+      </details>
+
+      <details class="q" id="nopower">
+        <summary>I get no RF out at all, or no power during the calibration or diagnostics.</summary>
+        <div class="a">
+          <p>Work through <a href="manual/No-RF-output.html">No RF output</a>. It goes from settings (band plan, SWR
+            protection, drive, the transmit timeout) to hardware checks of the PA. The <b>TX blocked</b> message on the
+            screen tells you why the radio refused to transmit.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== DIGITAL -->
+    <div class="faqgroup" id="digital">
+      <h2>FT8 and digital modes</h2>
+
+      <details class="q" id="ft8stop">
+        <summary>FT8 stops after one try with "No answer". How do I set the number of repeats?</summary>
+        <div class="a">
+          <p>A CQ with no answer stops after 20 tries, and any other message after 6. Version 1.9.2 fixed a bug where
+            one unanswered call blocked the next 1-click call, so update if you're on an older version. For fully
+            automatic operating, set <b>FT8 automation</b> to <b>CQRESP</b> and press <b>Hunt</b>. The <b>TX
+            watchdog</b> (default 10 minutes) stops automatic transmitting if you haven't touched anything, so stay at
+            the station.</p>
+          <p class="more">See <a href="manual/Digital-modes.html#ft8-ft4-and-ft2">FT8, FT4 and FT2</a> and
+            <a href="manual/Digital-modes.html#automatic-operating">Automatic operating</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="longcall">
+        <summary>A station with a long or compound callsign can't be answered in FT8.</summary>
+        <div class="a">
+          <p>Make sure you're on the latest version. If it still happens, check whether WSJT-X can answer the same
+            station. If it can, <a href="report.html">report it</a> with a screenshot of the decode.</p>
+        </div>
+      </details>
+
+      <details class="q" id="pota">
+        <summary>How do I log a POTA (or SOTA/WWFF) activation or a hunt?</summary>
+        <div class="a">
+          <ul>
+            <li><b>Activating</b>: put your park in the FT8/digital <b>Portable activations</b> settings, and your state
+              under Station. QSOs are logged with <code>MY_SIG</code>/<code>MY_SIG_INFO</code> and
+              <code>MY_STATE</code>.</li>
+            <li><b>Hunting</b>: add the POTA/SOTA cluster node under <b>Station → DX cluster</b>. Tapping a spotted park
+              (or typing a spotted call) fills in the park reference, and park-to-park QSOs record both parks.</li>
+            <li>Export the log with <b>Export ADIF</b> in the logbook. Don't use the old sBitx Toolbox.</li>
+          </ul>
+          <p class="more">See <a href="manual/Digital-modes.html#portable-activations">Portable activations</a> and
+            <a href="manual/Station-logbook-and-country-file.html">Station, logbook and country file</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="countryname">
+        <summary>The country names are too long on a small screen.</summary>
+        <div class="a">
+          <p>Country names come from the country file (Big CTY). Short forms are used on small screens in current
+            versions, so update if you still see the long names.</p>
+        </div>
+      </details>
+
+      <details class="q" id="freqs">
+        <summary>Can I change the frequencies used for FT8, JS8, RADE and the other digital modes?</summary>
+        <div class="a">
+          <p>Yes, per band: <b>More → FT8 and digital → Mode frequencies</b>, or on the console, e.g.
+            <code>QRG_RADE 40m=7140000</code>.</p>
+          <p class="more">See <a href="manual/Digital-modes.html#mode-frequencies">Mode frequencies</a>.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== PROGRAMS -->
+    <div class="faqgroup" id="programs">
+      <h2>Other programs and remote operation</h2>
+
+      <details class="q" id="apps">
+        <summary>Which other programs work with jeSDR?</summary>
+        <div class="a">
+          <ul>
+            <li><b>Hamlib (CAT)</b>: WSJT-X, fldigi, JS8Call, QLog and other loggers.</li>
+            <li><b>TCI</b>: SDROxide, the Companion Display, and TCI-aware loggers and apps.</li>
+            <li><b>HPSDR (Protocol 1)</b>: Thetis, SDR Console, AetherSDR and other HPSDR programs see the radio like a
+              Hermes Lite 2.</li>
+            <li><b>Console</b> (TCP 8081): your own scripts and tools.</li>
+          </ul>
+          <p class="more">See <a href="manual/Connecting-other-programs.html">Connecting other programs</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="appaudio">
+        <summary>WSJT-X or JS8Call has no audio, or I can't pick the audio devices.</summary>
+        <div class="a">
+          <p>jeSDR makes its own PipeWire audio devices for programs on the Pi. Pick those in the program's audio
+            settings, not the sBitx codec itself. Update to the latest version first: an early 1.8 release broke audio for
+            programs that don't use TCI.</p>
+          <p class="more">See <a href="manual/Connecting-other-programs.html#audio-for-programs-on-the-pi">Audio for
+            programs on the Pi</a> and <a href="manual/Troubleshooting.html">Troubleshooting</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="remote">
+        <summary>How do I operate from a phone, tablet or another computer? What about away from home?</summary>
+        <div class="a">
+          <p>On the same network, open <code>https://&lt;radio&gt;:8443/</code> in a browser and accept the certificate
+            warning once (<i>Advanced → Proceed</i>). The radio makes its own certificate. HTTPS lets the phone or laptop
+            use its own microphone.</p>
+          <p>Away from home, use a VPN to your home network rather than opening ports on your router. Operators use
+            Tailscale, even over Starlink, and turn on the <a href="#password">web interface password</a>.</p>
+          <p class="more">See <a href="manual/Installing-and-updating.html#opening-the-radios-screen">Opening the radio's
+            screen</a> and <a href="manual/Transmit.html#talking-from-another-device">Talking from another device</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="password">
+        <summary>Can I password-protect the web interface?</summary>
+        <div class="a">
+          <p>Yes: <b>More → Network → Web interface password</b>. Other devices then have to sign in. The radio's own
+            screen never asks, so if you forget the password you can set a new one there. The radio stores the password
+            only as a salted hash.</p>
+          <p class="more">See <a href="manual/Connecting-other-programs.html#web-interface-password">Web interface
+            password</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="phonesound">
+        <summary>The page opens on my phone, but there's no sound.</summary>
+        <div class="a">
+          <p>Browsers start sound only after a tap: tap the 🔈 button next to PTT.</p>
+        </div>
+      </details>
+
+      <details class="q" id="cyd">
+        <summary>What is the jeSDR Companion Display?</summary>
+        <div class="a">
+          <p>Free firmware for low-cost 2.8″ ESP32 "Cheap Yellow Display" touchscreens. It gives you a live waterfall,
+            S-meter, band/mode/frequency control, FT8 decodes, a CW decoder and macros, over Wi-Fi with TCI. Nothing is
+            installed on the radio, and you flash it from Chrome or Edge.</p>
+          <p class="more"><a href="https://drexjj.github.io/jeSDR-Companion-Display-CYD">jeSDR Companion Display</a></p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== TROUBLE -->
+    <div class="faqgroup" id="trouble">
+      <h2>Troubleshooting</h2>
+
+      <details class="q" id="wifi">
+        <summary>The radio drops off Wi-Fi after a while, or won't connect.</summary>
+        <div class="a">
+          <ul>
+            <li><b>Drops after a while</b>: the Pi's Wi-Fi power saving is a common cause. Turning it off keeps the
+              connection up.</li>
+            <li><b>Won't connect on a new card</b>: Wi-Fi passwords from your old card aren't on a new image, so enter
+              them again. Check for a stray space in the password.</li>
+            <li>A wireless keyboard/mouse dongle has stopped the Pi joining Wi-Fi for one operator. Unplug it, connect,
+              then plug it back in.</li>
+            <li>Make sure no other device on your network is called <code>sbitx.local</code>, or use the radio's IP
+              address (<code>hostname -I</code>).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="q" id="usbconflict">
+        <summary>My USB keyboard and mouse stop working when I plug in a USB headset (or the other way round).</summary>
+        <div class="a">
+          <p>This has been traced to some keyboard/mouse combo dongles, not to jeSDR. A different keyboard and mouse fixed
+            it. Check that the keyboard works in a terminal window too: if it doesn't, it's the hardware or the OS.</p>
+          <p class="more">For headsets see <a href="manual/Headset-and-USB-audio.html">Headset and USB audio</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="hot">
+        <summary>The Pi runs hot.</summary>
+        <div class="a">
+          <p>Drawing the waterfall on the radio's own screen is most of the work. Fit a fan, lower <b>More → Display →
+            Waterfall speed</b> on the radio's screen, or operate from a browser on another device. The Pi slows itself
+            down at 80 °C and stops at 85 °C.</p>
+          <p class="more">See <a href="manual/Troubleshooting.html#the-pi">Troubleshooting: the Pi</a>.</p>
+        </div>
+      </details>
+
+      <details class="q" id="blank">
+        <summary>The radio boots, but the jeSDR screen doesn't appear (black screen or a blinking cursor).</summary>
+        <div class="a">
+          <p>Check whether jeSDR itself is running: if you can hear the receiver, it is. Open
+            <code>https://&lt;radio&gt;:8443/</code> from another device. If that works, the problem is the radio's
+            display or desktop, not jeSDR. Re-write the card with Raspberry Pi Imager and check that nothing else starts at
+            boot. If the page doesn't load either, check the service:</p>
+          <pre><code>sudo systemctl status jesdr
+sudo journalctl -u jesdr -n 50</code></pre>
+          <p>Then <a href="report.html">report it</a> with those lines and a photo of the screen.</p>
+        </div>
+      </details>
+
+      <details class="q" id="icon">
+        <summary>Another program's icon shows up for jeSDR in the taskbar.</summary>
+        <div class="a">
+          <p>jeSDR doesn't change other programs' shortcuts. This comes from another app that installs itself the same way
+            (a Chromium app window). Removing or reinstalling the other app usually sorts it out.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ===================================================== HELP -->
+    <div class="faqgroup" id="help">
+      <h2>Getting help</h2>
+
+      <details class="q" id="report">
+        <summary>Where do I report a bug or ask for a feature?</summary>
+        <div class="a">
+          <p>Use the <a href="report.html">report form</a>. It asks for what's needed to reproduce a problem: your
+            version, what you did, what happened, and a screenshot. jeSDR has one developer, and one place for reports
+            means nothing gets buried.</p>
+        </div>
+      </details>
+
+      <details class="q" id="ask">
+        <summary>Where can I ask a question or talk with other users?</summary>
+        <div class="a">
+          <p>In the <b>#jesdr-software</b> channel of the
+            <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Radio &amp; Electronics Hub on
+            Discord</a>, for discussion and quick help. There's also a weekly member meetup. The searchable
+            <a href="manual/index.html">manual</a> is also built into the radio:
+            <code>https://&lt;radio&gt;:8443/manual</code>, or <b>Manual</b> on any settings page.</p>
+        </div>
+      </details>
+    </div>
+
+    <p class="signoff">Didn't find your question?
+      <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Ask in the community</a> or
+      <a href="manual/index.html">search the manual</a>.<br><span class="call">73, JJ — W9JES</span></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="flogo" src="assets/jesdr-logo-dark-300.png" srcset="assets/jesdr-logo-dark-300.png 1x, assets/jesdr-logo-dark-600.png 2x" alt="jeSDR" width="100" height="48">
+    <p>jeSDR is Copyright © 2026 J. Kujawa, W9JES.</p>
+    <p>jeSDR is an independent project. It runs on sBitx hardware but is not affiliated with or endorsed by the makers of the sBitx.</p>
+    <p><a href="index.html">Home</a> · <a href="index.html#download">Download</a> · <a href="faq.html">FAQ</a> · <a href="https://discord.gg/tCCjw5g5Pf">Discord community</a> · <a href="report.html">Report a bug</a> · <a href="https://github.com/drexjj/jeSDR">github.com/drexjj/jeSDR</a></p>
+  </div>
+</footer>
+
+<script src="assets/spectrum.js"></script>
+<script>
+document.querySelectorAll('details.menu').forEach(function (m) {
+  m.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { m.open = false; }); });
+  document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+});
+// open the question named in the address (faq.html#tunelow)
+function openHash() {
+  var id = location.hash.slice(1);
+  var q = id && document.getElementById(id);
+  if (q && q.tagName === 'DETAILS') {
+    if (q.hidden) { var f = document.getElementById('faqfilter'); f.value = ''; f.dispatchEvent(new Event('input')); }
+    q.open = true; setTimeout(function () { q.scrollIntoView({ block: 'start' }); }, 0); }
+}
+window.addEventListener('hashchange', openHash);
+openHash();
+// filter
+(function () {
+  var box = document.getElementById('faqfilter'), none = document.getElementById('faqnone');
+  var qs = Array.prototype.slice.call(document.querySelectorAll('details.q'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.faqgroup'));
+  box.addEventListener('input', function () {
+    var words = box.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    qs.forEach(function (q) {
+      var t = q.textContent.toLowerCase();
+      var hit = words.every(function (w) { return t.indexOf(w) >= 0; });
+      q.hidden = !hit;
+      if (hit) shown++;
+    });
+    groups.forEach(function (g) { g.hidden = !g.querySelector('details.q:not([hidden])'); });
+    none.classList.toggle('show', shown === 0);
+  });
+})();
+</script>
+</body>
+</html>
