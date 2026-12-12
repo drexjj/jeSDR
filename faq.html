@@ -173,9 +173,9 @@
         <summary>Should I use the SD card image or the installer?</summary>
         <div class="a">
           <ul>
-            <li><b>SD card image</b>: a fresh start on a new card. This is the easiest way, and most people find that
-              everything just works. It erases the card.</li>
-            <li><b>One-line installer</b>: if you already run Raspberry Pi OS on the radio and want to keep it.</li>
+            <li><b>SD card image (recommended)</b>: the preconfigured jeSDR image, a fresh start on a new card. This is
+              the easiest way, and most people find that everything just works. It erases the card.</li>
+            <li><b>One-line installer</b>: if you already run a 64-bit Raspberry Pi OS on the radio and want to keep it.</li>
             <li><b>Package (.deb)</b>: if the codec is already set up and you prefer to do it by hand.</li>
           </ul>
           <p class="more">Step by step: <a href="index.html#install">Install</a> and
@@ -203,7 +203,7 @@
               (most people find it the most reliable) or balenaEtcher.</li>
             <li>In Raspberry Pi Imager choose <b>Use custom</b> at the bottom of the operating system list and pick the
               <code>.img.xz</code> file.</li>
-            <li>Choose the microSD card (32 GB or more) and write.</li>
+            <li>Choose the microSD card or USB drive (32 GB or more) and write.</li>
           </ol>
           <p class="more">See <a href="manual/SD-card-images-and-backups.html">SD card images and backups</a>.</p>
         </div>
@@ -649,7 +649,9 @@ tune reset         # forget every band</code></pre>
       <details class="q" id="blank">
         <summary>The radio boots, but the jeSDR screen doesn't appear (black screen or a blinking cursor).</summary>
         <div class="a">
-          <p>Check whether jeSDR itself is running: if you can hear the receiver, it is. Open
+          <p>First, unplug every external keyboard, mouse and other USB accessory, and keep the USB ports empty (apart from the USB drive you start from, if you use one)
+            during the first boot. Then restart the radio.</p>
+          <p>If the screen still doesn't appear, check whether jeSDR itself is running: if you can hear the receiver, it is. Open
             <code>https://&lt;radio&gt;:8443/</code> from another device. If that works, the problem is the radio's
             display or desktop, not jeSDR. Re-write the card with Raspberry Pi Imager and check that nothing else starts at
             boot. If the page doesn't load either, check the service:</p>
