@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sBitx modifications and upgrades · jeSDR manual</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header class="top">
+  <details class="side-menu"><summary aria-label="Contents"><span></span><span></span><span></span></summary></details>
+  <a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: light)" srcset="images/jesdr-logo-600.png"><img src="images/jesdr-logo-dark-600.png" alt="jeSDR" width="92" height="38"></picture><span>Manual</span></a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div id="results" hidden></div>
+  </div>
+  <a class="out" href="../index.html">jeSDR.com</a>
+</header>
+<div class="layout">
+  <aside class="side"><p><strong><a href="index.html">Home</a></strong></p>
+<p><strong>Start</strong></p>
+<ul>
+<li><a href="Installing-and-updating.html">Installing and updating</a></li>
+<li><a href="The-main-screen.html">The main screen</a></li>
+<li><a href="Quick-page.html">Quick page</a></li>
+</ul>
+<p><strong>Operating</strong></p>
+<ul>
+<li><a href="Receive.html">Receive</a></li>
+<li><a href="Transmit.html">Transmit</a></li>
+<li><a href="Band-plan.html">Band plan</a></li>
+<li><a href="Equalizer.html">Equalizer</a></li>
+<li><a href="CW-voice-keyer-and-recordings.html">CW, voice keyer, recordings</a></li>
+<li><a href="Digital-modes.html">Digital modes</a></li>
+<li><a href="Tuning-knobs-and-MIDI.html">Tuning, knobs and MIDI</a></li>
+<li><a href="Display-and-themes.html">Display and themes</a></li>
+</ul>
+<p><strong>Station</strong></p>
+<ul>
+<li><a href="Station-logbook-and-country-file.html">Station, logbook, country file, GPS</a></li>
+<li><a href="Headset-and-USB-audio.html">Headset and USB audio</a></li>
+<li><a href="Clock-and-band-conditions.html">Clock and band conditions</a></li>
+<li><a href="Connecting-other-programs.html">Connecting other programs</a></li>
+<li><a href="Scripts-and-automation.html">Scripts and automation</a></li>
+<li><a href="PA-power-and-calibration.html">PA power and calibration</a></li>
+<li><a href="Diagnostics.html">Diagnostics</a></li>
+<li><a href="Power-backup-shutdown-and-about.html">Power, backup, shut down, About</a></li>
+</ul>
+<p><strong>The radio</strong></p>
+<ul>
+<li><a href="Opening-the-case.html">Opening the case</a></li>
+<li><a href="SD-card-images-and-backups.html">SD card images and backups</a></li>
+<li><a href="Managing-the-jeSDR-service.html">Managing the jeSDR service</a></li>
+<li><a href="sBitx-hardware.html">sBitx hardware and upgrades</a></li>
+<li><a href="sBitx-modifications.html" aria-current="page">Community mods and upgrades</a></li>
+<li><a href="No-RF-output.html">No RF output</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="All-settings.html">All settings A–Z</a></li>
+<li><a href="Console-commands.html">Console commands</a></li>
+<li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
+<li><a href="Troubleshooting.html">Troubleshooting</a></li>
+</ul><p class="ver">jeSDR 1.9.2</p></aside>
+  <main>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#before-you-start">Before you start</a><a href="#power-supply">Power supply</a><a href="#cooling">Cooling</a><a href="#pa-and-transmitreceive-protection">PA and transmit/receive protection</a><a href="#receive-noise-and-shielding">Receive noise and shielding</a><a href="#microphones">Microphones</a><a href="#front-panel-and-controls">Front panel and controls</a><a href="#raspberry-pi-and-display">Raspberry Pi and display</a><a href="#cases-stands-and-mounts">Cases, stands and mounts</a><a href="#accessories-and-add-ons">Accessories and add-ons</a><a href="#where-to-find-more">Where to find more</a></nav>
+    <article><h1 id="sbitx-modifications-and-upgrades">sBitx modifications and upgrades<a class="hl" href="#sbitx-modifications-and-upgrades" aria-label="Link to this section">#</a></h1>
+<blockquote><p><strong>Disclaimer: at your own risk.</strong> The modifications on this page were
+shared by members of the sBitx community and are listed for information
+only. J. Kujawa (W9JES) and the jeSDR project have not tested or verified
+them, and do not recommend or endorse any of them, including any part
+listed here that W9JES designed. Modifying your
+radio can damage it, void its warranty, cause interference, or create a
+risk of fire, injury or electric shock. If you choose to make any of these
+changes, you do so entirely at your own risk and accept full
+responsibility for the result. W9JES and the jeSDR project accept no
+liability for any loss, damage or injury arising from the use of this
+information. No warranty is given that it is accurate, complete or up to
+date.</p></blockquote>
+<p>sBitx owners have worked out many hardware fixes, upgrades and 3D-printed
+parts. This page collects them in one place, gathered from the
+<a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">Radio &amp; Electronics Hub on Discord</a> and the
+<a href="https://groups.io/g/BITX20" target="_blank" rel="noopener">BITX20 group</a> on groups.io. Each entry says what
+the change does, which radios it suits, who shared it and where to find the
+details.</p>
+<p>jeSDR needs <strong>none</strong> of these: it runs on a stock sBitx DE, V2 or V3. Follow
+the original author's instructions, and check them against your own board's
+schematic before you cut or solder anything.</p>
+<p>Know a mod that's missing? Share it in the Discord server
+(<em>#sbitx-general</em>, or <em>#3d-printing-files</em> for printed parts) and it can be
+added here.</p>
+<h2 id="before-you-start">Before you start<a class="hl" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Work safely.</strong> Unplug the power, and use an anti-static strap: the PA
+MOSFETs and the Pi are easily damaged. See
+<a href="Opening-the-case.html">Opening the case</a>.</li>
+<li><strong>Know your board.</strong> The DE, V2 and V3 differ. In particular, the V3's
+PA gives about 25 W and the DE/V2 about 40 W. Schematics:
+<a href="https://github.com/afarhan/sbitx/blob/main/sbitx_v3_production.pdf" target="_blank" rel="noopener">sBitx V3</a>,
+<a href="https://github.com/drexjj/sbitx/blob/main/src/docs/sbitxv2_circuit.pdf" target="_blank" rel="noopener">sBitx V2</a>,
+and the HF Signals
+<a href="https://www.hfsignals.com/index.php/sbitx-assembly-manual-v1-0/" target="_blank" rel="noopener">assembly manual</a>.</li>
+<li><strong>Back up first:</strong> <strong>More → Power, battery and backup → Backup</strong>.</li>
+<li><strong>Test afterwards</strong> with low power into a dummy load, then run the
+<a href="PA-power-and-calibration.html">PA power calibration</a> again if you touched
+anything in the transmit chain.</li>
+<li>You alone are responsible for a modified radio meeting your licence's
+rules on spurious emissions.</li>
+</ul>
+<h2 id="power-supply">Power supply<a class="hl" href="#power-supply" aria-label="Link to this section">#</a></h2>
+<h3 id="a-better-5-v-regulator">A better 5 V regulator<a class="hl" href="#a-better-5-v-regulator" aria-label="Link to this section">#</a></h3>
+<p><strong>What:</strong> replace the radio's small 5 V buck regulator, which powers the
+Pi and the display, with a larger adjustable buck converter. DROK and
+D-Planet 5 A modules are the usual choice.
+<strong>Why:</strong> the stock regulator runs hot, adds noise on some bands, and is
+marginal for a Pi 4 with accessories. A Raspberry Pi 5 needs one that can give
+5 A.
+<strong>Suits:</strong> DE, V2, V3.</p>
+<ul>
+<li>Set the new converter to about <strong>5.2–5.3 V</strong> to make up for the voltage
+drop in the board's traces, or the Pi warns of under-voltage. JJ (W9JES)
+runs his V2 at 5.2 V; the Pi 5 notes in
+<a href="sBitx-hardware.html#raspberry-pi-5">sBitx hardware</a> suggest about 5.3 V.</li>
+<li>Evan (AC9TU), JJ (W9JES), Gerner (KK7LZM), Mike (KB2ML) and others have
+shared their converters and wiring on Discord. On groups.io the swap is
+covered in the thread
+<a href="https://groups.io/g/BITX20/topic/a_solution_to_the_noisy_hot/103795014" target="_blank" rel="noopener">A solution to the noisy hot 5V buck regulator</a>.</li>
+<li>Dave (N1AI) measured a Pi's current draw before choosing a size: the peak
+is during boot, about 50 % above idle, and receiving adds little.</li>
+<li>A converter without its own shielding can add noise. Some owners put it in
+a metal box or add an LC filter on its output.</li>
+<li>Printed case for the D-Planet converter, with Anderson Powerpoles on each
+side: <a href="https://www.printables.com/model/1277609-snap-case-for-d-planet-buck-converter-w-powerpoles" target="_blank" rel="noopener">Snap case for D-Planet buck converter</a>
+(JJ, W9JES).</li>
+</ul>
+<h3 id="supply-protection-and-fusing">Supply protection and fusing<a class="hl" href="#supply-protection-and-fusing" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>DuceRF sBitx Power Protector</strong> (V2 and V3): reverse-polarity, over-voltage
+(16 V), under-voltage (10 V, which protects lithium batteries) and
+over-current protection with a replaceable 10 A fuse. From
+<a href="https://www.etsy.com/shop/ducerf" target="_blank" rel="noopener">DuceRF</a> (Jeff, KF7YDU).</li>
+<li><strong>An inline fuse</strong> in the 12 V lead, or a panel fuse holder in a hole drilled
+above the power switch (Mike, KB2ML, on his DE). A printable holder:
+<a href="https://www.printables.com/model/1136861-fuse-holder" target="_blank" rel="noopener">Fuse holder</a>. Print
+it in PETG or HT-PLA, not a carbon-fibre filament.</li>
+</ul>
+<h3 id="batteries">Batteries<a class="hl" href="#batteries" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><a href="https://www.printables.com/model/1034829-sbitx-battery-holder-mount" target="_blank" rel="noopener">sBitx battery holder mount</a>:
+holds an 11.1 V LiPo RC pack on the back of the V2/V3 case (Jim, KD9WNR).</li>
+<li><a href="https://www.thingiverse.com/thing:7123780" target="_blank" rel="noopener">Battery holder for three 18650 cells</a>
+with a panel meter, switch and Powerpole outputs (Shawn, K7IHZ / LB2JK).</li>
+<li><a href="https://www.printables.com/model/1079545-15ah-battery-go-box-panel" target="_blank" rel="noopener">15 Ah battery go-box panel</a>
+for an Apache 1800 case (Jim, KD9WNR).</li>
+<li>jeSDR's battery saver and voltage readout are in
+<a href="Power-backup-shutdown-and-about.html">Power, backup, shut down and About</a>.</li>
+</ul>
+<h2 id="cooling">Cooling<a class="hl" href="#cooling" aria-label="Link to this section">#</a></h2>
+<h3 id="the-raspberry-pi">The Raspberry Pi<a class="hl" href="#the-raspberry-pi" aria-label="Link to this section">#</a></h3>
+<p>A busy Pi 4 (FT8, the waterfall, other programs) runs warm inside the case,
+and a Pi 5 needs a cooler.</p>
+<ul>
+<li><strong>Fan plate and top cover</strong> (Bob, KD8CGH): a plate that holds a quiet
+40 × 10 mm fan and guides air from the right-hand vent across the Pi and out
+through a top cover with a larger opening and HDMI access. Owners report the
+Pi running 10–15 °C cooler, with some airflow over the RF board too.
+<a href="https://www.printables.com/model/921214-sbitx-active-cooling-fan" target="_blank" rel="noopener">Active cooling fan</a> ·
+<a href="https://www.printables.com/model/921224-sbitx-top-cover-plate" target="_blank" rel="noopener">Top cover plate</a> ·
+<a href="https://www.printables.com/model/924891-sbitx-50-mm-active-cooling-fan" target="_blank" rel="noopener">50 mm fan version</a> (untested).</li>
+<li><strong>A heatsink with its own fan on the Pi</strong> (Jeff, KF7YDU, and others): a
+GeeekPi-style aluminium heatsink and fan needs the Pi raised on a taller
+GPIO header and standoffs (13.5 mm is a common height), and a side panel
+with the holes moved. Jeff's printed side panels are on Discord, and the
+fan can be controlled by the Pi with one extra wire.</li>
+<li><strong>Pi 5:</strong> fit the Raspberry Pi Active Cooler or a blower. A Pi 5 blower
+mount by Joe (N7QPP) is in <em>#3d-printing-files</em> on Discord.</li>
+<li>More fan mounts are in <em>#3d-printing-files</em>, including one by Evan (AC9TU).</li>
+</ul>
+<p>jeSDR shows the Pi's temperature in the header, and
+<a href="Troubleshooting.html#the-pi">Troubleshooting</a> explains the limits.</p>
+<h3 id="the-pa">The PA<a class="hl" href="#the-pa" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Aluminium nitride insulators</strong> under the PA MOSFETs instead of the stock
+mica. They move heat to the heatsink much better and are the most often
+recommended PA upgrade. Available from <a href="https://www.etsy.com/listing/1753339755/aluminum-nitride-thermal-pad" target="_blank" rel="noopener">DuceRF</a>.
+Use a good thermal compound and check that no MOSFET tab is shorted to the
+heatsink afterwards.</li>
+<li><strong>A fan on the heatsink:</strong> <a href="https://www.thingiverse.com/thing:6774032" target="_blank" rel="noopener">60 × 60 × 10 mm fan holder</a>
+(Hermann, AJ4ZS). Gyula (HA3HZ) points two small fans at the hot spots.</li>
+</ul>
+<h2 id="pa-and-transmitreceive-protection">PA and transmit/receive protection<a class="hl" href="#pa-and-transmitreceive-protection" aria-label="Link to this section">#</a></h2>
+<p>These are the community's fixes for the failures seen most in the sBitx's
+transmit/receive switching and PA. Most come from Gordon Gibby (KX4Z), Evan
+Hand (AC9TU) and Allison Parent (KB1GMX) on the BITX20 group.</p>
+<div class="tw"><table>
+<thead><tr><th>Change</th><th>Why</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>About <strong>470 Ω in series with D20 and D21</strong> (before, between or after them)</td><td>An errant probe can short these diodes, which then stops the low-pass filters switching and causes large spurious outputs</td><td><a href="https://groups.io/g/BITX20/wiki/36110" target="_blank" rel="noopener">KX4Z, BITX20 wiki</a></td></tr>
+<tr><td>About <strong>150 Ω in series with the drain of Q101</strong> (100–400 Ω has been used)</td><td>Protects Q101 if it and Q9 are briefly on together during a T/R change</td><td><a href="https://groups.io/g/BITX20/wiki/36110" target="_blank" rel="noopener">KX4Z, BITX20 wiki</a>; <a href="https://groups.io/g/BITX20/attachment/116356/0/sBitxUpgrade.pdf" target="_blank" rel="noopener">KX4Z's sBitx upgrade PDF</a></td></tr>
+<tr><td><strong>R201–R204 from 470 Ω to 330 Ω</strong></td><td>More standing current through the PIN diodes that switch the low-pass filters, which Farhan found insufficient on 80 m. Reduces spurs and improves power output</td><td>HF Signals' advice to V2 owners, quoted in <a href="https://groups.io/g/BITX20/message/115963" target="_blank" rel="noopener">BITX20 message 115963</a></td></tr>
+<tr><td><strong>TVS diodes</strong> on the PA gates, in place of the gate Zeners</td><td>The driver can deliver more than the gates' rated voltage at full power, and large Zeners can themselves cause failures and limit drive on the high bands. Suggested by Farhan (VU2ESE); KX4Z fitted Bourns CDSOD323-T08SC (8 V bidirectional) to his V2</td><td><a href="https://groups.io/g/BITX20/message/115982" target="_blank" rel="noopener">BITX20 message 115982</a>, <a href="https://groups.io/g/BITX20/message/115994" target="_blank" rel="noopener">115994</a>; <a href="https://www.nf4rc.club/wp-content/uploads/2025/02/sBitxMatures.pdf" target="_blank" rel="noopener"><em>sBitx Matures</em></a></td></tr>
+<tr><td>Gate-protection Zener ("N6LN mod")</td><td>Protects the PA MOSFET gates</td><td>Discussed on the BITX20 group (DE)</td></tr>
+<tr><td><strong>Aluminium nitride insulators</strong></td><td>Cooler PA (see <a href="#the-pa">Cooling</a>)</td><td>DuceRF</td></tr>
+</tbody></table></div>
+<p>The BITX20 thread
+<a href="https://groups.io/g/BITX20/topic/111425827" target="_blank" rel="noopener">Looking for the V2 Hardware Upgrade Info</a>
+brings these fixes together for the V2's IRFZ24N finals. Gordon (KX4Z)'s
+talk <a href="https://www.nf4rc.club/wp-content/uploads/2025/02/sBitxMatures.pdf" target="_blank" rel="noopener"><em>sBitx Matures</em></a>
+(NF4RC, February 2025) describes his V2 rebuild in detail:</p>
+<ul>
+<li>He replaced the 50 V IRFZ24N finals with <strong>100 V IRF520s</strong> and the gate
+Zeners with TVS diodes, and saw no oscillation on 80–10 m. He measured
+about 32 W on 80 m and 11.5 W on 10 m into a dummy load, which is better at
+the top end than the IRFZ24Ns with Zeners.</li>
+<li>The IRF520 has twice the IRF510's gate capacitance (about 360 pF against
+180 pF). It suits the V2's driver, but <strong>not the V3's</strong>. The V3 uses IRF510s,
+which Farhan chose for their 100 V rating.</li>
+<li>He also fitted an opto-isolated PTT output, polarity protection on the
+supply, and a power and current monitor. Gordon (KX4Z)'s own list of suggested fixes for the DE, V2 and V3
+is on the <a href="https://www.nf4rc.club/how-to-docs/sbitx-software-defined-bitx/sbitx-de-v2-v3-important-suggested-fix/" target="_blank" rel="noopener">NF4RC website</a>.
+Check the signal's purity with a spectrum analyser or a receiver before going
+on the air after any of these changes.</li>
+</ul>
+<p>After any PA work, <strong>set the bias and recalibrate</strong>: the
+<a href="PA-power-and-calibration.html#pa-bias-adjustment">PA bias adjustment</a>, then the
+<a href="PA-power-and-calibration.html#pa-power-calibration">PA power calibration</a>.</p>
+<p><strong>Diagnosing T/R problems:</strong> KX4Z's
+<a href="https://groups.io/g/BITX20/wiki/36108" target="_blank" rel="noopener">Troubleshooting the Transmit Receive System</a>
+lists the voltages to expect at each point in transmit and receive.
+<a href="No-RF-output.html">No RF output</a> covers the settings and self-tests first.</p>
+<p><strong>Replacement IRF510s:</strong> buy them from a reputable distributor. Counterfeit
+parts are common, and even good batches vary. Check each one on an
+inexpensive transistor tester before fitting: a genuine IRF510's gate
+threshold is about 2.8–3.8 V, and a gate capacitance near 400 pF suggests a
+relabelled IRF520 (JJ, W9JES, and Evan, AC9TU).</p>
+<p><strong>sBitx DE owners:</strong> HF Signals' <em>Upgrade Kit 2</em> brings the DE's transmit
+chain closer to the V2/V3. See the
+<a href="https://docs.google.com/document/d/1jWkgISG9JqwB1tDC3_ONAGIGfjSqxmNEtBxnI8Dyjyg/edit" target="_blank" rel="noopener">official instructions</a>
+and Lou (KI5FTY)'s
+<a href="https://docs.google.com/document/d/1C2zeh2iQcMSuyix-FZh86vzJIMjRqDfFliGXbpLa7Mk/edit?usp=sharing" target="_blank" rel="noopener">easier-to-follow guide</a>.
+The BITX20 wiki's <a href="https://groups.io/g/BITX20/wiki/30734" target="_blank" rel="noopener">MODS page</a>
+collects these documents.</p>
+<h2 id="receive-noise-and-shielding">Receive noise and shielding<a class="hl" href="#receive-noise-and-shielding" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Shield the display ribbon cable first.</strong> Birdies from the display, its
+cable and the clocks are the commonest receive spurs. Wrapping the display
+ribbon cable in aluminium tape, then covering it with insulating tape so it
+can't short anything, is the first and most productive fix. Some owners
+also tape over parts of the RF board (<a href="https://www.nf4rc.club/wp-content/uploads/2025/02/sBitxMatures.pdf" target="_blank" rel="noopener"><em>sBitx Matures</em></a>,
+slides 26–27).</li>
+<li><strong>Shielding the noise sources</strong> with copper or aluminium foil tape inside
+the case. Gyula (HA3HZ) reports he can then run the IF gain at 75–80 without
+added noise (<a href="https://groups.io/g/BITX20/message/114195" target="_blank" rel="noopener">BITX20 message</a>).</li>
+<li><strong>Bypass capacitors:</strong> small ceramic capacitors from tip and ring to ground
+at the key jack and the mic jack stop RF getting in (Mike, KB2ML).</li>
+<li><strong>Printed shielding:</strong> members are experimenting with conductive (EMI)
+PETG filaments and conductive paint on 3D-printed covers. Results so far are
+in <em>#sbitx-general</em> on Discord.</li>
+<li>jeSDR's own <a href="PA-power-and-calibration.html#birdie-reduction">birdie reduction</a> removes the
+radio's fixed spurs in software, without opening the case.</li>
+</ul>
+<h2 id="microphones">Microphones<a class="hl" href="#microphones" aria-label="Link to this section">#</a></h2>
+<p>The stock microphone has low output. <a href="sBitx-hardware.html#microphones">sBitx hardware</a>
+covers the mic jack's wiring, a better element for the stock mic, and USB
+headsets. More:</p>
+<ul>
+<li><a href="https://github.com/drexjj/sbitx/wiki/sBitx-Microphone-Alternatives" target="_blank" rel="noopener">sBitx microphone alternatives</a>
+(JJ, W9JES).</li>
+<li><strong>A desktop mic from an old "Turner"-style base</strong> (Gordon, KX4Z): fit a
+high-output electret element (−25 to −32 dB). Put a <strong>10–15 kΩ resistor
+across the element</strong> to bring the sBitx's mic bias down within the
+element's 10 V rating
+(<a href="https://groups.io/g/BITX20/wiki/36042" target="_blank" rel="noopener">BITX20 wiki</a>).</li>
+<li><a href="https://www.printables.com/model/1279449-sbitx-doorbell-mic" target="_blank" rel="noopener">sBitx doorbell mic</a>:
+a printed desk mic (William, W4WHL).</li>
+</ul>
+<h2 id="front-panel-and-controls">Front panel and controls<a class="hl" href="#front-panel-and-controls" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>DuceRF encoder replacement board:</strong> fixes the known mechanical weakness
+of the stock encoder boards on older revisions, where the encoder can bend
+or break. Assembled, as a kit, or bare PCB, from
+<a href="https://www.etsy.com/shop/ducerf" target="_blank" rel="noopener">DuceRF</a>.</li>
+<li><strong>Knobs:</strong> push-fit knobs for the 6 mm shafts (Jared, KJ5DTK, in
+<em>#3d-printing-files</em>), or any knob with a finger dimple (Mike, KB2ML).</li>
+<li><a href="https://www.printables.com/model/1415771-sbitx-sun-shade" target="_blank" rel="noopener">sBitx sun shade</a>:
+a detachable shade for reading the screen outdoors (Bob, KD8CGH).</li>
+</ul>
+<h2 id="raspberry-pi-and-display">Raspberry Pi and display<a class="hl" href="#raspberry-pi-and-display" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Raspberry Pi 5</strong> and the <strong>Touch Display 2</strong>: see
+<a href="sBitx-hardware.html#raspberry-pi-5">sBitx hardware</a>. A printed bezel and
+backplate for the Touch Display 2 (DE to V3), by JJ with Jeff (KF7YDU) and
+Masher, is in <em>#3d-printing-files</em>. The older sBitx software's notes are in
+<a href="https://github.com/drexjj/sbitx/wiki/Built-in-Display-Upgrade" target="_blank" rel="noopener">Built-in display upgrade</a>.</li>
+<li><strong>A Pi 4 with more memory:</strong> early radios came with a 2 GB Pi 4, which gets
+slow with several programs open. 4 GB or more is recommended.</li>
+<li><strong>NVMe storage on a Pi 5:</strong> a bottom-mounted NVMe board, for example the
+Geekworm X1002, fits under the Pi (Dave, N1AI). Allow for it in the power
+budget.</li>
+<li><strong>Larger DSI displays</strong> (Waveshare 8″ and 10.1″) have been fitted with
+custom printed cases. They need the maker's display overlay in
+<code>config.txt</code>.</li>
+<li><strong>RTC standoff:</strong> a printed support for the real-time clock board (JJ, in
+<em>#3d-printing-files</em>).</li>
+</ul>
+<h2 id="cases-stands-and-mounts">Cases, stands and mounts<a class="hl" href="#cases-stands-and-mounts" aria-label="Link to this section">#</a></h2>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Designer</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>Complete sBitx case: backs for V2 and V3, ends for Pi 4 and Pi 5, optional twin 1″ fans (OpenSCAD source included)</td><td>Bob, KD8CGH</td><td><a href="https://www.printables.com/model/1766979-sbitx-transceiver-case" target="_blank" rel="noopener">Printables</a></td></tr>
+<tr><td>V3 case with or without an internal ATU-100</td><td>Dirk, DK4DO</td><td><a href="https://www.thingiverse.com/thing:6754805" target="_blank" rel="noopener">Thingiverse</a></td></tr>
+<tr><td>ATU-100 mounting plate inside the V2/V3</td><td>Jon, W2JON</td><td>Discord <em>#3d-printing-files</em></td></tr>
+<tr><td>External PTT side panel (Pi 4 or Pi 5, with or without standoffs), with heat-set inserts</td><td>Jeff, KF7YDU</td><td>Discord <em>#3d-printing-files</em></td></tr>
+<tr><td>sBitx V3 feet</td><td>Jared, KJ5DTK</td><td><a href="https://www.printables.com/model/831279-sbitx-v3-feet" target="_blank" rel="noopener">Printables</a></td></tr>
+<tr><td>Stands with longer rear supports (less tipping)</td><td>AC1MN</td><td><a href="https://www.printables.com/model/910455-sbitx-stands-with-16mm-longer-rear-supports" target="_blank" rel="noopener">Printables</a></td></tr>
+<tr><td>V2/V3 side rails with stand</td><td>John, WC1G</td><td><a href="https://www.thingiverse.com/thing:6836922" target="_blank" rel="noopener">Thingiverse</a></td></tr>
+<tr><td>Portable stand with a 30° tilt</td><td>JJ, W9JES (after KD8CGH)</td><td>Discord <em>#3d-printing-files</em></td></tr>
+<tr><td>"Carapax" protective armour</td><td>Fabrizio, F4VUK</td><td>Discord <em>#3d-printing-files</em></td></tr>
+<tr><td>INA260 current-sensor mount</td><td>Jon, W2JON</td><td>Discord <em>#3d-printing-files</em></td></tr>
+</tbody></table></div>
+<p>JJ keeps a <a href="https://www.printables.com/@Drexjj_2220922/collections" target="_blank" rel="noopener">Printables collection</a>
+of sBitx designs by many contributors. You can also search
+<a href="https://www.printables.com/search/models?ctx=models&amp;q=sbitx" target="_blank" rel="noopener">Printables</a> and
+<a href="https://www.thingiverse.com/search?q=sbitx" target="_blank" rel="noopener">Thingiverse</a> for "sbitx".
+Print parts that sit near the PA in PETG or ASA rather than PLA.</p>
+<h2 id="accessories-and-add-ons">Accessories and add-ons<a class="hl" href="#accessories-and-add-ons" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>External PTT for an amplifier:</strong> jeSDR's <strong>External PTT</strong> setting keys
+GPIO 26 (<a href="Transmit.html#ptt">Transmit</a>). DuceRF's <em>sBitx External PTT
+Interface</em> turns that into an opto-isolated contact on an RCA jack, for
+amplifiers with a low-level keying input.</li>
+<li><strong>Automatic antenna tuners:</strong> many owners pair the sBitx with an N7DDC
+ATU-100. Its minimum tuning power can be lowered in its EEPROM
+(<a href="https://youtu.be/8r9IGvKYpKI" target="_blank" rel="noopener">video</a>), and jeSDR's <strong>Tune watts</strong> sets the
+power it tunes with (<a href="Transmit.html#tune">Tune</a>).</li>
+<li><strong>Pico power/SWR meter:</strong> a Raspberry Pi Pico meter with a
+<a href="https://www.printables.com/model/1674180-case-for-pi-pico-powerswr-meter" target="_blank" rel="noopener">printed case</a>
+and <a href="https://github.com/rkayakr/Pico-SWR" target="_blank" rel="noopener">code</a> (Bob, KD8CGH).</li>
+<li><strong>jeSDR Companion Display:</strong> a low-cost ESP32 touchscreen that shows and
+controls the radio over Wi-Fi
+(<a href="https://drexjj.github.io/jeSDR-Companion-Display-CYD" target="_blank" rel="noopener">jeSDR Companion Display</a>).</li>
+</ul>
+<h2 id="where-to-find-more">Where to find more<a class="hl" href="#where-to-find-more" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Discord, Radio &amp; Electronics Hub:</strong> <em>#sbitx-general</em> and
+<em>#technical</em> for discussion, and <em>#3d-printing-files</em> for printed parts.
+Join at <a href="https://discord.gg/tCCjw5g5Pf" target="_blank" rel="noopener">discord.gg/tCCjw5g5Pf</a>.</li>
+<li><strong>BITX20 group:</strong> the <a href="https://groups.io/g/BITX20/wiki/30734" target="_blank" rel="noopener">MODS</a> and
+<a href="https://groups.io/g/BITX20/wiki/30883" target="_blank" rel="noopener">sBITX Howto's</a> wiki pages, and the
+<a href="https://groups.io/g/BITX20/files/sBitx" target="_blank" rel="noopener">sBitx files folder</a>.</li>
+<li><strong>DuceRF:</strong> sBitx upgrade boards and parts made by Jeff (KF7YDU),
+<a href="https://www.etsy.com/shop/ducerf" target="_blank" rel="noopener">etsy.com/shop/ducerf</a>.</li>
+<li><strong>The older sBitx software's wiki:</strong> hardware articles that still apply
+(<a href="https://github.com/drexjj/sbitx/wiki/sBitx-Microphone-Alternatives" target="_blank" rel="noopener">microphones</a>,
+<a href="https://github.com/drexjj/sbitx/wiki/Built-in-Display-Upgrade" target="_blank" rel="noopener">display upgrade</a>).
+Its software instructions don't apply to jeSDR.</li>
+</ul>
+<hr>
+<p>This list was gathered from the community in December 2026. Parts, links and
+prices change; check with the designer before you buy or print.</p></article>
+    <footer><p>jeSDR is Copyright © 2026 J. Kujawa, W9JES. · <a href="https://github.com/drexjj/jeSDR/releases" target="_blank" rel="noopener">Releases</a></p></footer>
+  </main>
+</div>
+<script src="search.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>
