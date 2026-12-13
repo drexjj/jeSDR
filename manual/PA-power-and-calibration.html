@@ -61,7 +61,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.2</p></aside>
+</ul><p class="ver">jeSDR 1.9.3</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#pa-power-calibration">PA power calibration</a><a href="#pa-bias-adjustment">PA bias adjustment</a><a href="#power-meter-swr-bridge-calibration">Power meter (SWR bridge) calibration</a><a href="#two-tone-test">Two-tone test</a><a href="#codec-clock-calibration">Codec clock calibration</a><a href="#frequency-calibration">Frequency calibration</a><a href="#s-meter-calibration">S-meter calibration</a><a href="#birdie-reduction">Birdie reduction</a><a href="#birdie-shift">Birdie shift</a></nav>
     <article><h1 id="pa-power-and-calibration">PA power and calibration<a class="hl" href="#pa-power-and-calibration" aria-label="Link to this section">#</a></h1>
@@ -81,7 +81,11 @@ target power (the board's rating, or less if you choose) on every band that
 can reach it. The low bands are turned down to the target; the higher bands
 that can't reach it are set to the most the PA gives there and marked
 <em>PA maximum</em>. So even after calibrating, expect less power on the higher bands
-than on the lower ones. Run it once on a new
+than on the lower ones.</p>
+<p>It also measures how each band's power falls as the drive is turned down, so
+<strong>Drive</strong> is a share of that band's power: if 10 m gives 14 W at Drive 100 %,
+then 50 % gives about 7 W and 25 % about 3.5 W, even though the PA isn't
+linear. See <a href="#drive-and-power">Drive and power</a>. Run it once on a new
 radio, after changing the PA or the low-pass filters, and whenever the power
 on some band looks wrong. Searching the settings for "pa power" finds it too.</p>
 <p>You need a <strong>dummy load</strong> rated for the full power, and a supply that can
@@ -100,8 +104,11 @@ can deliver the current, the radio is cool.</li>
 <p>The radio sends a steady carrier on one band at a time. At each step it waits
 for the power to settle, then averages the forward power over short windows
 until two in a row agree, and moves the band's scale until the power is
-within 2.5 % of the target. Each band is on the air for 5–10 seconds, with a
-few seconds of receive between bands; a whole run takes one to two minutes.
+within 2.5 % of the target. It then rests in receive for a few seconds, keys
+again, and measures the power at six lower drive levels (85 % down to 15 % of
+that level, highest first). Each band is on the air for 15–20 seconds in all,
+with 12 seconds of receive between bands to let the finals cool; a whole run
+takes about five minutes.
 The page shows the power, SWR, supply voltage and step live, and each band's
 old and new scale when it finishes.</p>
 <ul>
@@ -114,7 +121,8 @@ at once. The band in progress keeps its old scale; bands already done keep
 their new one.</li>
 <li>While it runs nothing else can key, tune or change the mode.</li>
 <li>The result is saved with each band's power limit, which the ALC holds the
-output under. It is part of the <a href="Power-backup-shutdown-and-about.html#backup">backup</a>.</li>
+output under, and its drive curve. It is part of the
+<a href="Power-backup-shutdown-and-about.html#backup">backup</a>.</li>
 </ul>
 <p>Console: <code>txcal start [W] [bands]</code> (e.g. <code>txcal start 25 40m,20m</code>),
 <code>txcal stop</code>, <code>txcal status</code>.</p>
@@ -123,6 +131,19 @@ output under. It is part of the <a href="Power-backup-shutdown-and-about.html#ba
 <tbody>
 <tr><td>sBitx board</td><td><code>PA_MODEL</code></td><td>V3</td><td>DE, V2, V3</td><td>Sets the PA calibration’s power: DE and V2 40 W, V3 25 W. Check the label on your board</td></tr>
 </tbody></table></div>
+<h3 id="drive-and-power">Drive and power<a class="hl" href="#drive-and-power" aria-label="Link to this section">#</a></h3>
+<p><strong>Drive</strong> sets the power as a share of the band's Drive-100 power. 50 % gives
+half the watts and 25 % a quarter, on every band and in every mode: in SSB it
+sets the peak power, and voice averages less. The calibration's measurements
+let the radio find the drive level for that share wherever the PA bends,
+usually to within a few percent. Below about 10 % the PA is near its bias
+point and is less exact.</p>
+<p>Until a band has been calibrated with jeSDR 1.9.3 or later, it uses a rule that
+assumes a linear PA. That is close on the low bands but less exact where the
+PA compresses (10–15 m). Run the calibration again to measure the real curve.</p>
+<p>Tune, the external amplifier drive and the transmit tests are not affected:
+Tune and the amplifier drive hold their own power in watts, and the tests
+step the drive directly.</p>
 <h2 id="pa-bias-adjustment">PA bias adjustment<a class="hl" href="#pa-bias-adjustment" aria-label="Link to this section">#</a></h2>
 <p><strong>More → Calibration → PA bias (PA_BIAS1)</strong> guides setting PA_BIAS1 on the sBitx V3 (two IRF510s), which is needed after
 replacing the MOSFETs. It follows the V3 bias guide, with the radio doing the

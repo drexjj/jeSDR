@@ -61,7 +61,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.2</p></aside>
+</ul><p class="ver">jeSDR 1.9.3</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#power-and-audio">Power and audio</a><a href="#alc-meter">ALC meter</a><a href="#ptt">PTT</a><a href="#external-amplifier">External amplifier</a><a href="#tune">Tune</a><a href="#swr-protection">SWR protection</a><a href="#swr-scan">SWR scan</a><a href="#talking-from-another-device">Talking from another device</a><a href="#fm">FM</a><a href="#all-transmit-settings">All transmit settings</a></nav>
     <article><h1 id="transmit">Transmit<a class="hl" href="#transmit" aria-label="Link to this section">#</a></h1>
@@ -75,6 +75,8 @@ the FM repeater tone.</p>
 <a href="PA-power-and-calibration.html">PA power calibration</a>, 100 % gives the target
 power on each band the PA can reach it on, and the PA's maximum on the
 higher bands where it can't: the sBitx PA gives less power toward 10 m.
+Lower settings are a share of that band's power: 50 % gives half its watts
+(<a href="PA-power-and-calibration.html#drive-and-power">Drive and power</a>).
 With <a href="#external-amplifier">External amp drive</a> on, 100 % gives the
 amplifier's drive power on every band instead.</li>
 <li><strong>Mic gain</strong> (0–50) is the codec's mic input level in percent, as on the
@@ -135,11 +137,12 @@ the last minute.</p>
 <p>To drive an external amplifier (a linear, or a transverter's input), turn on
 <strong>External amp drive</strong> (<code>EXTPA</code>) under <strong>More → Transmit → External
 amplifier</strong> and set <strong>Amplifier drive power</strong> (<code>EXTPA_W</code>, 1–40 W, default 5 W)
-to what your amplifier takes; check its maximum input power. <strong>Drive 100 %</strong>
-then gives that power on every band from 80 to 10 m, and lower Drive gives
-less, so the amplifier is never over-driven. The Drive tile reads e.g.
-<strong>100% amp</strong> while it is on. Use <strong>External PTT</strong> (above) to key the
-amplifier.</p>
+to what your amplifier takes; check its maximum input power. The radio then
+gives that power on every band from 80 to 10 m, so the amplifier is never
+over-driven. <strong>Drive is fixed at 100 %</strong> while it is on: the tile reads
+<strong>100% amp</strong> and can't be changed, and the power is set with <em>Amplifier drive
+power</em> instead. Your Drive setting comes back when you turn it off. Use
+<strong>External PTT</strong> (above) to key the amplifier.</p>
 <p>How it holds the power:</p>
 <ul>
 <li>The radio measures its own output with its SWR bridge (into the
@@ -172,7 +175,7 @@ steady carrier for <em>Tune time</em> seconds, for an antenna tuner.</p>
 <p>The carrier is <em>Tune watts</em> (<code>TUNE_W</code>, 1–30 W, default 5) on every band, held by the power
 meter (SWR bridge). Antenna tuners want a known power, inside their own
 minimum and maximum, and Drive % gives different watts on every band (the PA
-is not flat: 15 % may be 5 W on 80 m when 10 m needs 60 %).</p>
+is not flat: the same % is more watts on 80 m than on 10 m).</p>
 <ul>
 <li>Each band remembers one measured point: the carrier level that gave a
 steady, settled power with a usable match (SWR under 4). The next Tune
@@ -254,7 +257,7 @@ that need one. Pick it from the list; <em>CTCSS receive</em> is on the
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Drive</td><td><code>DRIVE</code></td><td>40</td><td>1–100</td><td>Transmit power, %</td></tr>
+<tr><td>Drive</td><td><code>DRIVE</code></td><td>40</td><td>1–100</td><td>Transmit power, %. Fixed at 100 % while External amp drive is on</td></tr>
 <tr><td>Mic gain</td><td><code>MIC</code></td><td>30</td><td>0–50</td><td>Mic input level, % (as on the sBitx)</td></tr>
 <tr><td>Compressor</td><td><code>COMP</code></td><td>0</td><td>0–10</td><td>Speech compression, 0 = off</td></tr>
 <tr><td>CESSB</td><td><code>CESSB</code></td><td>OFF</td><td>ON, OFF</td><td>Controlled-envelope SSB (more talk power)</td></tr>

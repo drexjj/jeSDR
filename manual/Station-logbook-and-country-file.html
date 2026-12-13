@@ -61,7 +61,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.2</p></aside>
+</ul><p class="ver">jeSDR 1.9.3</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#station">Station</a><a href="#logbook">Logbook</a><a href="#country-file">Country file</a><a href="#gps">GPS</a></nav>
     <article><h1 id="station-logbook-country-file-and-gps">Station, logbook, country file and GPS<a class="hl" href="#station-logbook-country-file-and-gps" aria-label="Link to this section">#</a></h1>
@@ -175,8 +175,14 @@ On a small screen with the on-screen keyboard up, the form shows only the
 fields and a slim <strong>Save QSO</strong> row, and <strong>Next</strong> steps from field to field;
 <strong>Done</strong> brings back the tabs and mode chips.</li>
 <li><strong>Logbook:</strong> newest first; search by call; tap a QSO to edit or delete it.</li>
-<li><strong>Export ADIF</strong> downloads the log; <strong>Import ADIF</strong> merges a file from
-another program, skipping QSOs already logged.</li>
+<li><strong>Export ADIF</strong> opens a choice of range: <strong>All</strong>, <strong>Today</strong>, <strong>Last 7
+days</strong>, <strong>This month</strong>, <strong>This year</strong>, or <strong>Dates</strong> with a From and To
+date. <strong>Download</strong> saves those QSOs as an ADIF file. The days are UTC, as
+in the log. <strong>Import ADIF</strong> merges a file from another program, skipping
+QSOs already logged.</li>
+<li>Over HTTP, <code>/log.adi</code> is the whole log and
+<code>/log.adi?from=YYYYMMDD&amp;to=YYYYMMDD</code> the QSOs of those days (either end
+may be left out).</li>
 <li><strong>Activations</strong> lists every park, summit or WWFF area per UTC day and
 downloads the file each program takes: POTA and WWFF an ADIF file
 (<code>CALL@REF-YYYYMMDD.adi</code>), SOTA its CSV. A POTA day under 10 QSOs is

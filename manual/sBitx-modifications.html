@@ -61,15 +61,14 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.2</p></aside>
+</ul><p class="ver">jeSDR 1.9.3</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#before-you-start">Before you start</a><a href="#power-supply">Power supply</a><a href="#cooling">Cooling</a><a href="#pa-and-transmitreceive-protection">PA and transmit/receive protection</a><a href="#receive-noise-and-shielding">Receive noise and shielding</a><a href="#microphones">Microphones</a><a href="#front-panel-and-controls">Front panel and controls</a><a href="#raspberry-pi-and-display">Raspberry Pi and display</a><a href="#cases-stands-and-mounts">Cases, stands and mounts</a><a href="#accessories-and-add-ons">Accessories and add-ons</a><a href="#where-to-find-more">Where to find more</a></nav>
     <article><h1 id="sbitx-modifications-and-upgrades">sBitx modifications and upgrades<a class="hl" href="#sbitx-modifications-and-upgrades" aria-label="Link to this section">#</a></h1>
 <blockquote><p><strong>Disclaimer: at your own risk.</strong> The modifications on this page were
 shared by members of the sBitx community and are listed for information
 only. J. Kujawa (W9JES) and the jeSDR project have not tested or verified
-them, and do not recommend or endorse any of them, including any part
-listed here that W9JES designed. Modifying your
+them, and do not recommend or endorse any of them. Modifying your
 radio can damage it, void its warranty, cause interference, or create a
 risk of fire, injury or electric shock. If you choose to make any of these
 changes, you do so entirely at your own risk and accept full
@@ -166,7 +165,7 @@ through a top cover with a larger opening and HDMI access. Owners report the
 Pi running 10–15 °C cooler, with some airflow over the RF board too.
 <a href="https://www.printables.com/model/921214-sbitx-active-cooling-fan" target="_blank" rel="noopener">Active cooling fan</a> ·
 <a href="https://www.printables.com/model/921224-sbitx-top-cover-plate" target="_blank" rel="noopener">Top cover plate</a> ·
-<a href="https://www.printables.com/model/924891-sbitx-50-mm-active-cooling-fan" target="_blank" rel="noopener">50 mm fan version</a> (untested).</li>
+<a href="https://www.printables.com/model/924891-sbitx-50-mm-active-cooling-fan" target="_blank" rel="noopener">50 mm fan version</a>.</li>
 <li><strong>A heatsink with its own fan on the Pi</strong> (Jeff, KF7YDU, and others): a
 GeeekPi-style aluminium heatsink and fan needs the Pi raised on a taller
 GPIO header and standoffs (13.5 mm is a common height), and a side panel
@@ -264,7 +263,7 @@ radio's fixed spurs in software, without opening the case.</li>
 covers the mic jack's wiring, a better element for the stock mic, and USB
 headsets. More:</p>
 <ul>
-<li><a href="https://github.com/drexjj/sbitx/wiki/sBitx-Microphone-Alternatives" target="_blank" rel="noopener">sBitx microphone alternatives</a>
+<li><a href="https://drexjj.github.io/jeSDR/manual/sBitx-hardware.html#microphones" target="_blank" rel="noopener">sBitx microphone alternatives</a>
 (JJ, W9JES).</li>
 <li><strong>A desktop mic from an old "Turner"-style base</strong> (Gordon, KX4Z): fit a
 high-output electret element (−25 to −32 dB). Put a <strong>10–15 kΩ resistor
@@ -289,14 +288,25 @@ a detachable shade for reading the screen outdoors (Bob, KD8CGH).</li>
 <ul>
 <li><strong>Raspberry Pi 5</strong> and the <strong>Touch Display 2</strong>: see
 <a href="sBitx-hardware.html#raspberry-pi-5">sBitx hardware</a>. A printed bezel and
-backplate for the Touch Display 2 (DE to V3), by JJ with Jeff (KF7YDU) and
-Masher, is in <em>#3d-printing-files</em>. The older sBitx software's notes are in
+backplate for the Touch Display 2 (DE to V3), by JJ with Jeff (KF7YDU), is in <em>#3d-printing-files</em>. The older sBitx software's notes are in
 <a href="https://github.com/drexjj/sbitx/wiki/Built-in-Display-Upgrade" target="_blank" rel="noopener">Built-in display upgrade</a>.</li>
 <li><strong>A Pi 4 with more memory:</strong> early radios came with a 2 GB Pi 4, which gets
 slow with several programs open. 4 GB or more is recommended.</li>
 <li><strong>NVMe storage on a Pi 5:</strong> a bottom-mounted NVMe board, for example the
 Geekworm X1002, fits under the Pi (Dave, N1AI). Allow for it in the power
-budget.</li>
+budget, and follow the NVMe board maker's manual to set up the Pi's boot
+loader to start from it.</li>
+<li><strong>A USB drive instead of the SD card:</strong> a cheaper alternative to NVMe is
+to run the operating system from a SanDisk USB 3 flash drive of 32 GB or
+more, plugged into one of the Pi's blue USB 3 ports. It is usually faster and
+more durable than a microSD card, and needs no case changes. Write the jeSDR
+image to the drive and start from it: see
+<a href="SD-card-images-and-backups.html#start-the-radio-from-a-usb-drive">Start the radio from a USB drive</a>.</li>
+<li><strong>Which drive the Pi starts from:</strong> with the microSD card removed, the Pi
+starts from the USB drive. To start from the USB or NVMe drive even
+while a card is in the slot, make that drive the first choice: run
+<code>sudo raspi-config</code>, choose <strong>Advanced Options → Boot Order</strong>, pick USB (or
+NVMe), then restart.</li>
 <li><strong>Larger DSI displays</strong> (Waveshare 8″ and 10.1″) have been fitted with
 custom printed cases. They need the maker's display overlay in
 <code>config.txt</code>.</li>
