@@ -1,10 +1,10 @@
 {
-  "version": "1.9.3",
-  "url": "https://github.com/drexjj/jeSDR/releases/download/v1.9.3/jesdr_1.9.3_arm64.deb",
-  "sha256": "330f2217e298385222446d4a9c13795f22835193309c546b45ed6783db6d1ad3",
-  "size": 12635568,
-  "date": "2026-12-12",
-  "notes": "Drive as a share of power, date-range log export, CW/digital power fix\n\n- Drive x % now gives x % of the band's power (50 % = half the watts);\n  the PA calibration measures each band's drive curve. Run it again.\n- PA calibration rests longer to cool the finals (~5 minutes)\n- CW and digital modes no longer exceed the calibrated power\n- External amp drive: Drive fixed at 100 %, power set in watts\n- Logbook: Export ADIF by date range",
+  "version": "1.9.4",
+  "url": "https://github.com/drexjj/jeSDR/releases/download/v1.9.4/jesdr_1.9.4_arm64.deb",
+  "sha256": "f19b82e443dd2bb2a41b859f26b94fc9495261248eeff4db9e00ae61474f7fa6",
+  "size": 12640732,
+  "date": "2026-12-13",
+  "notes": "PA calibration fix\n\n- PA calibration no longer stops with \"no output power measured\" on a\n  radio with missing or corrupt hw_settings.ini\n- Calibration page describes the drive curve and ~5 minute run",
   "history": {
     "1.6.0": "a72d5e1c1dee643155cdf226c6c0718c38ec1324817effd5884e5dfca2d8035d",
     "1.7.0": "baf87f6b267db60b3da4c41b2a512501dd0aa5eae8872906eec00481850bd5ac",
@@ -17,6 +17,7 @@
     "1.9.0": "48e778e20920863acd1e89331be841afeea05119d715093a8d41635c81226966",
     "1.9.1": "8a400c939324fb9c22333e9ab155ead0135617b05a2dd2e9b80abc7eba5f0134",
     "1.9.2": "b950467212130ee5c0d46f2c96e31228b8b8beab9783c4954cbbbba0fb4ad71b",
-    "1.9.3": "330f2217e298385222446d4a9c13795f22835193309c546b45ed6783db6d1ad3"
+    "1.9.3": "330f2217e298385222446d4a9c13795f22835193309c546b45ed6783db6d1ad3",
+    "1.9.4": "f19b82e443dd2bb2a41b859f26b94fc9495261248eeff4db9e00ae61474f7fa6"
   }
 }
