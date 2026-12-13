@@ -109,13 +109,13 @@
     <p class="sub">Everything runs on the radio. Open it from the touchscreen, a laptop, a tablet or a phone — no extra software to install.</p>
     <div class="grid">
       <div class="card"><span class="tag">Web UI</span><h3>A radio screen in any browser</h3>
-        <p>Spectrum and waterfall, band stacks, filters with adjustable low and high cut, receive and transmit equalizers, twelve themes, a Quick page you arrange yourself, settings search, and kiosk mode for the radio's own touchscreen.</p></div>
+        <p>Spectrum and waterfall, with the passband or the waterfall moving as you tune. Band stacks, filters with adjustable low and high cut, receive and transmit equalizers, twelve themes, a Quick page you arrange yourself, settings search, and kiosk mode for the radio's own touchscreen. In English, Spanish, German or French, and a phone or tablet stays awake while you operate.</p></div>
       <div class="card"><span class="tag">Remote audio</span><h3>Listen and talk from anywhere in the house</h3>
         <p>Receive audio in the browser, and transmit with your phone or laptop microphone over HTTPS. A TX audio scope shows what you are sending.</p></div>
-      <div class="card"><span class="tag">Operating</span><h3>Split, RIT and XIT <span class="new">NEW</span></h3>
+      <div class="card"><span class="tag">Operating</span><h3>Split, RIT and XIT</h3>
         <p>Work a pile-up with split on either VFO, move the receiver with RIT or the transmitter with XIT. In CW, an RIT tile on the main screen: drag or scroll to move the receiver, hold to clear. The screen always shows where you will transmit, and a band plan for your country warns before you go outside your privileges.</p></div>
       <div class="card"><span class="tag">Digital</span><h3>Digital modes built in</h3>
-        <p>FT8, FT4 and FT2, RTTY, PSK and JTTY decode and transmit right in the web UI. FT8 can answer callers or call CQ for you, hunt for new ones, send POTA, SOTA or WWFF CQs, and show a grid map. JS8 works with JS8Call on the Pi, with its band activity, messages and inbox in the web UI and old traffic cleared away by itself. WSJT-X and fldigi work too, with the radio's audio as two named devices, <b>jeSDR Receive</b> and <b>jeSDR Transmit</b>: no loopback cards to set up.</p></div>
+        <p>FT8, FT4 and FT2, RTTY, PSK and JTTY decode and transmit right in the web UI. FT8 can answer callers or call CQ for you, hunt for new ones, send POTA, SOTA or WWFF CQs, and show a grid map. Each mode's frequencies are yours to edit, band by band, for local nets and your own habits. JS8 works with JS8Call on the Pi, with its band activity, messages and inbox in the web UI and old traffic cleared away by itself. WSJT-X and fldigi work too, with the radio's audio as two named devices, <b>jeSDR Receive</b> and <b>jeSDR Transmit</b>: no loopback cards to set up.</p></div>
       <div class="card"><span class="tag">CW</span><h3>CW decoder, keyer and macros</h3>
         <p>Decode CW on screen, zero-beat with the tuning bar, and send stored macros. Key from the front-panel jack with a straight key, bug or iambic paddles, with adjustable weighting and spacing.</p></div>
       <div class="card"><span class="tag">Headset</span><h3>USB headset or sound card</h3>
@@ -124,19 +124,19 @@
         <p>FreeDV RADE V1 digital voice, with <b>FreeDV Reporter</b>: see who is on RADE right now, on a list and on the waterfall, and let them see you. Eight recorded voice messages with auto-repeat for calling CQ, and recordings of what you hear and say that you can download from any device.</p></div>
       <div class="card"><span class="tag">Receive</span><h3>Quieter listening</h3>
         <p>Two kinds of noise reduction, a noise blanker, an automatic notch and peak filter, and automatic IF gain. The S-meter is calibrated band by band and reads the same at any gain.</p></div>
-      <div class="card"><span class="tag">DX</span><h3>DX cluster on the waterfall <span class="new">NEW</span></h3>
-        <p>Live spots from a telnet DX cluster appear on the spectrum. Tap a spot to tune it and put the callsign in a new log entry, in FT8 or CW and the other digital modes too, ready to log with one more tap. Country lookups, a country file you can update from the web UI, and qrz.com links are built in.</p></div>
-      <div class="card"><span class="tag">Log</span><h3>Logbook and activations</h3>
-        <p>Log from the web UI or the digital modes, export ADIF, and get POTA, WWFF and SOTA activation files in one tap. GridTracker, JTAlert, Log4OM and N1MM+ follow along over UDP.</p></div>
+      <div class="card"><span class="tag">DX</span><h3>DX cluster on the waterfall</h3>
+        <p>Live spots from a telnet DX cluster appear on the spectrum, including POTA and SOTA activators from the POTA cluster. Tap a spot to tune it and put the callsign in a new log entry, in FT8 or CW and the other digital modes too, ready to log with one more tap. Country lookups, a country file you can update from the web UI, and qrz.com links are built in.</p></div>
+      <div class="card"><span class="tag">Log</span><h3>Logbook and activations <span class="new">NEW</span></h3>
+        <p>Log from the web UI or the digital modes, and export ADIF for the whole log or any range of dates. Park, summit and WWFF references fill in from the cluster spots, park-to-park contacts record both parks, and your POTA, WWFF and SOTA activation files are one tap away. GridTracker, JTAlert, Log4OM and N1MM+ follow along over UDP.</p></div>
       <div class="card"><span class="tag">Field</span><h3>Made for portable operating</h3>
         <p>Battery monitoring with low-voltage protection (with an INA260 sensor), a battery saver, a transmit timeout, Pi temperature warnings, and a USB GPS for clock and grid with no internet. The sBitx's own real-time clock sets the Pi's time at start-up, so FT8 works in the field before GPS or the internet. Turn the waterfall speed down to keep the Pi cool.</p></div>
       <div class="card"><span class="tag">Set-up</span><h3>Calibration in the browser <span class="new">NEW</span></h3>
-        <p>Automatic PA power calibration on every band, an SWR scan, a two-tone test for checking linearity, S-meter calibration, and a codec clock calibration that makes the frequency and FT8 timing exact. Tune power is set in watts and held on every band. Back up and restore all your settings, log and voice messages as one file.</p></div>
+        <p>Automatic PA power calibration on every band that also measures how each band's power falls with the drive, so Drive 50 % gives half the watts even where the PA isn't linear. An SWR scan, a two-tone test for checking linearity, birdie reduction, S-meter calibration, and a codec clock calibration that makes the frequency and FT8 timing exact. Tune power and an external amplifier's drive are set in watts and held on every band. Back up and restore all your settings, log and voice messages as one file.</p></div>
       <div class="card"><span class="tag">Updates</span><h3>Signed one-click updates</h3>
         <p>The radio checks for new versions and installs them from More → About. Every update is signed, and if a new version fails to start, the previous one is put back automatically.</p></div>
       <div class="card"><span class="tag">Hardware</span><h3>Straight to the Linux kernel</h3>
         <p>The knobs, keys, PTT, filters and I²C devices go through the kernel's own GPIO and I²C drivers: no WiringPi or other GPIO library to install, on the Raspberry Pi 4 and Pi 5 alike. Other programs get the radio's audio from PipeWire, with no loopback cards.</p></div>
-      <div class="card"><span class="tag">Safety</span><h3>Built to protect the radio <span class="new">NEW</span></h3>
+      <div class="card"><span class="tag">Safety</span><h3>Built to protect the radio</h3>
         <p>SWR protection while transmitting, a transmit timeout, one transmitter owner at a time, and the transmitter is un-keyed on shutdown. Stop, restart or shut down from the web UI. Turn on a password for the web UI and anyone opening it from the network has to log in; on the radio's own screen it opens as usual.</p></div>
     </div>
   </div>
@@ -304,6 +304,8 @@ sudo apt install curl openssl python3 alsa-utils gpsd</pre>
       <a href="manual/PA-power-and-calibration.html"><b>PA power and calibration</b><span>Power, bias, S-meter, frequency</span></a>
       <a href="manual/SD-card-images-and-backups.html"><b>SD card images and backups</b><span>Write, copy and back up the card</span></a>
       <a href="manual/Troubleshooting.html"><b>Troubleshooting</b><span>What to check when it doesn't work</span></a>
+      <a href="manual/sBitx-modifications.html"><b>Community mods and upgrades</b><span>Power, cooling, PA fixes, 3D prints</span></a>
+      <a href="faq.html"><b>FAQ</b><span>The questions operators ask most</span></a>
     </div>
   </div>
 </section>
@@ -319,7 +321,7 @@ sudo apt install curl openssl python3 alsa-utils gpsd</pre>
         <li>Status and log: <code>systemctl status jesdr</code> and <code>journalctl -u jesdr -f</code>.</li>
         <li>Stop, restart or shut down the radio from the web UI: <b>More → Shut down</b>. The desktop icon starts jeSDR again.</li>
         <li>From a terminal: <code>sudo systemctl stop|start|restart jesdr</code>.</li>
-        <li>Back up your settings, log and voice messages to one file from <b>More → Backup</b>, and restore them there too.</li>
+        <li>Back up your settings, log and voice messages to one file from <b>More → Power, battery and backup → Backup</b>, and restore them there too.</li>
         <li>Don't start it at boot: <code>sudo systemctl disable jesdr</code> (<code>enable</code> to undo).</li>
         <li>Uninstall: <code>sudo apt remove jesdr</code>. Your <code>~/jeSDR/data</code> stays; <code>sudo apt purge jesdr</code> also removes jeSDR's system settings.</li>
       </ul>
