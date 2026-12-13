@@ -416,9 +416,10 @@ Exec=/opt/jeSDR/jesdr-app --kiosk</code></pre>
       <details class="q" id="drive">
         <summary>Is Drive the output power in watts?</summary>
         <div class="a">
-          <p>No. Drive is a percentage of what the PA gives on that band after calibration: 100 % is the calibrated
-            power, and the same Drive can mean different watts on different bands. Tune and the external amplifier drive
-            are set in watts.</p>
+          <p>No. Drive is a share of the band's calibrated power: 100 % is the calibrated power, 50 % gives about half
+            the watts and 25 % about a quarter. The same Drive can still mean different watts on different bands, because
+            the sBitx gives less power toward 10 m. Tune and the external amplifier drive are set in watts.</p>
+          <p class="more">See <a href="manual/PA-power-and-calibration.html#drive-and-power">Drive and power</a>.</p>
         </div>
       </details>
 
