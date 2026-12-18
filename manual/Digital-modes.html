@@ -61,7 +61,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.5</p></aside>
+</ul><p class="ver">jeSDR 1.9.6</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#ft8-ft4-and-ft2">FT8, FT4 and FT2</a><a href="#rtty">RTTY</a><a href="#psk">PSK</a><a href="#jtty">JTTY</a><a href="#js8">JS8</a><a href="#freedv-rade-v1">FreeDV RADE V1</a><a href="#mode-frequencies">Mode frequencies</a></nav>
     <article><h1 id="digital-modes">Digital modes<a class="hl" href="#digital-modes" aria-label="Link to this section">#</a></h1>
@@ -352,7 +352,7 @@ own voice at <em>TX monitor</em>, never the modem signal.</p>
 <p><strong>Sideband.</strong> FreeDV's convention is upper sideband on every band, and that
 is the default. Some nets below 10 MHz still use lower sideband, so the RADE
 panel has <strong>USB / LSB / Auto</strong> buttons (<em>RADE sideband</em>, <code>RADESB</code>). Auto
-uses LSB below 10 MHz and USB above, like voice SSB, and the button shows
+uses LSB below 10 MHz and USB above, like voice SSB (but USB on 60 m), and the button shows
 which one it is using. Both stations must use the same sideband, or neither
 decodes the other. The passband on the waterfall shows the side, and CAT
 programs read the mode as USB or LSB to match. The sideband doesn't change
@@ -360,7 +360,7 @@ during a transmission.</p>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>RADE sideband</td><td><code>RADESB</code></td><td>USB</td><td>USB, LSB, AUTO</td><td>USB on every band (FreeDV’s convention), LSB, or Auto: LSB below 10 MHz and USB above</td></tr>
+<tr><td>RADE sideband</td><td><code>RADESB</code></td><td>USB</td><td>USB, LSB, AUTO</td><td>USB on every band (FreeDV’s convention), LSB, or Auto: LSB below 10 MHz and USB above (USB on 60 m)</td></tr>
 </tbody></table></div>
 <h3 id="freedv-reporter">FreeDV Reporter<a class="hl" href="#freedv-reporter" aria-label="Link to this section">#</a></h3>
 <p><a href="https://qso.freedv.org/" target="_blank" rel="noopener">FreeDV Reporter</a> lists the FreeDV stations on the
@@ -368,9 +368,13 @@ air. With <em>FreeDV Reporter</em> on (<code>FDVR ON</code>, More → FT8 and di
 <ul>
 <li><strong>Reporter</strong> in the RADE panel opens the list: frequency, call sign,
 grid and distance, whether the station is transmitting (red), whom it
-last heard and at what SNR, and its message. <strong>This band</strong> shows the
-stations within 250 kHz of the dial, <strong>All</strong> every band. Tap a station to
-tune to it. The button shows a green dot and the number of stations while
+last heard and at what SNR, when it last transmitted, and its message.
+<strong>This band</strong> shows the stations on the band the dial is on (off the
+amateur bands: within 250 kHz of the dial), <strong>All bands</strong> every band.
+<strong>Sort</strong> orders the list by <strong>Frequency</strong>, <strong>Last TX</strong> (transmitting now
+first, then the most recent), <strong>SNR</strong> (the best signal report each station
+last gave first) or <strong>Closest</strong> (nearest to your <code>MYGRID</code> first); the
+choice is remembered on each device. Tap a station to tune to it. The button shows a green dot and the number of stations while
 connected.</li>
 <li>The stations also show as green labels on the scope (red while they
 transmit), with the cluster spots; tap one to tune to it.</li>

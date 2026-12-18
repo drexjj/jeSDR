@@ -61,7 +61,7 @@
 <li><a href="Console-commands.html">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.5</p></aside>
+</ul><p class="ver">jeSDR 1.9.6</p></aside>
   <main>
     <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#wsjt-x-fldigi-and-other-hamlib-programs">WSJT-X, fldigi and other Hamlib programs</a><a href="#audio-for-programs-on-the-pi">Audio for programs on the Pi</a><a href="#sdroxide">SDROxide</a><a href="#browser-audio">Browser audio</a><a href="#network">Network</a><a href="#web-interface-password">Web interface password</a><a href="#logging-programs">Logging programs</a></nav>
     <article><h1 id="connecting-other-programs">Connecting other programs<a class="hl" href="#connecting-other-programs" aria-label="Link to this section">#</a></h1>
@@ -177,6 +177,11 @@ a poor Wi-Fi link. Nothing is sent while transmitting.</p>
 <p><strong>More → Network</strong> turns each server on or off and sets its port. Changes to
 the servers take effect after a restart of the radio.</p>
 <p><img src="images/settings-net.jpg" alt="Network settings" loading="lazy"></p>
+<p><strong>This radio's address</strong></p>
+<p>The top of the page lists the radio's host name (<code>&lt;name&gt;.local</code>) and every
+IP address it has, by connection: Ethernet, Wi-Fi, or the hotspot. Tap an
+address to open the web interface there. The same list is on the <strong>About</strong>
+page. From the console: <code>net</code>.</p>
 <p><strong>TCI</strong></p>
 <div class="tw"><table>
 <thead><tr><th>Setting</th><th>Console name</th><th>Default</th><th>Values</th><th>What it does</th></tr></thead>
@@ -209,6 +214,32 @@ the servers take effect after a restart of the radio.</p>
 <tr><td>Web UI port</td><td><code>UI_PORT</code></td><td>8080</td><td>1–65535</td><td>Restart to apply</td></tr>
 <tr><td>Web UI HTTPS port</td><td><code>UI_TLS_PORT</code></td><td>8443</td><td>0–65535</td><td>For a browser microphone on another device; 0 = off (restart to apply)</td></tr>
 </tbody></table></div>
+<h3 id="wi-fi-hotspot">Wi-Fi hotspot<a class="hl" href="#wi-fi-hotspot" aria-label="Link to this section">#</a></h3>
+<p>Out in the field, with no Wi-Fi network around, the radio can make its own:
+join it from a phone or tablet and open the web interface as usual.</p>
+<ol>
+<li>Under <strong>Wi-Fi hotspot</strong>, type a <strong>network name</strong> (letters, digits, <code>-</code>,
+<code>_</code> or <code>.</code>; jeSDR suggests <code>jeSDR-&lt;your call&gt;</code>) and a <strong>password</strong> of 8 to
+63 characters, then <strong>Save</strong>.</li>
+<li>Set <strong>Hotspot</strong> to <strong>ON</strong>. The radio leaves your home Wi-Fi network, so
+a device using this page over that Wi-Fi loses it. Do this on the
+radio's own screen, over Ethernet, or just before you leave.</li>
+<li>On the phone, join the hotspot's network and open
+**<a href="https://10.42.0.1:8443**" target="_blank" rel="noopener">https://10.42.0.1:8443**</a> (or **<a href="http://10.42.0.1:8080**" target="_blank" rel="noopener">http://10.42.0.1:8080**</a>). The address is
+also listed under <em>This radio's address</em>.</li>
+<li>Set <strong>Hotspot</strong> to <strong>OFF</strong> to go back to your usual Wi-Fi network.</li>
+</ol>
+<p>The hotspot only starts when you switch it on: after a restart the radio
+joins your usual Wi-Fi again. To change the name or password, type them and
+<strong>Save</strong>; to switch on with the saved ones, leave the password box empty.
+From the console: <code>net hotspot on</code> / <code>net hotspot off</code>.</p>
+<p>The password is handed straight to the Pi's network manager and kept only in
+its own settings file (<code>/etc/NetworkManager/system-connections/jesdr-hotspot.nmconnection</code>,
+readable by root only). jeSDR doesn't store it, and backups don't include it.</p>
+<p>If it doesn't start: the hotspot needs NetworkManager (standard on Raspberry
+Pi OS Bookworm and later) and the Wi-Fi country set (<code>sudo raspi-config</code> →
+<em>Localisation Options</em> → <em>WLAN Country</em>). A phone may warn that the network
+has no internet; choose to stay connected.</p>
 <h2 id="web-interface-password">Web interface password<a class="hl" href="#web-interface-password" aria-label="Link to this section">#</a></h2>
 <p>Under <strong>More → Network → Web interface password</strong>, a password keeps other
 people on your network (or anyone reaching the radio from outside) out of

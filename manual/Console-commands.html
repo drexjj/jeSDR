@@ -61,7 +61,7 @@
 <li><a href="Console-commands.html" aria-current="page">Console commands</a></li>
 <li><a href="Safety-and-limitations.html">Safety and limitations</a></li>
 <li><a href="Troubleshooting.html">Troubleshooting</a></li>
-</ul><p class="ver">jeSDR 1.9.5</p></aside>
+</ul><p class="ver">jeSDR 1.9.6</p></aside>
   <main>
     
     <article><h1 id="console-commands">Console commands<a class="hl" href="#console-commands" aria-label="Link to this section">#</a></h1>
@@ -130,6 +130,8 @@ solar [refresh|on|off]  band conditions: SFI, A/K, MUF, HF day/night
 clock [check|set|rtcwrite|rtcread|sync]  the Pi clock and RTC against network time
 system poweroff|reboot  shut down or restart the Pi (un-keys and saves first)
 system stop|relaunch    stop jeSDR (the Pi stays on) / restart jeSDR
+net [info]              the radio's host name and IP addresses
+net hotspot on|off      the Wi-Fi hotspot (name and password: More -&gt; Network)
 ?&lt;NAME&gt;                 one setting: "&lt;NAME&gt; &lt;value&gt;" (or "?&lt;NAME&gt;: no such setting")
 set                     list every setting
 save                    write the settings now

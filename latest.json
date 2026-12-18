@@ -1,10 +1,10 @@
 {
-  "version": "1.9.5",
-  "url": "https://github.com/drexjj/jeSDR/releases/download/v1.9.5/jesdr_1.9.5_arm64.deb",
-  "sha256": "97c164830c30f6d9201fef45a98036687e443bcb784ba916ca61676c602b7101",
-  "size": 12644180,
-  "date": "2026-12-13",
-  "notes": "PA calibration fix 2\n\n- PA calibration fix for LSB mode",
+  "version": "1.9.6",
+  "url": "https://github.com/drexjj/jeSDR/releases/download/v1.9.6/jesdr_1.9.6_arm64.deb",
+  "sha256": "653c6b0cf008bcacf995c29530eccc5e3d5a4477a3f61ef2afa699b0a0da9617",
+  "size": 12646576,
+  "date": "2026-12-18",
+  "notes": "New\n\nIP address display: About and More \u2192 Network show the radio's host name and IP addresses. Tap one to open the web interface there.\nFreeDV Reporter: sort the station list by frequency, last TX, SNR or distance from your grid. Choose the current band or all bands.\nDate/time field can be changed in a log entry.\n\nFixed\n\n60 m now comes up in USB, including RADE's Auto sideband and the logbook.\nThe web interface no longer drops and reconnects over and over while FreeDV Reporter is on.\nWith FreeDV Reporter on, RADE mode no longer keeps a CPU core busy in the browser due to non-confiorming UTF-8 characters.\nFixed Delete button CSS in logbook panel.",
   "history": {
     "1.6.0": "a72d5e1c1dee643155cdf226c6c0718c38ec1324817effd5884e5dfca2d8035d",
     "1.7.0": "baf87f6b267db60b3da4c41b2a512501dd0aa5eae8872906eec00481850bd5ac",
@@ -19,6 +19,7 @@
     "1.9.2": "b950467212130ee5c0d46f2c96e31228b8b8beab9783c4954cbbbba0fb4ad71b",
     "1.9.3": "330f2217e298385222446d4a9c13795f22835193309c546b45ed6783db6d1ad3",
     "1.9.4": "f19b82e443dd2bb2a41b859f26b94fc9495261248eeff4db9e00ae61474f7fa6",
-    "1.9.5": "97c164830c30f6d9201fef45a98036687e443bcb784ba916ca61676c602b7101"
+    "1.9.5": "97c164830c30f6d9201fef45a98036687e443bcb784ba916ca61676c602b7101",
+    "1.9.6": "653c6b0cf008bcacf995c29530eccc5e3d5a4477a3f61ef2afa699b0a0da9617"
   }
 }
